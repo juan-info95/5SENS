@@ -1,0 +1,96 @@
+{% liquid
+  assign showSliderImage = showSliderImage | default: false
+  assign class = class | default: ''
+%}
+
+<style>
+  .yotpo-widget-instance{
+      display: flex;
+      justify-content: center !important;
+      flex-direction: row;
+      margin-bottom: 3px;
+    }
+  @media screen and (min-width: 1024px){
+    .shopping-grid-gray {
+      height: 520px;
+    }
+  }
+  @media screen and (min-width: 768px){
+      .shopping-grid .shopping-grid__item:hover .shopping-grid__item-button--{{ product.handle }},
+      .shopping-grid__item-button--{{ product.handle }}:hover {
+          background: {{ product.metafields.custom.color_shopping }} !important;
+      }
+  }
+</style>
+
+<div class="shopping-grid__item {{ class }}" data-product="{{ product.id }}">
+  <a class="shopping-grid__item--link" href="{{ product.url }}">
+    {% unless product.metafields.custom.images_shopping == blank %}
+      {% liquid
+        assign images = product.metafields.custom.images_shopping.value
+        assign image_uno = images | first | file_url
+        assign image_dos = images | last | file_url
+        assign imagesMobile = product.metafields.custom.images_shopping_mobile.value
+        assign image_uno_mobile = imagesMobile | first | file_url
+        assign image_dos_mobile = imagesMobile | last | file_url
+      %}
+      {% unless showSliderImage == false %}
+        <div
+          id="product-cart-slider-{{ product.id }}"
+          class="{% unless showSliderImage == false %}swiper shopping-grid__slider{% endunless %}"
+        >
+          <div class="swiper-wrapper">
+            <img
+              class="shopping-grid__image-img swiper-slide"
+              src="{{ image_uno_mobile }}"
+              width="456"
+              height="528"
+              loading="eager"
+            >
+            <img
+              class="shopping-grid__image-img swiper-slide"
+              src="{{ image_dos_mobile }}"
+              width="456"
+              height="528"
+              loading="eager"
+            >
+          </div>
+          <div class="swiper-pagination-{{ product.id }}"></div>
+        </div>
+      {% else %}
+        <div class="shopping-grid__image">
+          <img class="shopping-grid__image-img" src="{{ image_uno }}" width="456" height="528" loading="eager">
+          <img
+            class="shopping-grid__image-img shopping-grid__image-img--alt"
+            src="{{ image_dos }}"
+            width="456"
+            height="528"
+            loading="eager"
+          >
+        </div>
+      {% endunless %}
+    {% endunless %}
+    <div class="shopping-grid__body">
+      <h4 class="shopping-grid__item-title">
+        {{ product.title }}
+      </h4>
+      <div class="yotpo-widget-instance" data-yotpo-instance-id="245384" data-yotpo-product-id="{{ product.id }}"></div>
+      {% unless section.settings.subtitle_card == blank %}
+        <div class="shopping-grid__item-subtext">
+          {{ section.settings.subtitle_card }}
+        </div>
+      {% endunless %}
+
+      {% unless product.metafields.custom.description_shopping == blank %}
+        <div class="shopping-grid__item-description">
+          {%- assign description = product.metafields.custom.description_shopping -%}
+          {{ description }}
+        </div>
+      {% endunless %}
+
+      <a class="shopping-grid__item-button shopping-grid__item-button--{{ product.handle }}" href="{{ product.url }}"
+        >SHOP NOW</a
+      >
+    </div>
+  </a>
+</div>

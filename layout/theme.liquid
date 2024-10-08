@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/x-icon"
+    href="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/5SENS_social_profile_photo.png?v=1671046969">
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PJPF5HL');</script>
+
+  <script src="https://www.googleoptimize.com/optimize.js?id=OPT-MPR539B"></script>
+
+  <meta name="google-site-verification" content="li_ZpyO8ps8mUlIKDDfyAzBWbSqNh7pl_8n4rD9yGVc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>{{ page_title }}</title>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="description" content="{{ page_description | escape }}">
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "fa62anpp81");
+  </script>
+
+  {{ content_for_header }} <!-- Header hook for plugins -->
+
+  <style>
+    [x-cloak] {
+      display: none !important;
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'global.min.css' | asset_url | stylesheet_tag }}
+
+  {% if settings.show_custom_css %}
+  {{ 'custom.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  <script src="https://www.googleoptimize.com/optimize.js?id=OPT-KCJ8N2B"></script>
+
+  {{ 'popup.min.css' | asset_url | stylesheet_tag }}
+  {{ 'heeader-new.min.css' | asset_url | stylesheet_tag }}
+  {{ 'product-new.min.css' | asset_url | stylesheet_tag }}
+  {{ 'plp.min.css' | asset_url | stylesheet_tag }}
+  {{ 'collection-template.min.css' | asset_url | stylesheet_tag }}
+  {{ 'plp.js' | asset_url | script_tag }}
+  {{ 'discovery-kit.css' | asset_url | stylesheet_tag }}
+
+  <script src="{{ 'popup.min.js' | asset_url }}" defer></script>
+
+  {%- comment -%} JQuery {%- endcomment -%}
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <script> (function () { var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function () { acsbJS.init({ statementLink: '', footerHtml: '', hideMobile: false, hideTrigger: false, disableBgProcess: false, language: 'en', position: 'right', leadColor: '#146FF8', triggerColor: '#146FF8', triggerRadius: '50%', triggerPositionX: 'right', triggerPositionY: 'bottom', triggerIcon: 'people', triggerSize: 'bottom', triggerOffsetX: 20, triggerOffsetY: 20, mobile: { triggerSize: 'small', triggerPositionX: 'right', triggerPositionY: 'bottom', triggerOffsetX: 10, triggerOffsetY: 10, triggerRadius: '20' } }); }; h.appendChild(s); })();</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16465640467"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-16465640467');
+  </script>
+  <script>
+    gtag('event', 'conversion', {
+      'send_to': 'AW-16465640467/4vWzCKnBxqMZEJP4tqs9',
+      'value': 1.0,
+      'currency': 'USD',
+      'transaction_id': ''
+    });
+  </script>
+</head>
+{% if settings.slide_cart_on_off %}
+<div data-ajax-cart-toggle-class-button="js-my-cart-open | remove" class="overlay-slide-cart"></div>
+{% endif %}
+<div data-ajax-cart-toggle-class-button="js-nav-menu | remove" class="overlay-nav-menu"></div>
+
+<body class="{{ template.suffix }} {{template.name}}">
+  {% section 'section-popup' %}
+  {% comment %} <canvas id="canvas" style="position: absolute; "></canvas> {% endcomment %}
+  {% section 'side-cart-gamification' %}
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJPF5HL" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+  {% render 'cart-saved' %}
+
+  <div class="content--container">
+    <div class="page-content">
+      {% section 'header' %}
+
+      <main id="content--wrapper"
+        class="page-{{ template }} {{ template.suffix }} page-{{ template.name }} content-pt-pb" role="main">
+        {% if template.name == "product" %}
+        {% section 'collection-mobile-navigation' %}
+        {% endif %}
+        {{ content_for_layout }}
+      </main>
+      {% render 'cart-notification' %}
+      <!-- {% render 'free-gift-pop-up' %} -->
+      {% section 'footer' %}
+    </div>
+    {% if settings.slide_cart_on_off %}
+    <div class="flex direction-column fixed h-full cart--wrapper relative">
+      <button data-ajax-cart-toggle-class-button="js-my-cart-open | remove" class="cart-close-button absolute">
+        {% render 'icon-close' %}
+      </button>
+      {%- comment -%}{% section 'slide-cart' %}{%- endcomment -%}
+    </div>
+    {% endif %}
+  </div>
+  {% comment %} Slide Out Cart and Mobile Nav {% endcomment %}
+
+  <script type="application/json" data-ajax-cart-initial-state>
+      {{ cart | json }}
+    </script>
+
+  {%- comment -%}
+  <script type="module">
+    import '{{ "liquid-ajax-cart-v1.10.3.js" | asset_url }}';
+  </script>
+  <script type="application/json" data-ajax-cart-configuration>
+      {
+        "addToCartCssClass": "js-my-cart-open"
+      }
+    </script>
+  {%- endcomment -%}
+
+  {% comment %} Slide Out Cart and Mobile Nav {% endcomment %}
+
+  {% if settings.show_swiperJS and template == 'index' %}
+  {{ 'swiper-bundle.min.js' | asset_url | script_tag }}
+  {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if template != 'index' %}
+  {{ 'swiper-bundle.min.js' | asset_url | script_tag }}
+  {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {{ 'alpine.js' | asset_url | script_tag }}
+  {{ 'theme.js' | asset_url | script_tag }}
+  {{ 'cart_saved.js' | asset_url | script_tag }}
+
+
+  {% if settings.show_custom_js %}
+  {{ 'custom.js' | asset_url | script_tag }}
+  {% endif %}
+
+  {% section 'cart-drawer' %}
+
+  <script>
+    window.SLIDECART_OPENED = function () {
+      window.SLIDECART_CLOSE();
+    }
+
+    window.routes = {
+      cart_get: '{{ routes.cart_url }}',
+      cart_add_url: '{{ routes.cart_add_url }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}',
+      predictive_search_url: '{{ routes.predictive_search_url }}'
+    };
+  </script>
+
+  {% if request.path contains '/cart' %}
+  <script>
+    if (window.location.pathname == '/cart') {
+      window.location.pathname = '/collections';
+    }
+  </script>
+  {% endif %}
+
+  {{ 'floating-atc.min.js' | asset_url | script_tag }}
+
+  {% if request.path contains '/policies/' %}
+  {{ 'legal-pages.min.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if product %}
+  {% render 'klaviyo-back-in-stock' %}
+  {% endif %}
+</body>
+
+</html>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const customPopup = document.getElementById("custom-popup");
+    // Verifica si el popup ya ha sido mostrado en la sesión actual
+    const isPopupShown = sessionStorage.getItem('popupShown');
+
+    if (window.location.pathname === '/' && customPopup && !isPopupShown) {
+      setTimeout(function () {
+        customPopup.style.display = "flex";
+        // Marca el popup como mostrado en la sesión actual
+        sessionStorage.setItem('popupShown', 'true');
+      }, 20000); // 1.2 segundos, ajusta a 20 segundos si lo deseas
+
+      document.getElementById("close-popup").addEventListener("click", function () {
+        customPopup.style.display = "none";
+      });
+    }
+  });
+</script>
+
+<!-- Begin Shopify-Afterpay JavaScript Snippet (v1.1.5) -->
+{% if cart.currency.iso_code == shop.currency %}
+<script type="text/javascript">
+  // Overrides:
+  var afterpay_min = 1.00;       // As per your Afterpay contract.
+  var afterpay_max = 2000.00;    // As per your Afterpay contract.
+  var afterpay_msg_size = 'md';  // Can be 'xs', 'sm', 'md' or 'lg'.
+  var afterpay_bold_amount = true;
+  var afterpay_logo_theme = 'colour';  // Can be 'colour', 'black' or 'white'.
+  var afterpay_modal_open_icon = true;
+  var afterpay_hide_upper_limit = false;
+  var afterpay_hide_lower_limit = true;
+  var afterpay_show_if_outside_limits = true;
+  var afterpay_cbt_enabled = false;
+  var afterpay_apr_loans_available = false;
+
+  var afterpay_product_integration_enabled = true;
+  var afterpay_product_selector = '.pdp-afterpay';
+  var afterpay_variable_price_fallback = false;
+  var afterpay_variable_price_fallback_selector = '';
+  var afterpay_variable_price_fallback_method = 'interval';  // Can be 'mutation' or 'interval'.
+
+  var afterpay_cart_integration_enabled = true;
+  var afterpay_cart_static_selector = '#cart-subtotal-selector';
+  var afterpay_variable_subtotal_fallback = false;
+  var afterpay_variable_subtotal_fallback_selector = '';
+  var afterpay_variable_subtotal_fallback_method = 'mutation'; // Can be 'mutation' or 'interval'.
+  var afterpay_cart_dynamic_integration_enabled = false;
+
+  var afterpay_footer_logo_enabled = true;
+  var afterpay_footer_logo_format = 'icon';  // Can be 'icon', 'stacked' or 'logo'.
+  var afterpay_footer_logo_theme = 'colour'; // Can be 'colour', 'black' or 'white'.
+  var afterpay_footer_logo_background = 'border';  // Can be 'border' or 'transparent'.
+  var afterpay_footer_logo_container = 'footer ul.payment-icons';
+  var afterpay_footer_logo_template = '<li class="payment-icon"><object data="{logo_path}" type="image/svg+xml"></object></li>';
+
+  // Non-editable fields:
+  var afterpay_js_language = {{ localization.language.iso_code | slice: 0, 2 | json }};
+  var afterpay_js_country = {{ localization.country.iso_code | json }};
+  var afterpay_shop_currency = {{ shop.currency | json }};
+  var afterpay_cart_currency = {{ cart.currency.iso_code | json }};
+  var afterpay_shop_money_format = {{ shop.money_format | json }};
+  var afterpay_shop_permanent_domain = {{ shop.permanent_domain | json }};
+  var afterpay_theme_name = {{ theme.name | json }};
+  var afterpay_product = {{ product | json }};
+  var afterpay_current_variant = {{ product.selected_or_first_available_variant | json }};
+  var afterpay_cart_total_price = {{ cart.total_price | json }};
+  var afterpay_js_snippet_version = '1.1.5';
+
+  document.addEventListener('cart.updated', function (event) {
+    console.log('cambio');
+  });
+</script>
+
+<script type="text/javascript" src="https://static.afterpay.com/shopify-afterpay-javascript.js"></script>
+{% else %}
+<!-- Afterpay disabled: {{ cart.currency.iso_code }} != {{ shop.currency }} -->
+{% endif %}
+<!-- End Shopify-Afterpay JavaScript Snippet (v1.1.5) -->

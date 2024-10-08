@@ -1,0 +1,137 @@
+<div class="hero-after">
+    <div class="hero-after__wrap">
+        
+        {% unless section.settings.title == blank %}
+        <h4 class="hero-after__title">
+            {{ section.settings.title }}
+        </h4>
+        {% endunless %}
+
+        <ul class="hero-after__container">
+            {% for block in section.blocks %}
+                {% liquid
+                    assign icon = block.settings.icon | file_url
+                    assign text = block.settings.text
+                %}
+                <li class="hero-after__item">
+                    <div class="icon">
+                        <img src="{{ icon }}" alt="{{ text }}" />
+                    </div>
+                    <div class="text">
+                        {{ text }}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>   
+
+<style>
+
+    .hero-after {
+        background: #FFF4EF;
+        width: 100%;
+    }
+    
+    .hero-after__title {
+        color: #C8A286;
+        font-size: 44px;
+        font-weight: 400;
+        text-align: center;
+        margin: 0 auto 30px;
+        font-family: minerva-modern, sans-serif;
+    }
+    
+    .hero-after__wrap {
+        width:100%;
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 25px 0 30px;
+    }
+    
+    .hero-after .hero-after__container {
+        
+        list-style: none;
+        margin-block: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat( 4, 1fr );
+    }
+    
+    .hero-after .hero-after__item {
+        width:100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 0px;
+
+    }
+    
+    .hero-after .hero-after__item .text {
+        color: #C8A286;
+        font-size: 26px;
+        font-weight: 400;
+        font-family: minerva-modern, sans-serif;
+    }
+    
+    .hero-after .hero-after__item .icon {
+        
+    }
+    
+    .hero-after .hero-after__item .icon img {
+        width: 100%;
+    }
+
+    @media screen and (max-width: 768px){
+        .hero-after__title {
+            font-size: 24px;
+        }
+        
+        .hero-after .hero-after__item .text {
+            font-size: 14px;
+        }
+
+        .hero-after .hero-after__item .icon img {
+            max-width: 40px;
+        }
+    }
+
+</style>
+
+{% schema %}
+{
+    "name": "Hero after",
+    "settings": [
+        {
+            "id": "title",
+            "type": "text",
+            "label": "Title",
+            "default": "The essence of 5 SENS"
+        }
+    ],
+    "blocks": [
+        {
+            "name": "Item",
+            "type": "item",
+            "settings": [
+                {
+                    "id": "icon",
+                    "type": "text",
+                    "label": "Icon file",
+                    "info": "The file on format svg, please put only the name here. For example: icono.svg"
+                },
+                {
+                    "id": "text",
+                    "type": "text",
+                    "label": "Text icon"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Hero after"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,179 @@
+<div class="section-space">
+  <div class="marquee--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %} swiper-marquee-wrapper">
+    {% if section.settings.title != blank %}
+    <h2 class="{{ section.settings.title_alignment }}"
+    {% if section.settings.title_custom %}
+            style="font-size: {{section.settings.title_size}}px;
+            color: {{section.settings.title_color}};
+            font-weight: {{section.settings.title_weight}};"
+            {% endif %}>{{ section.settings.title }}</h2>
+    {% endif %}
+
+  <div class="swiper-container swiper--marquee">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">{{ block.settings.title }}</div>
+        {% endfor %}
+    </div>
+  </div>
+
+</div>
+</div>
+
+<style>
+
+  
+{% if section.settings.title_custom %}
+    @media (max-width:768px) {
+    
+        .marquee--{{ section.id }} h2 {
+            font-size: {{section.settings.title_mobile_size}}px!important;
+    }
+  }
+    {% endif %}
+
+    {% if section.settings.custom_section_settings_width %}
+  
+  .marquee--{{ section.id }}.page-width {
+    max-width: {{section.settings.custom_width}}px!important;
+  }
+  
+  {% endif %}
+
+.swiper-marquee-wrapper  .swiper-slide {
+  text-align: center;
+  font-size: 33px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0 50px;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+  height: 100%;
+  max-height: 100%;
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Marquee",
+      "info": "This basically uses the same code as the slider's throughout the website. Depeding on the size of your text, it might be best to add some extra blocks of the same text and repeat it, if you notice any glitches, just best to be sure. This typically works better with more text blocks, or longer lengths of text in them. One words and shorter will need repeated more."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width?",
+      "info": "Choose if section is full width or confined within the global Page Width settings.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_section_settings_width",
+      "label": "Custom Inner Width",
+      "info": "Override default global page width.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "min": 600,
+      "max": 1600,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom Width",
+      "default": 1240
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "For this section only",
+      "default": "Title"
+      },
+      {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title Alignment",
+      "options": [
+      {
+          "value": "text-left",
+          "label": "Left"
+      },
+      {
+          "value": "text-center",
+          "label": "Center"
+      },
+      {
+          "value": "text-right",
+          "label": "Right"
+      }
+      ],
+      "default": "text-center"
+      },
+      {
+      "id": "title_custom",
+      "type": "checkbox",
+      "label" :"Add Custom Settings",
+      "default": false,
+      "info": "Override settings applied in main 'Theme Settings' area, change below."
+    },
+    {
+      "id": "title_color",
+      "type": "color",
+      "label" :"Title Color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size Desktop",
+      "default": 42,
+      "info": "(769px+)"
+    },
+    {
+      "type": "range",
+      "id": "title_mobile_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size Mobile",
+      "default": 24,
+      "info": "(Max 768px)"
+    }
+  ],
+  "presets": [
+    {
+      "category": "Marquee",
+      "name": "Marquee",
+      "settings": {}
+    }
+  ],
+  "blocks": [   
+      {
+        "type": "select",
+        "name": "Text Block",
+        "settings": [
+      {
+        "id": "title",
+        "type": "textarea",
+        "label": "Text"
+      }
+    ]
+  }
+]
+}
+{% endschema %}

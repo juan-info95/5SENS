@@ -1,0 +1,444 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "hero-discovery": {
+      "type": "imagen-cta",
+      "settings": {
+        "image": "shopify://shop_images/Banner_D_LandingKit_1.jpg",
+        "image_mobile": "shopify://shop_images/Banner_M_LandingKit1.jpg",
+        "link": "#sectionDiscoveryKit",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "",
+        "color_cta_hover": "",
+        "color_cta_text_normal": "",
+        "color_cta_text_hover": "",
+        "button_horizontal": 25,
+        "button_vertical": 10,
+        "button_font_size": 10,
+        "button_mobile_vertical": 10,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 10,
+        "class_id": "hero-discoverykit"
+      }
+    },
+    "values-discovery": {
+      "type": "value-props",
+      "blocks": {
+        "value_first": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/clean_8fcc3480-1175-401d-bcef-5f297ba2ba56.png",
+            "caption": "Clean, Long Lasting Scents"
+          }
+        },
+        "value_second": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/vegan..png",
+            "caption": "Vegan"
+          }
+        },
+        "value_third": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/cruelty_free._03a9e1c4-1435-4d47-8b08-a393dd44b754.png",
+            "caption": "Cruelty-Free"
+          }
+        },
+        "value_forth": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/eco.png",
+            "caption": "Eco-Conscious"
+          }
+        },
+        "value_five": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/Female.png",
+            "caption": "Female + BIPOC Founded"
+          }
+        },
+        "value_six": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/purpose.png",
+            "caption": "Purpose Driven"
+          }
+        }
+      },
+      "block_order": [
+        "value_first",
+        "value_second",
+        "value_third",
+        "value_forth",
+        "value_five",
+        "value_six"
+      ],
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "background_color": "#fff4ef",
+        "content_color": "#c8a286"
+      }
+    },
+    "product-discovery": {
+      "type": "test-discovery",
+      "blocks": {
+        "image_first": {
+          "type": "item_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_450.svg",
+            "image_click": "shopify://shop_images/LOTP.svg",
+            "title_product": "LIFE OF THE PARTY",
+            "sub_title_product": "FRAGRANCE TYPE : FRUITY FLORALS",
+            "description_product": "A little escapism never hurt anybody. Blackcurrant and peach blossom flirt with saffron, midnight jasmine, and ambrox for a deliciously dizzying, undeniably magnetic aura. Slip into something silky, slide into an enigmatic identity, and spritz to electrify the energy around you."
+          }
+        },
+        "image_second": {
+          "type": "item_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_450_1.svg",
+            "image_click": "shopify://shop_images/ITD.svg",
+            "title_product": "IN TOO DEEP",
+            "sub_title_product": "FRAGRANCE TYPE : WARM & SWEET GOURMANDS",
+            "description_product": "Love yourself first. Delight in the rush of Tahitian vanilla that softly settles into an alluring blend of sparkling sugar and Australian sandalwood. A burst of Italian bergamot melds with musk for a grounding energy. You'll find yourself falling In Too Deep for this profound medley of succulent gourmands and comforting woods to inspire you to embrace your truest self."
+          }
+        },
+        "image_third": {
+          "type": "item_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_450_5.svg",
+            "image_click": "shopify://shop_images/BFY.svg",
+            "title_product": "BURN FOR YOU",
+            "sub_title_product": "FRAGRANCE TYPE : WOODY SPICES",
+            "description_product": "A lead of Atlas mountain cedarwood and Madagascar vanilla hits you like a hug in this warm, woody, irresistibly intimate scent. But, let Burn For You linger and it slips into something more delicate: a warm and spicy heart of clove, cashmere, and amber lingers on the skin and delivers true coziness."
+          }
+        },
+        "image_forth": {
+          "type": "item_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_450_3.svg",
+            "image_click": "shopify://shop_images/TF.svg",
+            "title_product": "TWIN FLAME",
+            "sub_title_product": "FRAGRANCE TYPE : WARM WOODS",
+            "description_product": "Cool cucumber leaves and clean, softly sensual white musk don’t reveal too much - hanging in a delicate balance within this elusive, crisp, and clean fragrance. But, under wraps, there’s an unmistakable punchiness. Cardamom and rich, earthy Indian sandalwood glow at the heart of Twin Flame, pulling you in - cool, woody, spicy."
+          }
+        },
+        "image_fift": {
+          "type": "item_image",
+          "settings": {
+            "image": "shopify://shop_images/Frame_450_4.svg",
+            "image_click": "shopify://shop_images/CF.png",
+            "title_product": "CATCH FEELINGS",
+            "sub_title_product": "FRAGRANCE TYPE : WARM FLORALS",
+            "description_product": "A first kiss of lychee, ruby grapefruit, and rose hit you at first blush. At its core, this scent’s smoky heart unfurls to become all leathery floral, crushed petals, and suede wrapped in silk. Crushed florals will leave you crushing on this inimitable scent."
+          }
+        }
+      },
+      "block_order": [
+        "image_first",
+        "image_second",
+        "image_third",
+        "image_forth",
+        "image_fift"
+      ],
+      "settings": {
+        "title": "Discovery Kit - Curated Set of Mini 5 SENS Fine Fragrances"
+      }
+    },
+    "video-discovery": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 42,
+        "inner_padding_mobile": 20,
+        "desktop_height": 720,
+        "mobile_height": 480,
+        "bg_video": "https://cdn.shopify.com/videos/c/o/v/750951678c9f4eed9ede38e98257f9d6.mp4",
+        "bg_video_mobile": "",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 1000,
+        "text_box_width_mobile": 290,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "",
+        "paragraph": "",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": false,
+        "title_color": "#000000",
+        "title_size": 40,
+        "title_size_mobile": 20,
+        "custom_settings_paragraph": false,
+        "paragraph_color": "#000000",
+        "paragraph_size": 14,
+        "paragraph_size_mobile": 14,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "testimonials-discovery": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "testimonials_first": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Catch Feelings has become an instant favorite. It's a gorgeous warm floral with a bit of woodiness. The scent's longevity is remarkable, lasting a solid 8-10 hours throughout my day. My obsession with this fragrance is real”</p>",
+            "person": "- Tailor Y.",
+            "button": false
+          }
+        },
+        "testimonials_second": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“I'm so happy to have discovered this brand. As someone with allergies to most fragrances, the fact that I experienced no reactions is a game-changer. I love that it's a clean brand, long-lasting, and each scent is a delight to wear.”</p>",
+            "person": "- miria24nyc.",
+            "button": false
+          }
+        },
+        "testimonials_third": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Life of the Party is my new ride-or-die scent. The number of compliments I receive whenever I wear it—seriously, unreal. GET IT.”</p>",
+            "person": "- Hunter B.",
+            "button": false
+          }
+        }
+      },
+      "block_order": [
+        "testimonials_first",
+        "testimonials_second",
+        "testimonials_third"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "SENSational Reviews",
+        "star_color": "#000000"
+      }
+    },
+    "imagecta-discovery": {
+      "type": "imagen-cta",
+      "settings": {
+        "image": "shopify://shop_images/Desktop_v2_014f2f69-d882-4bb2-bbc2-cfe94df2ddcf.jpg",
+        "image_mobile": "shopify://shop_images/Mobile_e61e8b0f-8fca-4e73-b6ae-3b077bccf75c.jpg",
+        "link": "#sectionDiscoveryKit",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "",
+        "color_cta_hover": "",
+        "color_cta_text_normal": "",
+        "color_cta_text_hover": "",
+        "button_horizontal": 25,
+        "button_vertical": 10,
+        "button_font_size": 10,
+        "button_mobile_vertical": 10,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 10,
+        "class_id": "imagescta-kit"
+      }
+    },
+    "blocks-discovery": {
+      "type": "section-double-block",
+      "blocks": {
+        "first_block": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/BG_1.jpg",
+            "bg_image_mobile": "shopify://shop_images/BG_1_2.jpg",
+            "icon_img": "shopify://shop_images/Capa_1.svg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "For Our Community",
+            "paragraph": "<p>We believe communication can end the stigma around mental health and save lives. These conversations should start early. That’s why we are supporting Bring Change to Mind’s High School Program which gives teens a platform to share their voices and raise awareness around mental health. Our goal is to empower students to educate one another, and their communities, and to create a culture of peer support within their schools. Together, we’ll fight the stigma around mental illness.</p>",
+            "button_text": "SHOP NOW",
+            "button_url": "",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "second_block": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/BG_1_1.jpg",
+            "bg_image_mobile": "shopify://shop_images/BG_1_3.jpg",
+            "icon_img": "shopify://shop_images/Capa_1_1.svg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "For Our Planet",
+            "paragraph": "<p>We are also proud to support Oceanic Society and their efforts for global ocean cleanup. Plastic pollution is a grave threat to ocean health worldwide. We believe that everyone has a role to play in solving the ocean plastic pollution crisis. We are working with Oceanic Society to engage people worldwide in taking concrete steps to reduce ocean plastic pollution. We have donated $25K to Oceanic Society to support their global ocean cleanup efforts.</p>",
+            "button_text": "SHOP NOW",
+            "button_url": "",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 24,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "first_block",
+        "second_block"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1100,
+        "class_id": "section_blocks-discovery"
+      }
+    },
+    "slider-discovery": {
+      "type": "discovery_product-slider",
+      "blocks": {
+        "product_first": {
+          "type": "item_product",
+          "settings": {
+            "image": "shopify://shop_images/FeedImage003.jpg",
+            "logo": "shopify://shop_images/Head.jpg",
+            "title_product": "5 SENS Twin Flame",
+            "description_product": "<p>This new scent comes from Divya Gugnani, co-founder of Wander Beauty, and is made from clean, sustainable ingredients. It boasts a woodsy-earthy profile featuring notes of cardamom, sandalwood, white musk.</p>"
+          }
+        },
+        "product_second": {
+          "type": "item_product",
+          "settings": {
+            "image": "shopify://shop_images/FeedImage003_1.jpg",
+            "logo": "shopify://shop_images/Head.jpg",
+            "title_product": "5 SENS Life of the Party",
+            "description_product": "<p>From the co-founder of Wander Beauty comes this new fragrance line that puts sustainability and clean ingredients at the forefront. The inaugural collection has five perfumes that each capture a different mood and moment.</p>"
+          }
+        },
+        "product_third": {
+          "type": "item_product",
+          "settings": {
+            "image": "shopify://shop_images/BurnForYou.png",
+            "logo": "shopify://shop_images/Head.jpg",
+            "title_product": "5 SENS Burn For You Eau de Parfum",
+            "description_product": "<p>Warm and smokey like a beachside bonfire, new fragrance brand 5 SENS captures the sultriness of summer nights with cedar, vanilla, amber, clove and cashmere musk.</p>"
+          }
+        },
+        "product_fourth": {
+          "type": "item_product",
+          "settings": {
+            "image": "shopify://shop_images/LifeOfPartyPOP.png",
+            "logo": "shopify://shop_images/Head.jpg",
+            "title_product": "Best Fruity-Floral Fragrance",
+            "description_product": "<p>Whenever I wear 5 Sens's Life of the Party Eau de Parfum, someone points out how good I smell, and because of that, it's now my go-to for the spring and summer. It's got this fruity and floral vibe...</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_first",
+        "product_second",
+        "product_third",
+        "product_fourth"
+      ],
+      "settings": {
+        "title": "PEOPLE ARE TALKING ABOUT US…."
+      }
+    },
+    "reviews-discovery": {
+      "type": "discovery-reviews",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "hero-discovery",
+    "values-discovery",
+    "product-discovery",
+    "video-discovery",
+    "testimonials-discovery",
+    "imagecta-discovery",
+    "blocks-discovery",
+    "slider-discovery",
+    "reviews-discovery"
+  ]
+}

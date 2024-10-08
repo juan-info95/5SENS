@@ -1,0 +1,63 @@
+<div class="page-width">
+
+        <div class="customerForms mt25 bg-white p-25-50 border-1 shadow-lg">
+
+            <h1 class="text-center">Activate Account</h1>
+            <p class="text-center">Create your password and activate your account!</p>
+
+            <div>
+                {% form 'activate_customer_password' %}
+                {% if form.errors %}
+                    <strong>Error!</strong>
+                    {{ form.errors | default_errors }}
+                {% endif %}
+                <div>
+                    <label for="password">Password</label>
+                    <input 
+                        type="password"
+                        name="customer[password]"
+                        id="password"
+                        placeholder="New Password"
+                        autocomplete="new-password">
+                </div>
+
+                <div>
+                    <label for="confirm_password">Confirm Password</label>
+                    <input 
+                        type="password"
+                        name="customer[password_confirmation]"
+                        id="confirm_password"
+                        placeholder="Confirm Your Password"
+                        autocomplete="new-password">
+                </div>
+                
+                <div>
+                    <button type="submit" class="button w-full text-center m-y-10">Activate Account</button>
+                    <button type="submit" name="decline" class="button w-full text-center m-y-10" >Decline Invitation</button>
+                </div>
+
+                {% endform %}
+            </div>
+
+        </div>
+
+</div>
+
+<style>
+.customerForms {
+    width: 100%;
+    max-width: 768px;
+    margin:auto;
+}
+
+.loginNav a {
+    width:50%;
+    padding:15px;
+    background:#fff;
+    text-align:center;
+    text-decoration: none;
+}
+
+</style>
+
+

@@ -1,0 +1,313 @@
+<div class="full--width--slider--{{ section.id }}" style="background-color:{{section.settings.bg_color}};">
+  <div class="swiper full-width-slider">
+  <div class="swiper-wrapper relative">
+      {% for block in section.blocks %}  
+    <div class="swiper-slide overflow-hidden">
+      {% if block.settings.video %}
+      <video playsinline="playsinline" muted autoplay="autoplay" loop="loop" class="w-full" style="height:auto;" preload="metadata" ><source src="{{ block.settings.video_link }}" type="video/mp4"></video>
+      {% else %}
+      {% if block.settings.image != blank %}
+      <img src="{{ block.settings.image | img_url: 'original' }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" alt="{{ block.settings.image.alt | escape }}" {% if lazy_loading %}loading="lazy"{% endif %}>
+      {% endif %}
+      {% endif %}
+      {% if block.settings.title ==blank %}
+      <div class="swiper-pagination min769Hide" style="top:revert!important;bottom:15px!important;"></div>
+      {% endif %}
+      {% if block.settings.title !=blank %}
+      <div class="p-20">
+      <div class="slider-inner w-full p-20"
+          style="background-color:{{block.settings.box_bg_color}};
+                  max-width: {{block.settings.text_box_width}}px;
+                  text-align:{{block.settings.text_alignment}};">
+      <div class="swiper-pagination min769Hide"></div>
+      <h1 class="m-0"
+      {% if section.settings.custom_settings %}
+          style="color:{{section.settings.title_color}};
+                 font-size:{{section.settings.title_size}}px;"
+      {% endif %}
+      >{{ block.settings.title }}</h1>
+      <p {% if section.settings.custom_settings %}
+          style="color:{{section.settings.paragraph_color}};
+                 font-size:{{section.settings.paragraph_size}}px;"
+      {% endif %}
+      >{{ block.settings.paragraph }}
+    </p>
+      {% if block.settings.button_text !=blank %}
+      <button href="{{ block.settings.button_url }}" class="button"
+      style="border-radius: {{block.settings.border_radius}}px;"
+      >{{ block.settings.button_text }}
+     </button>
+      {% endif %}
+      </div></div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="swiper-button-next max768Hide"></div>
+  <div class="swiper-button-prev max768Hide"></div>
+  <div class="swiper-pagination"></div>
+  </div>
+  
+  </div>
+  
+  <style>
+
+  .full--width--slider--{{ section.id }} .swiper-pagination-bullet-active {
+    background: {{section.settings.pagination_color}};
+  }
+  
+  .full--width--slider--{{ section.id }} .swiper-button-next:after, .full--width--slider--{{ section.id }} .swiper-button-prev:after {
+    font-size: {{section.settings.arrow_size}}px;
+    color: {{section.settings.arrow_color}};
+  }
+
+  {% if section.settings.custom_settings %}
+  @media (max-width:768px) {
+   
+  .full--width--slider--{{ section.id }} .slider-inner h1 {
+     font-size:{{section.settings.title_size_mobile}}px!important;
+       }
+  
+  .full--width--slider--{{ section.id }} .slider-inner p {
+     font-size:{{section.settings.paragraph_size_mobile}}px!important;
+    }
+  }
+  {% endif %}
+  
+  </style>
+  
+  {% schema %}
+          {
+          "name": "Full Width Slider",
+          "settings": [
+          {
+              "id": "bg_color",
+              "type": "color",
+              "label" :"Background Color",
+              "info": "Choose a universal background colour",
+              "default": "#fff"
+          },
+          {
+            "type": "range",
+            "id": "arrow_size",
+            "min": 5,
+            "max": 75,
+            "step": 1,
+            "unit": "px",
+            "label": "Arrow Size",
+            "default": 50
+          },
+          {
+            "id": "arrow_color",
+            "type": "color",
+            "label" :"Arrow Colour",
+            "default": "#000"
+          },
+          {
+            "id": "pagination_color",
+            "type": "color",
+            "label" :"Pagination (dots) Color",
+            "info": "Setting for the active dot only",
+            "default": "#000"
+          },
+          {
+            "type": "header",
+            "content": "Lazy Loading"
+          },
+          {
+            "id": "lazy_loading",
+            "type": "checkbox",
+            "label" :"Turn On",
+            "default": false,
+            "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+          },
+          {
+            "type": "header",
+            "content": "Custom Settings",
+            "info": "Override the global style settings (located in Theme Settings) for the text and button on all the slides."
+          },
+          {
+            "id": "custom_settings",
+            "type": "checkbox",
+            "label" :"Add Custom Settings",
+            "default": false,
+            "info": "Override settings applied in main 'Theme Settings' area, change below."
+          },
+          {
+              "id": "title_color",
+              "type": "color",
+              "label" :"Title Color",
+              "default": "#000"
+          },
+          {
+              "type": "range",
+              "id": "title_size",
+              "min": 20,
+              "max": 150,
+              "step": 2,
+              "unit": "px",
+              "label": "Title Size Desktop",
+              "info": "(769px+)",
+              "default": 60
+          },
+          {
+              "type": "range",
+              "id": "title_size_mobile",
+              "min": 20,
+              "max": 150,
+              "step": 2,
+              "unit": "px",
+              "label": "Title Size Mobile",
+              "info": "(Max 768px)",
+              "default": 30
+          },
+          {
+              "id": "paragraph_color",
+              "type": "color",
+              "label" :"Paragraph Color",
+              "default": "#000"
+          },
+          {
+              "type": "range",
+              "id": "paragraph_size",
+              "min": 10,
+              "max": 100,
+              "step": 1,
+              "unit": "px",
+              "label": "Paragraph Size Desktop",
+              "info": "(769px+)",
+              "default": 26
+            },
+            {
+              "id": "paragraph_size_mobile",
+              "min": 10,
+              "max": 100,
+              "step": 1,
+              "unit": "px",
+              "label": "Paragraph Size Mobile",
+              "info": "(Max 768px)",
+              "type": "range",
+               "default": 18
+            }
+  
+     ],
+      "presets": [
+          {
+             "name": "Full Width Slider"
+          }
+      ],
+      "blocks": [
+          {
+            "type": "select",
+            "name": "Slide",
+            "settings": [
+                  {
+                      "type": "header",
+                      "content": "Text Box",
+                      "info": "Always sits in the center and then text box moves below the image on mobile (Max 768px)."
+                  },
+                  {
+                      "id": "title",
+                      "type": "text",
+                      "label" :"Title",
+                      "default": "Aenean ante est"
+                  },
+                  {
+                      "id": "paragraph",
+                      "type": "textarea",
+                      "label" :"Paragraph",
+                      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean ante est, iaculis sit amet volutpat ut, gravida a enim"
+                  },
+                  {
+                    "type": "header",
+                    "content": "Button"
+                  },
+                  {
+                      "id": "button_text",
+                      "type": "text",
+                      "label" :"Button Text",
+                      "default": "Shop Now"
+                  },
+                  {
+                      "id": "button_url",
+                      "type": "url",
+                      "label" :"Button URL"
+                  },
+                  {
+                  "type": "range",
+                  "id": "border_radius",
+                  "min": 0,
+                  "max": 50,
+                  "step": 5,
+                  "unit": "px",
+                  "label": "Radius",
+                  "info": "Chose the button corder radius",
+                  "default": 0
+                  },
+                  {
+                  "id": "box_bg_color",
+                  "type": "color",
+                  "label" :"Box Background Color",
+                  "default": "transparent"
+                  },
+                 {
+                   "type": "range",
+                   "id": "text_box_width",
+                   "min": 100,
+                   "max": 800,
+                   "step": 20,
+                   "unit": "px",
+                   "label": "Box Width",
+                   "info": "Universal for all devices",
+                   "default": 600
+                 },{
+                    "type": "select",
+                    "id": "text_alignment",
+                    "label": "Text Alignment",
+                    "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                    ],
+                    "default": "center"
+                },
+                  {
+                    "type": "header",
+                    "content": "Slider Image"
+                },
+                {
+                    "id": "image",
+                    "type": "image_picker",
+                    "label" :"Slider Image",
+                    "info": "Max width sugested 1920px, the height of the image controls height of this entire section. You can ue multiple heights and the slider will adjust accordingly."
+                },
+                {
+                  "type": "header",
+                  "content": "Video"
+                },
+                {
+                  "type": "checkbox",
+                  "id": "video",
+                  "label": "Use Video?",
+                  "info": "Switch from image to video, suggested file format mp4.",
+                  "default": false
+                },
+                {
+                  "id": "video_link",
+                  "type": "text",
+                  "label" :"Video Link"
+                }
+          ]
+          }
+      ]
+  }
+  {% endschema %}

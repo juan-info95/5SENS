@@ -1,0 +1,44 @@
+{% form 'create_customer' %}
+{% if form.errors %}
+    <div class="relative" role="alert">
+        <p>{{ form.errors | default_errors }}</p>
+    </div>
+{% endif %}
+    <div class="m-y-10">
+        <input type="text"
+            name="customer[first_name]"
+            id="first_name"
+            autocomplete="given-name"
+            class="relative w-full border-1 p-15"
+            placeholder="First Name">
+    </div>
+
+    <div class="m-y-10">
+        <input type="text"
+            name="customer[last_name]"
+            id="last_name"
+            autocomplete="family-name"
+            class="relative w-full border-1 p-15"
+            placeholder="Last Name">
+    </div>
+
+    <div class="m-y-10">
+        <input type="email"
+            name="customer[email]"
+            id="email_address"
+            autocomplete="email"
+            class="relative w-full border-1 p-15"
+            placeholder="Email">
+    </div>
+    
+    <div class="m-y-10">
+        <input type="password"
+            name="customer[password]"
+            id="password"
+            autocomplete="new-password"
+            class="relative w-full border-1 p-15"
+            placeholder="Password">
+    </div>
+
+    <button type="submit" class="button relative w-full mt-20">Create account</button>
+{% endform %}

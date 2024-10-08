@@ -1,0 +1,601 @@
+<div class="section-space">
+  <div class="imageText--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}"
+       style="{% if section.settings.bg_image != blank %}
+              background-image: url({{ section.settings.bg_image | img_url: 'original' }});
+              background-size:cover;
+              background-repeat:no-repeat;
+              background-position:center;
+              {% endif %}">
+  <div class="flex flex-wrap items-center justify-between {% if section.settings.reverse == true %}row-reverse{% endif %}">
+      <div class="imageLeft col-50-stacked">
+          {% if section.settings.image != blank %}
+              <img class="w-full" src="{{ section.settings.image | img_url: 'grande' }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" {% if section.settings.lazy-loading %}loading="lazy"{% endif %}>
+          {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'w-500' }}
+          {% endif %}
+      </div>
+      <div class="textRight col-50-stacked {{section.settings.text_alignment}}">
+        <div class="textRightInner {{section.settings.box_alignment}}">
+          <span class="m-0 mb-20"
+          {% if section.settings.custom_settings_subtitle %}
+          style="color:{{section.settings.subtitle_color}};
+                  font-size:{{section.settings.subtitle_size}}px;
+                  "
+          {% endif %}
+          >{{ section.settings.subtitle }}</span>
+          <h2 class="m-0 mb-20"
+          {% if section.settings.custom_settings_title %}
+          style="color:{{section.settings.title_color}};
+                  font-size:{{section.settings.title_size}}px;
+          "
+          {% endif %}
+          >{{ section.settings.title }}</h2>
+          {{ section.settings.paragraph }}
+          <img class="w-full hidden" src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/signature.png?v=1663228699">
+          {% if section.settings.button_text !=blank %}
+          <a href="{{section.settings.button_url}}">
+            <button class="button"
+          {% if section.settings.custom_settings_button %}
+                  style="color:{{section.settings.button_color}};
+                          font-size:{{section.settings.button_size_desktop}}px;
+                          background-color:{{section.settings.button_background_color}};
+                          border-color:{{section.settings.button_border_color}};
+                          border-radius:{{section.settings.button_radius}}px;
+            				padding: {{section.settings.padding_top_bottom}}px {{section.settings.padding_left_right}}px"
+          {% endif %}
+          >{{section.settings.button_text}}</button></a>
+          {% endif %}
+  
+  {% if section.settings.custom_code %}
+    <div class="mt-20">{{ section.settings.custom_code }}</div>
+    {% endif %}
+        </div>
+      </div>
+  </div>
+  </div>
+</div>
+
+<style>
+
+  .imageText--{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    {% if section.settings.gradient != blank %}
+      background-image: linear-gradient({{ section.settings.gradient }})!important;
+  {% endif %}
+  {% if section.settings.custom_settings_inner_padding %}
+      padding:{{ section.settings.custom_padding }}px;
+  {% endif %}
+  }
+
+  {% if section.settings.custom_text_box_width %}
+
+  .imageText--{{ section.id }} .textRightInner {
+    width: 100%;
+    max-width: {{ section.settings.text_box_width }}px;
+  }
+
+  {% endif %}
+
+{% if section.settings.custom_section_settings_width %}
+  
+  .imageText--{{ section.id }}.page-width {
+    max-width: {{section.settings.custom_width}}px!important;
+  }
+  
+  {% endif %}
+
+  {% if section.settings.full_width %}
+
+  .imageText--{{ section.id }} .textRight {
+    padding-left:25px;
+}
+
+{% endif %}
+
+{% if section.settings.custom_settings_title or section.settings.custom_settings_paragraph or section.settings.custom_settings_button  %}
+
+{% if section.settings.custom_settings_paragraph %}
+.imageText--{{ section.id }} .textRight p {
+        font-size:{{section.settings.paragraph_size}}px;
+        color:{{section.settings.paragraph_color}};
+    }
+{% endif %}
+  
+
+@media (max-width:768px) {
+  
+    .imageText--{{ section.id }} {
+      height:100%!important;
+        {% if section.settings.bg_image_mobile != blank %}
+            background-image: url({{ section.settings.bg_image_mobile | img_url: 'original' }})!important;
+        {% endif %}
+	}
+
+    {% if section.settings.custom_settings_title %}
+    .imageText--{{ section.id }} .textRight h2 {
+    font-size:{{section.settings.title_size_mobile}}px!important;
+      }
+      {% endif %}
+ 
+    {% if section.settings.custom_settings_subtitle %}
+    .imageText--{{ section.id }} .textRight span {
+    font-size:{{section.settings.subtitle_size_mobile}}px!important;
+   }
+   {% endif %}
+
+   {% if section.settings.custom_settings_paragraph %}
+   .imageText--{{ section.id }} .textRight p {
+        font-size:{{section.settings.paragraph_size_mobile}}px!important;
+    }
+    {% endif %}
+
+    {% if section.settings.custom_settings_button %}
+    .imageText--{{ section.id }} .button {
+        font-size:{{section.settings.button_size_mobile}}px!important;
+    }
+    {% endif %}
+
+	{% if section.settings.custom_settings_button %}
+  .imageText--{{ section.id }} .button {
+    padding: {{section.settings.padding_top_bottom_mobile}}px {{section.settings.padding_left_right_mobile}}px!important;
+    }
+	{% endif %}
+
+}
+{% endif %}
+
+.imageText--{{ section.id }} .textRight {
+    padding: 0 {{ section.settings.inner_padding }}px;
+}
+
+@media (max-width:768px) {
+
+.imageText--{{ section.id }} .textRight {
+    padding:{{ section.settings.inner_padding_mobile }}px;
+}
+}
+
+</style>
+
+
+{% schema %}
+        {
+        "name": "Image with Text",
+        "settings": [
+            {
+                "id": "bg_image",
+                "type": "image_picker",
+                "label": "Background Image"
+            },
+        	{
+            "id": "bg_image_mobile",
+            "type": "image_picker",
+            "label" :"Background Image Mobile",
+            "info": "Max Width 600px, always upload image size in proportion to the width and height of the container set"
+        	},
+            {
+              "type": "color",
+              "id": "bg_color",
+              "label": "Background",
+              "default": "#fff"
+            },
+          	{
+              "type" : "text",
+              "id" : "gradient",
+              "label" : "Gradient",
+              "info": "Example: 'to bottom, #E4D6FC 0%, #fff 100%' - Please note this will override any background colour, or images."
+          	},
+			      {
+                "type": "checkbox",
+                "id": "full_width",
+                "label": "Full Width?",
+                "info": "Choose if section is full width or confined within the global Page Width settings.",
+                "default": false
+            },
+            {
+              "type": "checkbox",
+              "id": "custom_section_settings_width",
+              "label": "Custom Width?",
+              "info": "Override global Page Width settings.",
+              "default": false
+            },
+            {
+              "type": "range",
+              "id": "custom_width",
+              "min": 960,
+              "max": 1920,
+              "step": 10,
+              "unit": "px",
+              "label": "Custom Width",
+              "default": 1240
+            },
+            {
+              "type": "checkbox",
+              "id": "custom_settings_inner_padding",
+              "label": "Inner Padding?",
+              "info": "Inner padding on all devices",
+              "default": false
+            },
+            {
+              "type": "range",
+              "id": "custom_padding",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "unit": "px",
+              "label": "Padding",
+              "default": 30
+            },
+            {
+               "type": "header",
+                "content": "Image"
+            },
+            {
+                "id": "image",
+                "type": "image_picker",
+                "label": "Image"
+            },
+            {
+                "id": "lazy-loading",
+                "type": "checkbox",
+                "label": "Lazy Loading",
+                "default": false,
+                "info": "Turn on the lazy loading attribute. Use only if image is below the fold."
+            },
+            {
+                "type": "select",
+                "id": "text_alignment",
+                "label": "Text Alignment",
+                "options": [
+                {
+                    "value": "text-left",
+                    "label": "Left"
+                },
+                {
+                    "value": "text-center",
+                    "label": "Center"
+                },
+                {
+                    "value": "text-right",
+                    "label": "Right"
+                }
+                ],
+                "default": "text-left"
+            },
+            {
+                "id": "subtitle",
+                "type": "text",
+                "label" :"Subtitle",
+                "default": "Lorem"
+            },
+            {
+                "id": "title",
+                "type": "text",
+                "label" :"Title",
+                "default": "Excepteur sint"
+            },
+            {
+                "id": "paragraph",
+                "type": "richtext",
+                "label" :"Paragraph",
+                "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+            },
+            {
+                "id": "button_text",
+                "type": "text",
+                "label" :"Buton Text",
+                "default": "SHOP NOW",
+                "info": "If no text, button will automatically hide."
+            },
+            {
+                "id": "button_url",
+                "type": "url",
+                "label" :"Buton URL"
+            },
+            {
+                "id": "custom_code",
+                "type": "textarea",
+                "label" :"Custom Code",
+                "info": "Use this area to add code for things like newsletter sign up forms. If box if empty no code shows."
+            },
+            {
+              "type": "checkbox",
+              "id": "reverse",
+              "label": "Reverse Columns",
+              "default": false
+            },
+            {
+              "type": "checkbox",
+              "id": "custom_text_box_width",
+              "label": "Custom Text Area Width",
+              "default": false
+            },
+            {
+              "type": "range",
+              "id": "text_box_width",
+              "min": 100,
+              "max": 1000,
+              "step": 10,
+              "unit": "px",
+              "label": "Text Box Width",
+              "default": 500
+            },
+            {
+              "type": "select",
+              "id": "box_alignment",
+              "label": "Text Box Alignment",
+              "options": [
+              {
+                  "value": "mr-auto",
+                  "label": "Left"
+              },
+              {
+                  "value": "m-auto",
+                  "label": "Center"
+              },
+              {
+                  "value": "ml-auto",
+                  "label": "Right"
+              }
+              ],
+              "default": "m-auto"
+            },
+            {
+              "type": "range",
+              "id": "inner_padding",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "unit": "px",
+              "label": "Inner Padding Text Box",
+              "info": "Left & Right Only, 769px+",
+              "default": 40
+            },
+            {
+              "type": "range",
+              "id": "inner_padding_mobile",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "unit": "px",
+              "label": "Inner Padding Text Box Mobile",
+              "info": "All sides, Max 768px",
+              "default": 20
+            },
+            {
+              "type": "header",
+              "content": "Title",
+              "info": "Override the global style settings for the text and button on the slides"
+            },
+            {
+              "id": "custom_settings_title",
+              "type": "checkbox",
+              "label" :"Add Custom Settings",
+              "default": false,
+              "info": "Override settings applied in main 'Theme Settings' area for the title."
+            },
+            {
+                "id": "title_color",
+                "type": "color",
+                "label" :"Color",
+                "default": "#000"
+            },
+            {
+                "type": "range",
+                "id": "title_size",
+                "min": 20,
+                "max": 150,
+                "step": 2,
+                "unit": "px",
+                "label": "Desktop Font Size",
+                "info": "769px+",
+                "default": 40
+            },
+            {
+                "type": "range",
+                "id": "title_size_mobile",
+                "min": 20,
+                "max": 150,
+                "step": 2,
+                "unit": "px",
+                "label": "Mobile Font Size",
+                "info": "Max 768px",
+                "default": 20
+            },
+            {
+              "type": "header",
+              "content": "Subtitle",
+              "info": "(Above the Title)"
+            },
+            {
+              "id": "custom_settings_subtitle",
+              "type": "checkbox",
+              "label" :"Add Custom Settings",
+              "default": false,
+              "info": "Override settings applied in main 'Theme Settings' area for the subtitle."
+            },
+            {
+                "id": "subtitle_color",
+                "type": "color",
+                "label" :"Color",
+                "default": "#000"
+            },
+            {
+                "type": "range",
+                "id": "subtitle_size",
+                "min": 10,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Desktop Font Size",
+                "info": "769px+",
+                "default": 14
+              },
+              {
+                "id": "subtitle_size_mobile",
+                "min": 10,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Mobile Font Size",
+                "info": "Max 768px",
+                "type": "range",
+                 "default": 14
+              },
+              {
+                "type": "header",
+                "content": "Paragraph"
+              },
+              {
+                "id": "custom_settings_paragraph",
+                "type": "checkbox",
+                "label" :"Add Custom Settings",
+                "default": false,
+                "info": "Override settings applied in main 'Theme Settings' area for the paragraph text."
+              },
+              {
+                  "id": "paragraph_color",
+                  "type": "color",
+                  "label" :"Color",
+                  "default": "#000"
+              },
+              {
+                  "type": "range",
+                  "id": "paragraph_size",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Desktop Font Size",
+                  "info": "769px+",
+                  "default": 14
+                },
+                {
+                  "id": "paragraph_size_mobile",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Mobile Font Size",
+                  "info": "Max 768px",
+                  "type": "range",
+                   "default": 14
+                },
+              {
+                "type": "header",
+                "content": "Button"
+              },
+              {
+                "id": "custom_settings_button",
+                "type": "checkbox",
+                "label" :"Add Custom Settings",
+                "default": false,
+                "info": "Override settings applied in main 'Theme Settings' area for the button."
+              },
+              {
+                  "id": "button_background_color",
+                  "type": "color",
+                  "label" :"Background Color",
+                  "default": "#000"
+              },
+              {
+                  "id": "button_border_color",
+                  "type": "color",
+                  "label" :"Border Color",
+                  "default": "#000"
+              },
+              {
+                  "id": "button_color",
+                  "type": "color",
+                  "label" :"Text Color",
+                  "default": "#fff"
+              },
+              {
+                  "type": "range",
+                  "id": "button_size_desktop",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Desktop Dont Size",
+                  "info": "769px+",
+                  "default": 14
+                },
+                {
+                  "id": "button_size_mobile",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Mobile Font Size",
+                  "info": "Max 768px",
+                  "type": "range",
+                   "default": 14
+                },
+                {
+                  "id": "button_radius",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Radius",
+                  "type": "range",
+                   "default": 0
+                },
+              {
+                "type": "header",
+                "content": "Padding Desktop (min 769px)"
+              },
+                {
+                  "id": "padding_top_bottom",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Top & Bottom",
+                  "type": "range",
+                   "default": 15
+                },
+                {
+                  "id": "padding_left_right",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Left & Right",
+                  "type": "range",
+                   "default": 30
+                },
+              {
+                "type": "header",
+                "content": "Padding Mobile (max 768px)"
+              },
+                {
+                  "id": "padding_top_bottom_mobile",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Top & Bottom",
+                  "type": "range",
+                   "default": 15
+                },
+                {
+                  "id": "padding_left_right_mobile",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Left & Right",
+                  "type": "range",
+                   "default": 30
+                }
+
+   ],
+    "presets": [
+        {
+           "name": "Image with Text"
+        }
+    ]
+}
+{% endschema %}

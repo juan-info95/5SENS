@@ -1,0 +1,333 @@
+{{ '//cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css' | stylesheet_tag }}
+{{ '//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css' | stylesheet_tag }}
+{{ '//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js' | script_tag }}
+{{ '//cdnjs.cloudflare.com/ajax/libs/axios/1.4.0/axios.min.js' | script_tag }}
+
+{{ 'cart-drawer.min.js' | asset_url | script_tag }}
+{{ 'cart-drawer.min.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign icons = section.blocks | where: 'type', 'values'
+  assign reviews = section.blocks | where: 'type', 'reviews'
+%}
+
+<style>
+  .popup {
+    display: none !important;
+  }
+</style>
+
+<cart-drawer 
+  data-total="{{ cart.total_price | divided_by: 100.0 }}" 
+  data-cart-total="{{ cart.total_price }}" 
+  data-limit="65" 
+  data-quantity="{{ cart.item_count }}" 
+  data-open="false"
+>
+  {% if section.settings.use_backdrop %}
+    <div class="CartDrawer__backdrop"></div>
+  {% endif %}
+
+  <form class="CartDrawer CartDrawer--{{ section.settings.position }}" data-open="false">
+    <div class="CartDrawer__ribbon">
+      <div class="CartDrawer__ribbon--wrapper">
+        FREE SHIPPING ON UNITED STATES PURCHASES OVER $65.
+      </div>
+    </div>
+    <div class="CartDrawer__head" {% if cart.empty? %} style="padding: 20px 30px;"{% endif %}>
+      {% if cart.empty? %}
+        <h3>{{ section.settings.title }}</h3>
+      {% endif %}
+
+      <div class="CartDrawer__gamification" {% if cart.empty? %} style="display: none;"{% endif %}>
+        <span class="CartDrawer__gamification-comment"></span>
+      </div>
+      <button type="button" aria-label="close cart button" class="CartDrawer__close" data-cart-drawer-close="true">
+        <svg width="10" viewBox="0 0 10 10">
+          <path d="M9.677 8.118a1.102 1.102 0 11-1.559 1.56L5 6.558 1.882 9.677a1.102 1.102 0 11-1.56-1.559L3.442 5 .323 1.882A1.102 1.102 0 111.882.322L5 3.442 8.118.323a1.102 1.102 0 111.56 1.559L6.558 5l3.118 3.118z" fill="#A1A1A1" fill-rule="nonzero"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="CartDrawer__heading">
+      {% if cart.empty? == false %}
+        {% unless section.settings.title == blank %}
+          <h3>{{ section.settings.title }}</h3>
+        {% endunless %}
+      {% endif %}
+
+      {% if cart.empty? == false %}
+        {% liquid
+          assign price = cart.total_price | divided_by: 100.00
+          assign limit = 65.00
+          assign freeGiftLimit = 75.00
+          assign widthBar = price | times: 100.0 | divided_by: freeGiftLimit
+          assign priceLeft = limit | minus: price | times: 100.00
+          assign freeGiftPriceLeft = freeGiftLimit | minus: price | times: 100.00
+        %}
+        <div class="sidecart__top">
+          <div class="aparecer text-center CartDrawer__message-gamification">
+            {% if price < limit %}
+              <p class="font-source-sans">You are {{ priceLeft | money }} away for <strong>free shipping</strong></p>
+            {% elsif price > limit and price < freeGiftLimit %}
+              <p class="font-source-sans">You are {{ freeGiftPriceLeft | money }} away for <strong>free gift</strong></p>
+            {% elsif price > freeGiftLimit %}
+              <p class="font-source-sans">Congrats! You've unlocked a Free Gift + Free Shipping!<br>
+              Free Gift will be added at checkout</p>
+            {% endif %}
+          </div>
+          <div class="sidecart__goals">
+            <div 
+              class="sidecart__goals--progress aparecer" 
+              style="width: {{ widthBar }}%;"
+            ></div>
+            <div class="goal-marker" style="left: 0%"></div>
+            <div class="goal-marker" style="left: 0%"></div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="CartDrawer__body aparecer {% if cart.empty? %}CartDrawer__body--empty{% endif %}">
+      {% if cart.empty? %}
+        <svg width="56" viewBox="0 0 65 74" xmlns="http://www.w3.org/2000/svg">
+          <g fill-rule="nonzero" fill="none"><path d="M64.407 9.856L53.605 0H11.371L.569 9.856A1.548 1.548 0 00.1 11.603c.235.619.843 1.031 1.524 1.031h61.727a1.62 1.62 0 001.522-1.031 1.545 1.545 0 00-.467-1.747z" fill="#C4C4C4"></path><path d="M63.351 9.927H1.624C.728 9.927 0 10.644 0 11.529v59.267C0 72.566 1.454 74 3.249 74h58.478c1.795 0 3.249-1.434 3.249-3.204V11.53c0-.885-.728-1.602-1.625-1.602z" fill="#E4E4E4"></path><path d="M32.488 45.122c-7.963 0-14.44-6.447-14.44-14.37v-4.79a1.6 1.6 0 011.605-1.596 1.6 1.6 0 011.604 1.596v4.79c0 6.163 5.04 11.177 11.23 11.177 6.192 0 11.231-5.014 11.231-11.177v-4.79a1.6 1.6 0 011.604-1.596 1.6 1.6 0 011.605 1.596v4.79c0 7.923-6.477 14.37-14.44 14.37z" fill="#6D6D6D"></path></g>
+        </svg>
+      {% else %}
+        <div class="CartDrawer__items">
+          {% for item in cart.items %}
+            {% render 'cart-drawer-item', item: item %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="CartDrawer__bottom">
+      {% unless cart.empty? %}
+        {% if reviews.size > 0 %}
+          <div class="CartDrawer__reviews swiper">
+            <div class="swiper-wrapper">
+              {% for review in reviews %}
+                {% liquid
+                  assign quantity = review.settings.quantity_stars
+                  assign message = review.settings.message
+                  assign author = review.settings.author
+                %}
+                <div class="CartDrawer__reviews-item swiper-slide">
+                  <ul class="CartDrawer__reviews-item-stars">
+                    {% for count in (1..quantity) %}
+                      <li>
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 0L4.89806 2.76393H7.80423L5.45308 4.47214L6.35114 7.23607L4 5.52786L1.64886 7.23607L2.54692 4.47214L0.195774 2.76393H3.10194L4 0Z" fill="black"/>
+                        </svg>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                  <div class="CartDrawer__reviews-item-message">{{ message }}</div>
+                  <div class="CartDrawer__reviews-item-author">{{ author }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        <div class="CartDrawer__reviews"></div>
+        <div class="CartDrawer__footer">
+          <div class="CartDrawer__footer-meta aparecer">
+            <strong>Subtotal</strong>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          {% comment %}
+            <eco-widget id="" widget="eyJ3aWRnZXRLZXkiOiI4NTA1NmU1Yi1mZTY3LTRlODgtYTgwZC1jYWQxNDE2ODdiZjMiLCJzZWxlY3RvciI6IiNzbGlkZWNhcnQtY2hlY2tvdXQtZm9ybSA+IGJ1dHRvbiIsInBsYWNlbWVudCI6ImJlZm9yZSIsInBhZ2VUeXBlIjoiaW5fc3RvcmUiLCJ0ZW1wbGF0ZSI6InR3byIsIm5hbWUiOiJTaWRlIENhcnQiLCJlbGVtZW50cyI6eyJjb250YWluZXIiOnsic3R5bGVzIjp7ImJvcmRlclJhZGl1cyI6IjBweCIsInBhZGRpbmciOiIxMHB4IiwiYmFja2dyb3VuZENvbG9yIjoiI2ZmZiJ9fSwiaW5mb0ljb24iOnsiY3VzdG9tIjp7InNpemUiOiIxMnB4IiwidHlwZSI6ImluZm9fb3V0bGluZSJ9fSwiY3RhIjp7ImN1c3RvbSI6eyJ0eXBlIjoiY2hlY2tib3gifX0sIm1vZGFsQ3RhIjp7InRleHQiOnsiZW4iOiJRV1JrSUZ0d2NtbGpaVjBnZEc4Z2NtVmtkV05sSUhsdmRYSWdZMkZ5WW05dUlHWnZiM1J3Y21sdWRDNGdOWE5sYm5OamJ5QjNhV3hzSUcxaGRHTm9JSGx2ZFhJZ1kyOXVkSEpwWW5WMGFXOXVJR0Z1WkNCa2IzVmliR1VnZEdobElHbHRjR0ZqZENFPSJ9fSwiZm9vdGVyIjp7InN0eWxlcyI6eyJmb250U2l6ZSI6IjEwcHgiLCJsaW5lSGVpZ2h0IjoiMTJweCJ9fSwiaGVhZGVyIjp7InN0eWxlcyI6eyJmb250U2l6ZSI6IjE0cHgifSwidGV4dCI6eyJlbiI6IlFXUmtJRnR3Y21salpWMGdkRzhnY21Wa2RXTmxJSGx2ZFhJZ1kyRnlZbTl1SUdadmIzUndjbWx1ZEM0Z05YTmxibk5qYnlCM2FXeHNJRzFoZEdOb0lIbHZkWElnWTI5dWRISnBZblYwYVc5dUlHRnVaQ0JrYjNWaWJHVWdkR2hsSUdsdGNHRmpkQ0U9In19LCJoZWFkZXJfY29tcGxldGUiOnsidGV4dCI6eyJlbiI6IlEyRnlZbTl1SUU1bGRYUnlZV3dnVDNKa1pYSWdabTl5SUZ0d2NtbGpaVjB1SURWelpXNXpZMjhnZDJsc2JDQnRZWFJqYUNCNWIzVnlJR052Ym5SeWFXSjFkR2x2YmlCaGJtUWdaRzkxWW14bElIUm9aU0JwYlhCaFkzUWgifX0sInN1YkhlYWRlciI6eyJzdHlsZXMiOnsiZm9udFNpemUiOiIxMHB4In19fSwiaWQiOiIwIn0=" style="display: block; visibility: visible; z-index: 5; position: relative; outline: none;"></eco-widget>
+          {% endcomment %}
+          <div class="CartDrawer__submit">
+            <button 
+              type="button" 
+              name="checkout" 
+              class="CartDrawer__submit-button button full"
+              onclick="checkoutPage(this);"
+            >
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.6359 6.32837H1.824C1.07065 6.32837 0.45993 6.91786 0.45993 7.64505V13.923C0.45993 14.6502 1.07064 15.2397 1.824 15.2397H10.6359C11.3893 15.2397 12 14.6502 12 13.923V7.64504C12 6.91786 11.3893 6.32837 10.6359 6.32837ZM6.81995 10.8985C6.83089 10.9425 6.83684 10.9883 6.83684 11.0353V12.1616C6.83684 12.4859 6.56198 12.7512 6.22604 12.7512C5.8901 12.7512 5.61524 12.4859 5.61524 12.1616V11.0353C5.61524 10.9869 5.6215 10.9398 5.63307 10.8946C5.29629 10.6989 5.071 10.3426 5.071 9.93555C5.071 9.31771 5.58989 8.81686 6.22995 8.81686C6.87003 8.81686 7.38891 9.31771 7.38891 9.93555C7.38892 10.3454 7.16054 10.7037 6.81995 10.8985Z" fill="white"/>
+                <path d="M7.59374 0.981363C7.15796 0.828341 6.71224 0.759336 6.26055 0.760015C5.80886 0.759336 5.30179 0.828341 4.86601 0.981363C2.83554 1.69437 2.09801 3.45385 2.19962 5.78304H3.8852C3.79055 4.17799 4.22017 3.09646 5.27022 2.63449C5.87857 2.36685 6.58117 2.36685 7.18952 2.63449C8.23957 3.09645 8.66919 4.17798 8.57454 5.78304H10.2601C10.3617 3.45385 9.62422 1.69437 7.59374 0.981363Z" fill="white"/>
+              </svg>
+              CHECKOUT
+            </button>
+          </div>
+        </div>
+
+        {% if icons.size > 0 %}
+          <div class="CartDrawer__values swiper">
+            <div class="swiper-wrapper">
+              {% for icon in icons %}
+                {% liquid
+                  assign file = icon.settings.icon
+                  assign label = icon.settings.title
+                %}
+                <div class="CartDrawer__values-item swiper-slide">
+                  {% unless file == blank %}
+                    <img
+                      src="{{ file | image_url }}"
+                      width="{{ file.width }}"
+                      height="{{ file.height }}"
+                      loading="lazy"
+                    >
+                  {% endunless %}
+                  {% unless label == blank %}
+                    <span>{{ label }}</span>
+                  {% endunless %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="CartDrawer__footer"></div>
+      {% endunless %}
+    </div>
+  </form>
+</cart-drawer>
+
+<script>
+  function checkoutPage(button) {
+    var cartContents = fetch(window.Shopify.routes.root + 'cart.js')
+    .then(response => response.json())
+    .then(data => {
+      var subtotalCart = data.total_price;
+      if(subtotalCart > 7500) {
+        fetch("/cart/update.js", { 
+          method: "POST", 
+          credentials: "same-origin", 
+          body: JSON.stringify({
+            updates: {
+              40670759092337: 1
+            }
+          }), 
+          headers: { 
+            "Content-Type": "application/json" 
+          } 
+        }).then(response => {
+          console.log('Free gift added');
+           setTimeout(()=> {
+               window.location.href = '/checkout';
+             },3500)
+          return response.json();
+        }).catch((error) => {
+          console.error('Error:', error);     
+        });
+      } else {
+        fetch("/cart/update.js", {
+          method: "POST", 
+          credentials: "same-origin", 
+          body: JSON.stringify({
+            updates: {
+              40670759092337: 0
+            }
+          }), 
+          headers: { 
+            "Content-Type": "application/json" 
+          } 
+        }).then(response => {
+          console.log('Free gift removed');
+          setTimeout(()=> {
+               window.location.href = '/checkout';
+             },3500)
+          return response.json();
+        }).catch((error) => {
+          console.error('Error:', error);
+        });
+      }
+
+      // Selecciona el formulario y envíalo
+      var form = document.querySelector('.product-form');
+      if (form) {
+        form.submit();
+      }
+
+      return data;
+    });
+    return cartContents;
+
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "default": "Your Cart"
+    },
+    {
+      "id": "position",
+      "type": "select",
+      "label": "Position",
+      "default": "left",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "id": "use_ecocart",
+      "type": "checkbox",
+      "label": "Use EcoCart",
+      "default": true
+    },
+    {
+      "id": "use_backdrop",
+      "type": "checkbox",
+      "label": "Use backdrop",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "values",
+      "name": "Values Props",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Label"
+        },
+        {
+          "id": "icon",
+          "type": "image_picker",
+          "label": "icon"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "name": "Reviews",
+      "settings": [
+        {
+          "id": "message",
+          "type": "textarea",
+          "label": "comment"
+        },
+        {
+          "id": "quantity_stars",
+          "type": "number",
+          "label": "Quantity stars",
+          "default": 5
+        },
+        {
+          "id": "author",
+          "type": "text",
+          "label": "Author"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

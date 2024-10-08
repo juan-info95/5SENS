@@ -1,0 +1,435 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-product-discovery",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "product_title_size": 32,
+            "product_title_size_mobile": 26,
+            "product_title_color": "#000000"
+          }
+        },
+        "47be9a13-2a84-485b-a364-07353908361a": {
+          "type": "key-notes",
+          "settings": {
+            "key_notes_top": "Curated Set of Mini 5 SENS Fine Fragrances",
+            "key_notes_bottom": "Fragrance Size: 5 x 2 mL",
+            "key_notes": "<p><strong>Life of the Party Eau de Parfum</strong><br/>Blackcurrant, Peach Blossom, Saffron, Midnight Jasmine, Ambrox</p>",
+            "key_notes_two": "<p><strong>In Too Deep Eau de Parfum  </strong><em><strong>NEW</strong></em><strong><br/></strong>Tahitian Vanilla, Italian Bergamot, Sparkling Sugar, Australian Sandalwood, Musk</p>",
+            "key_notes_three": "<p><strong>Catch Feelings Eau de Parfum</strong><br/>Lychee, Ruby Grapefruit, Damask Rose, Vetiver Roots, Suede</p>",
+            "key_notes_four": "<p><strong>Burn For You Eau de Parfum</strong><br/>Atlas Cedarwood, Madagascar Vanilla, Clove Leaf, Cashmere Musk, and Amber</p>",
+            "key_notes_five": "<p><strong>Twin Flame Eau de Parfum</strong><br/>Cucumber Leaves, Cardamom, Osmanthus Blossom, Indian Sandalwood, White Musk</p>"
+          }
+        },
+        "variant_selector": {
+          "type": "variant_selector",
+          "settings": {
+            "variant_look": "swatches"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {
+            "show_quantity_label": false,
+            "side_by_side": true,
+            "reversed": false,
+            "atc_background_color": "#dfc8b7",
+            "atc_bg_hover_color": "#000000",
+            "atc_text_color": "#000000",
+            "atc_text_size": 14,
+            "atc_text_size_mobile": 12,
+            "atc_weight": 400
+          }
+        },
+        "3680d0ae-825a-4f9e-93d1-9e10a45ed595": {
+          "type": "purchased_count",
+          "settings": {
+            "caption": "purchased last 24 hours"
+          }
+        },
+        "84a7191a-7088-4570-b903-2c9affbf5724": {
+          "type": "what-it-is",
+          "settings": {
+            "what-it-is": "Discover our versatile range of fine fragrances to capture every mood and inspire new\nmoments. You can wear and pair these scents together to capture your ever changing\nenergy. This is the perfect gift for someone who loves to express themself or keep it for\nyourself as an ideal travel companion.\n<br><br>\n<strong>Buy a Discovery Kit and receive $15 off a full size 30 ML fine fragrance. </strong>\n<br><br>\nDiscovery Kits are not eligible for return."
+          }
+        },
+        "ea71ed81-40ae-4251-a0c6-497df2c9f40f": {
+          "type": "accordion",
+          "settings": {
+            "title": "LIFE OF THE PARTY",
+            "description": "A little escapism never hurt anybody. Blackcurrant and peach blossom flirt withsaffron, midnight jasmine, and ambrox for a deliciously dizzying, undeniably magnetic aura. Slip into something silky, slide into an enigmatic identity, and spritz to electrify the energy around you.",
+            "accordion_open": false
+          }
+        },
+        "5dfaaed2-860f-4c15-ba6f-65818d219315": {
+          "type": "accordion",
+          "settings": {
+            "title": "IN TOO DEEP",
+            "description": "Love yourself first. Delight in the rush of Tahitian vanilla that softly settles into an alluring blend of sparkling sugar and Australian sandalwood. A burst of Italian bergamot melds with musk for a grounding energy. You'll find yourself falling In Too Deep for this profound medley of succulent gourmands and comforting woods to inspire you to embrace your truest self.",
+            "accordion_open": false
+          }
+        },
+        "f58ff367-2568-4eec-8a16-e5899182ed35": {
+          "type": "accordion",
+          "settings": {
+            "title": "CATCH FEELINGS",
+            "description": "A first kiss of lychee, ruby grapefruit and rose hit you at first blush. At its core, this scent’s smoky heart unfurls to become all leathery floral, crushed petals, suede wrapped in silk. Crushed florals will leave you crushing on this inimitable scent.",
+            "accordion_open": false
+          }
+        },
+        "fa444bd1-1769-4513-b042-cd5c366b90e7": {
+          "type": "accordion",
+          "settings": {
+            "title": "BURN FOR YOU",
+            "description": "A lead of Atlas mountain cedarwood and Madagascar vanilla hit you like a hug in this warm, woody, irresistibly intimate scent. But let Burn For You linger, and it slips into something more delicate: a warm and spicy heart of clove, cashmere and amber linger on the skin and deliver true coziness.",
+            "accordion_open": false
+          }
+        },
+        "7a14b862-9583-469a-8dbb-9dd3bd829d0c": {
+          "type": "accordion",
+          "settings": {
+            "title": "TWIN FLAME",
+            "description": "Cool cucumber leaves and clean, softly sensual white musk don’t reveal too much - hanging in a delicate balance within this elusive, crisp and clean fragrance. But, under wraps, an unmistakable punchiness. Cardamom and rich, earthy Indian sandalwood glow at the heart of Twin Flame, pulling you in - cool, woody, spicy.",
+            "accordion_open": false
+          }
+        },
+        "c1c0f55c-ad3d-43f7-9db5-7e8b726c10db": {
+          "type": "what-it-is-without",
+          "settings": {
+            "what-it-is-without": "All 5 SENS fragrances are formulated with the highest quality clean ingredients so you can spritz with confidence. Our fine fragrances are formulated with sustainable ingredients and without phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more."
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "47be9a13-2a84-485b-a364-07353908361a",
+        "variant_selector",
+        "quantity",
+        "3680d0ae-825a-4f9e-93d1-9e10a45ed595",
+        "84a7191a-7088-4570-b903-2c9affbf5724",
+        "ea71ed81-40ae-4251-a0c6-497df2c9f40f",
+        "5dfaaed2-860f-4c15-ba6f-65818d219315",
+        "f58ff367-2568-4eec-8a16-e5899182ed35",
+        "fa444bd1-1769-4513-b042-cd5c366b90e7",
+        "7a14b862-9583-469a-8dbb-9dd3bd829d0c",
+        "c1c0f55c-ad3d-43f7-9db5-7e8b726c10db"
+      ],
+      "settings": {
+        "slider_sticky": true,
+        "product_media_layout": "media_default",
+        "show_arrows": true,
+        "arrow_color": "#000000",
+        "arrow_size_desktop": 16,
+        "show_pagination": true,
+        "pagination_color": "#000000",
+        "product_info_sticky": true,
+        "ingredients": "ALCOHOL DENAT., FRAGRANCE (PARFUM), WATER (AQUA), D-LIMONENE, BENZYL ALCOHOL, LINALOOL, CITRONELLOL, AMYL CINNAMIC ALDEHYDE (AMYL CINNAMAL), HEXYL CINNAMIC ALDEHYDE, CITRAL, AMYL CINNAMIC ALCOHOL (AMYLCINNAMYL ALCOHOL), BENZYL BENZOATE, GERANIOL, EUGENOL, FARNESOL, ISOEUGENOL, ALPHA-ISOMETHLIONONE; METHYL IONONE GAMMA."
+      }
+    },
+    "1660991874ee224a06": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 42,
+        "inner_padding_mobile": 20,
+        "desktop_height": 720,
+        "mobile_height": 480,
+        "bg_video": "https://cdn.shopify.com/videos/c/o/v/750951678c9f4eed9ede38e98257f9d6.mp4",
+        "bg_video_mobile": "",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 1000,
+        "text_box_width_mobile": 290,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "",
+        "paragraph": "",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": false,
+        "title_color": "#000000",
+        "title_size": 40,
+        "title_size_mobile": 20,
+        "custom_settings_paragraph": false,
+        "paragraph_color": "#000000",
+        "paragraph_size": 14,
+        "paragraph_size_mobile": 14,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "d577453a-dd88-4589-ba06-b4921d7737b1": {
+      "type": "imagen-cta",
+      "settings": {
+        "image": "shopify://shop_images/NEW_Discovery_kit_matketing-04.jpg",
+        "image_mobile": "shopify://shop_images/NEWDiscoverykitmatketing_discovery3.jpg",
+        "link": "",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "",
+        "color_cta_hover": "",
+        "color_cta_text_normal": "",
+        "color_cta_text_hover": "",
+        "button_horizontal": 25,
+        "button_vertical": 10,
+        "button_font_size": 10,
+        "button_mobile_vertical": 10,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 10
+      }
+    },
+    "16634800345773d7a1": {
+      "type": "section-double-slider",
+      "blocks": {
+        "43e69d7b-aefb-440d-99ac-9d35445567f9": {
+          "type": "slider-left",
+          "settings": {
+            "image_left": "shopify://shop_images/ingredient1.jpg",
+            "image_left_two": "shopify://shop_images/WIP_INGREDIENT_1_caf58492-8fad-44fd-b2b7-a1fb5695b3ae.jpg",
+            "image_left_three": "shopify://shop_images/WIP_INGREDIENT_2_b74e2c09-8ada-4e83-b0ac-2d1f6ad727fc.jpg"
+          }
+        },
+        "bdca1b7a-2e5a-4e7b-8252-c2de41beba19": {
+          "type": "slider-right",
+          "settings": {
+            "image_right": "shopify://shop_images/ingredient2.jpg",
+            "image_right_two": "shopify://shop_images/WIP_INGREDIENT_5_f69a200b-d907-4ea1-873c-4aa240f4e78d.jpg",
+            "image_right_three": "shopify://shop_images/WIP_INGREDIENT_6_dc6c2045-73b6-411d-9ef2-bc327e0aafed.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "43e69d7b-aefb-440d-99ac-9d35445567f9",
+        "bdca1b7a-2e5a-4e7b-8252-c2de41beba19"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_absolute": "shopify://shop_images/bottle_top_slider.png",
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1310
+      }
+    },
+    "166115928112138d67": {
+      "type": "section-double-block",
+      "blocks": {
+        "95b07e8a-d761-44ce-a59a-44236d548da3": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "60567030-52aa-48a8-b431-34cf76c64e08": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Copy_of_Asset_7_1.png",
+            "bg_image_mobile": "shopify://shop_images/Copy_of_Asset_7_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "All 5 SENS fragrances are formulated clean",
+            "paragraph": "<p>5 SENS is focused on transparency in formulation and sourcing.</p>",
+            "button_text": "OUR INGREDIENTS",
+            "button_url": "shopify://pages/ingredients-we-never-use",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 24,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "95b07e8a-d761-44ce-a59a-44236d548da3",
+        "60567030-52aa-48a8-b431-34cf76c64e08"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350
+      }
+    },
+    "1664380294830efe62": {
+      "type": "apps",
+      "blocks": {
+        "12aa3d92-710f-4e4d-a0f3-b4caa80457ce": {
+          "type": "shopify://apps/yotpo-product-reviews-ugc/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "12aa3d92-710f-4e4d-a0f3-b4caa80457ce"
+      ],
+      "settings": {
+      }
+    },
+    "1661158380f540db5c": {
+      "type": "section-featured-collection",
+      "settings": {
+        "title": "Other Fragrances",
+        "featured_collection": "homepage-mobile",
+        "no_of_products_to_show": 5,
+        "justify_content": "justify-between",
+        "card_m_auto": true,
+        "justify_content_mobile": "center",
+        "card_width": "col-20",
+        "card_padding_left": 5,
+        "card_padding_right": 5,
+        "card_padding_left_mobile": 10,
+        "card_padding_right_mobile": 10,
+        "card_width_mobile": false,
+        "lazy_loading": true,
+        "title_custom": true,
+        "title_color": "#000000",
+        "title_size": 30,
+        "title_mobile_size": 24,
+        "title_weight": 300
+      }
+    },
+    "1661158990e44a107c": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“This is a glowing review of the fragrances. I love this product”</p>",
+            "person": "- JD",
+            "button": false
+          }
+        },
+        "2cb2ca64-379f-44f4-b503-265338296141": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“This is a glowing review of the fragrances. I love this product”</p>",
+            "person": "- JD",
+            "button": false
+          }
+        },
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“This is a glowing review of the fragrances. I love this product”</p>",
+            "person": "- JD",
+            "button": false
+          }
+        }
+      },
+      "block_order": [
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73",
+        "2cb2ca64-379f-44f4-b503-265338296141",
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "",
+        "star_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1660991874ee224a06",
+    "d577453a-dd88-4589-ba06-b4921d7737b1",
+    "16634800345773d7a1",
+    "166115928112138d67",
+    "1664380294830efe62",
+    "1661158380f540db5c",
+    "1661158990e44a107c"
+  ]
+}

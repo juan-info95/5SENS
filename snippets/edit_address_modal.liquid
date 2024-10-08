@@ -1,0 +1,135 @@
+<div x-show="address_{{ address.id }}" class="h-full w-full fixed overflow-y-auto bg-dark top-0 left-0 z-9999">
+    <div class="relative m-auto w-75 p-25 bg-white opacity-100 new-address-inner">
+        <div class="flex justify-between">
+            <h2>Edit Address</h2>
+            <button x-on:click="address_{{ address.id }} = false">{% render 'icon-close' %}</button>
+        </div>
+
+        {% form 'customer_address', address %}
+        <div class="flex flex-wrap justify-between overflow-y-scroll address-inner">
+            <div class="col-47">
+                <label for="address_fname_{{ form.id }}" class="uppercase visibility-hidden">First Name</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[first_name]" 
+                    id="address_fname_{{ form.id }}" 
+                    value="{{ form.first_name }}"
+                    placeholder="First Name">
+            </div>
+
+            <div class="col-47">
+                <label for="address_lname_{{ form.id }}" class="uppercase visibility-hidden">Last Name</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[last_name]" 
+                    id="address_lname_{{ form.id }}" 
+                    value="{{ form.last_name }}"
+                    placeholder="Last Name">
+            </div>
+
+            <div class="col-47">
+                <label for="address_phone_{{ form.id }}" class="uppercase visibility-hidden">Phone Number</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="tel" 
+                    name="address[phone]" 
+                    id="address_phone_{{ form.id }}" 
+                    value="{{ form.phone }}"
+                    placeholder="Phone Number">
+            </div>
+
+            <div class="col-47">
+                <label for="address_company_{{ form.id }}" class="uppercase visibility-hidden">Company</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[company]" 
+                    id="address_company_{{ form.id }}" 
+                    value="{{ form.company }}"
+                    placeholder="Company">
+            </div>
+
+            <div class="w-full">
+                <label for="address_address1_{{ form.id }}" class="uppercase visibility-hidden">Address 1</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[address1]" 
+                    id="address_address1_{{ form.id }}" 
+                    value="{{ form.address1 }}"
+                    placeholder="Address 1">
+            </div>
+
+            <div class="w-full">
+                <label for="address_address2_{{ form.id }}" class="uppercase visibility-hidden">Address 2</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[address2]" 
+                    id="address_address2_{{ form.id }}" 
+                    value="{{ form.address2 }}"
+                    placeholder="Address 2">
+            </div>
+
+            <div class="col-47">
+                <label for="address_city_{{ form.id }}" class="uppercase visibility-hidden">City</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[city]" 
+                    id="address_city_{{ form.id }}" 
+                    value="{{ form.city }}"
+                    placeholder="City">
+            </div>
+            
+            <div class="col-47">
+                <label for="address_zip_{{ form.id }}" class="uppercase visibility-hidden">Postal/ZIP Code</label>
+                <input 
+                    class="w-full border-1 p-15" 
+                    type="text" 
+                    name="address[zip]" 
+                    id="address_zip_{{ form.id }}" 
+                    value="{{ form.zip }}"
+                    placeholder="Postal/ZIP Code">
+            </div>
+
+            <div class="w-full">
+                <label for="address_country_{{ form.id }}" class="uppercase visibility-hidden">Country</label>
+                <select data-country-selector
+                data-id="{{ form.id }}"
+                class="w-full border-1 p-15" 
+                type="text" name="address[country]" 
+                id="address_country_{{ form.id }}" 
+                value="{{ form.country }}">
+                    {{ all_country_option_tags }}
+                </select>
+            </div>
+
+            <div class="w-full">
+                <label for="address_province_{{ form.id }}" class="uppercase visibility-hidden">Province</label>
+                <select class="w-full border-1 p-15" 
+                type="text" name="address[province]" 
+                id="address_province_{{ form.id }}" 
+                value="{{ form.province }}">
+                   
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="w-full">
+                {{ form.set_as_default_checkbox }}
+                <label for="address_default_address_{{ form.id }}" class="uppercase">Set as default address</label>
+            </div>
+
+            <div class="flex justify-between  mt-20">
+                <button class="button w-full" type="submit">Edit Address</button>
+                <button class="button w-full ml-10" type="reset">Reset Form</button>
+            </div>
+        </div>
+        {% endform %}
+   
+    </div>
+</div>

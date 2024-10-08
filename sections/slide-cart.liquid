@@ -1,0 +1,104 @@
+
+<form class="h-full relative" action="{{ routes.cart_url }}" method="post">
+  <div class="my-cart relative flex direction-column h-full" data-ajax-cart-section>
+    <div><h2 class="text-center m-0">{{ settings.slide_cart_title }}</h2></div>
+    
+    
+    <div class="flex direction-column overflow-y-scroll overflow-x-hidden">
+    {% for item in cart.items %}
+      <div  class="my-cart__item m-y-10 h-fit-content pb-20 border-bottom-only-1">
+        {% comment %}
+        <div class="slideCartRemove flex align-center justify-between">
+         
+          <a data-ajax-cart-request-button href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0">Remove</a>
+        </div>
+        {% endcomment %}
+        
+        <div class="flex justify-start items-center slide-cart-items-desktop">
+
+          <div class="slide-cart-image">
+            <img class="w-full" src="{{ item.image | img_url: '150x' }}" width="{{ item.title.width }}" height="{{ item.title.height }}" alt="{{ item.title | escape }}" loading="lazy">
+            
+          </div> 
+
+          <div class="title-price">
+            <a href="{{ item.url }}"><p class="m-0">{{ item.product.title }}</p></a>
+            <div clas="variant_info">{{ item.variant.title }}</div>
+            <div class="slide_price">{{ item.final_line_price | money | remove: '.00' }}</strong></div>
+          </div>
+
+          <div class="cart-info flex direction-column items-between-y items-end">
+
+            <div class="qty-button-wrap-slide w-full border-1 flex items-center justify-between">
+              <a data-ajax-cart-request-button class="minus underline-0 flex justify-center items-end"
+                href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}">
+                -
+              </a>
+              <input data-ajax-cart-quantity-input="{{ forloop.index }}" value="{{ item.quantity }}" name="updates[]" id="updates_{{ forloop.index }}"/>
+              <a data-ajax-cart-request-button class="plus underline-0 flex justify-center items-end"
+                href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}">
+                +
+              </a>
+            </div>
+           
+            </div>
+  
+          </div>
+
+          <div class="flex justify-start items-start slide-cart-items-mobile">
+
+            <div class="slide-cart-image">
+              <img class="w-full" src="{{ item.image | img_url: '150x' }}" width="{{ item.title.width }}" height="{{ item.title.height }}" alt="{{ item.title | escape }}" loading="lazy">
+              
+            </div> 
+  
+            <div class="flex direction-column justify-start items-start title-qty">
+            <div class="title-price">
+              <a href="{{ item.url }}"><p class="m-0">{{ item.product.title }}</p></a>
+              <div clas="variant_info">{{ item.variant.title }}</div>
+              <div class="slide_price">{{ item.final_line_price | money | remove: '.00' }}</strong></div>
+            </div>
+  
+            <div class="cart-info flex direction-column items-between-y items-end">
+  
+              <div class="qty-button-wrap-slide w-full border-1 flex items-center justify-between">
+                <a data-ajax-cart-request-button class="minus underline-0 flex justify-center items-end"
+                  href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}">
+                  -
+                </a>
+                <input data-ajax-cart-quantity-input="{{ forloop.index }}" value="{{ item.quantity }}" name="updates[]" id="updates_{{ forloop.index }}"/>
+                <a data-ajax-cart-request-button class="plus underline-0 flex justify-center items-end"
+                  href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}">
+                  +
+                </a>
+              </div>
+             
+              </div>
+
+              </div>
+    
+            </div>
+          <div data-ajax-cart-messages="{{ item.key }}"></div>
+
+        </div>
+    {% endfor %}
+  </div>
+
+  <div class="flex justify-between pt-10">
+    <div>SUBTOTAL</div>
+    <div>{{ cart.total_price | money | remove: '.00' }}</div>
+  </div>
+  <div class="slide-cart-footer mt-auto pt-10">
+
+    {% if settings.view_cart_text != blank%}
+    <a href="{{ routes.cart_url }}"><button class="button w-full text-center mb-10 view-cart">{{ settings.view_cart_text }}</button></a>
+    {% endif %}
+
+    <button class="button w-full text-center checkout-button" type="submit" name="checkout">Checkout</button>
+
+  </div>
+
+  </div>
+</form>
+
+{% schema %} { "name": "Slide Cart" } {% endschema %}

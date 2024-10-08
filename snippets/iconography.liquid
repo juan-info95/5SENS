@@ -1,0 +1,81 @@
+{% style %}
+  .iconagraphy__wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding: 0 90px;
+  }
+  .iconagraphy__wrapper .icon-container {
+    display: flex;
+    justify-content: center;
+  }
+  .iconagraphy__wrapper .icon-container p {
+    color: white;
+    text-align: center;
+    font-size: 32px;
+    margin: 0;
+  }
+  .iconagraphy__wrapper .icon-container img {
+    margin: 0 auto;
+  }
+  @media (max-width: 1060px) {
+    .iconagraphy__wrapper .icon-container p {
+      font-size: 24px;
+    }
+  }
+  @media (max-width: 768px) {
+    .iconagraphy__wrapper {
+      margin-bottom: 64px;
+      padding: 0 60px;
+    }
+  }
+  @media (max-width: 576px) {
+    .iconagraphy__wrapper {
+      padding: 0 30px;
+    }
+    .iconagraphy__wrapper .icon-container p {
+      font-size: 16px;
+    }
+    .iconagraphy__wrapper .icon-container img {
+      width: 90px;
+      height: auto;
+    }
+  }
+  @media (max-width: 400px) {
+    .iconagraphy__wrapper {
+      padding: 0 15px;
+    }
+    .iconagraphy__wrapper .icon-container p {
+      font-size: 12px;
+    }
+    .iconagraphy__wrapper .icon-container img {
+      width: 60px;
+    }
+  }
+{% endstyle %}
+
+<div class="iconagraphy__wrapper">
+  <div class="icon-container">
+    <div>
+      <img src="{{ '01-clean.png' | asset_url }}" alt="clean" loading="lazy" width="100" height="100">
+      <p>Clean</p>
+    </div>
+  </div>
+  <div class="icon-container">
+    <div>
+      <img src="{{ '02-cruelty_free.png' | asset_url }}" alt="clean" loading="lazy" width="100" height="100">
+      <p>Cruelty free</p>
+    </div>
+  </div>
+  <div class="icon-container">
+    <div>
+      <img src="{{ '03-eco.png' | asset_url }}" alt="clean" loading="lazy" width="100" height="100">
+      <p>Eco-conscious</p>
+    </div>
+  </div>
+  <div class="icon-container">
+    <div>
+      <img src="{{ '04-vegan.png' | asset_url }}" alt="clean" loading="lazy" width="100" height="100">
+      <p>Vegan</p>
+    </div>
+  </div>
+</div>

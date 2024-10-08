@@ -1,0 +1,174 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "discovery": {
+      "type": "discovery-products",
+      "blocks": {
+        "a07c318c-191b-4890-b0f8-90b89d54dee1": {
+          "type": "product",
+          "settings": {
+            "product": "life-of-the-party",
+            "order": 1,
+            "description": "Life of the Party is a deliciously enigmatic <strong>fruit-crush</strong> you could catch a buzz from, with an <strong>earthy base.</strong> For when you're magnetizing your aura.",
+            "flip-arrow": "revert",
+            "position-image": "left",
+            "position-image-mobile": "left",
+            "position_horizontal": -17,
+            "position_vertical": 0
+          }
+        },
+        "9e543c26-e457-4570-8cc7-222bbe9bb272": {
+          "type": "product",
+          "settings": {
+            "product": "catch-feelings",
+            "order": 1,
+            "description": "<strong>Flirty leather florals</strong> draw attention to Catch Feelings, and a smoky base lingers to leave a lasting impression. For when you’re feeling flirty.",
+            "flip-arrow": "normal",
+            "position-image": "right",
+            "position-image-mobile": "right",
+            "position_horizontal": -1,
+            "position_vertical": 0
+          }
+        },
+        "60f76c9b-e32f-4919-9b37-50b650647cbc": {
+          "type": "product",
+          "settings": {
+            "product": "twin-flame",
+            "order": 5,
+            "description": "Cool and crisp with a <strong>punchy heart</strong>, Twin Flame channels an elusive familiarity through fragrance. For when you're reinventing yourself.",
+            "flip-arrow": "revert",
+            "position-image": "left",
+            "position-image-mobile": "left",
+            "position_horizontal": 0,
+            "position_vertical": 0
+          }
+        },
+        "864ea763-43d6-4638-ba4b-10373ef94e2e": {
+          "type": "product",
+          "settings": {
+            "product": "burn-for-you",
+            "order": 3,
+            "description": "Intense and sensual, Burn For You’s <strong>warm gourmands</strong> and intoxicating spices melt you like a cozy embrace. For when you're empowered by desire.",
+            "flip-arrow": "normal",
+            "position-image": "right",
+            "position-image-mobile": "left",
+            "position_horizontal": 9,
+            "position_vertical": 0
+          }
+        },
+        "732dbbed-a036-415a-80d5-a21290195e06": {
+          "type": "product",
+          "settings": {
+            "product": "lit",
+            "order": 4,
+            "description": "<p>A flourish of bright top notes to cut through the dreamily <strong>hazy woodiness</strong> of aptly named Lit. For when you're diving into your deep inner world.</p>",
+            "flip-arrow": "distinct",
+            "position-image": "left",
+            "position-image-mobile": "right",
+            "position_horizontal": 10,
+            "position_vertical": 0
+          }
+        }
+      },
+      "block_order": [
+        "a07c318c-191b-4890-b0f8-90b89d54dee1",
+        "9e543c26-e457-4570-8cc7-222bbe9bb272",
+        "60f76c9b-e32f-4919-9b37-50b650647cbc",
+        "864ea763-43d6-4638-ba4b-10373ef94e2e",
+        "732dbbed-a036-415a-80d5-a21290195e06"
+      ],
+      "settings": {
+        "background": "shopify://shop_images/Frame_4.jpg",
+        "logo": "shopify://shop_images/image_21.png",
+        "title": "A SENSational $650 giveaway!",
+        "subtitle": "10 winners get lucky",
+        "subhead": "Fragrance AS",
+        "head": "Dynamic AS You are",
+        "description": "Enter to win your pick of a long-lasting, clean fragrance that captures your <i>ever-changing energy.</i>"
+      }
+    },
+    "91b8e4c9-54d5-405a-a555-88b39a6ae616": {
+      "type": "suscribe-blue",
+      "blocks": {
+        "8b7097cb-b569-4921-87d2-70af8167bbef": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/Group_388.png",
+            "label": "Clean, Long Lasting Scents"
+          }
+        },
+        "d2ce9dc9-19c0-4fa4-84b9-8ba89e47cb6a": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.png",
+            "label": "Vegan"
+          }
+        },
+        "e74ecf56-2ecb-4b8a-9cdc-a90051275742": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/Group_387.png",
+            "label": "Cruelty-Free"
+          }
+        },
+        "bbdfa82b-6d19-4d88-8a7f-a821eaf6a6c1": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/eco_4a6af4a1-3f6f-446d-995a-5e05547cf48f.png",
+            "label": "Eco-Conscious"
+          }
+        },
+        "6e38abd9-dfac-46a8-a6d6-5a295b474ada": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/Female_0c672c95-4dbb-445b-9ddb-c5a014d70c3a.png",
+            "label": "Female + BIPOC Founded"
+          }
+        },
+        "48026a76-ca46-40a3-a843-755c280f1344": {
+          "type": "valueprop",
+          "settings": {
+            "icon": "shopify://shop_images/Group_83497dd5-d3e6-47a2-beb7-02240cc4c304.png",
+            "label": "Purpose Driven"
+          }
+        }
+      },
+      "block_order": [
+        "8b7097cb-b569-4921-87d2-70af8167bbef",
+        "d2ce9dc9-19c0-4fa4-84b9-8ba89e47cb6a",
+        "e74ecf56-2ecb-4b8a-9cdc-a90051275742",
+        "bbdfa82b-6d19-4d88-8a7f-a821eaf6a6c1",
+        "6e38abd9-dfac-46a8-a6d6-5a295b474ada",
+        "48026a76-ca46-40a3-a843-755c280f1344"
+      ],
+      "settings": {
+        "title": "<small>ENTER TO WIN <i>A FREE</i></small><br><big>full-size <i>fragrance</i></big>",
+        "description": "Step into your essence with 5 SENS. Enter to win a full-size fragrance, worth $65, for FREE! There’s no better way to emulate your vibe with a fragrance as dynamic as you are.",
+        "cta_link": "shopify://collections",
+        "cta_label": "SHOP 5 SENS",
+        "review_title": "people are talking",
+        "review_subject": "Absolutely love",
+        "review_author": "Danni P.",
+        "review_comment": "I am enjoying switching between all of the different scents and haven't landed on a favorite yet because they are all great!!",
+        "review_start": 5,
+        "title_form": "Want in? Sign up below for our giveaway for the chance to win a full-size fragrance.",
+        "klaviyo_form_id": "klaviyo-form-U8ySeb",
+        "thumbnail_a": "shopify://shop_images/Copy_of_red-pink_moodboard_1.png",
+        "thumbnail_b": "shopify://shop_images/Copy_of_red-pink_moodboard_2.png",
+        "mobile_invert": true
+      }
+    }
+  },
+  "order": [
+    "discovery",
+    "91b8e4c9-54d5-405a-a555-88b39a6ae616"
+  ]
+}

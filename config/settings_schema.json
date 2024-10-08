@@ -1,0 +1,1442 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ID_within",
+    "theme_version": "1.0.4",
+    "theme_author": "ID_within",
+    "theme_documentation_url": "https:\/\/idwithin.xyz\/en\/manual\/online-store\/themes",
+    "theme_support_url": "https:\/\/support.idwithin.xyz\/"
+  },
+  {
+    "name": "Colors & Styles",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "id": "heading_color",
+        "type": "color",
+        "label": "Headings",
+        "default": "#000"
+      },
+      {
+        "id": "body_color",
+        "type": "color",
+        "label": "Body Text",
+        "default": "#000"
+      },
+      {
+        "id": "link_color",
+        "type": "color",
+        "label": "Links",
+        "default": "#000"
+      },
+      {
+        "type": "checkbox",
+        "id": "link_decoration",
+        "label": "Add underline to links",
+        "default": true
+      },
+      {
+        "id": "background_color",
+        "type": "color",
+        "label": "Background",
+        "default": "#fff",
+        "info": "Changes the background for the base of the entire website."
+      },
+      {
+        "id": "borders_color",
+        "type": "color",
+        "label": "Borders",
+        "default": "#f8f8f8"
+      },
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "id": "header_bg_color",
+        "type": "color",
+        "label": "Background",
+        "default": "#f8f8f8"
+      },
+      {
+        "type": "color",
+        "id": "text_logo_color",
+        "label": "Logo Text",
+        "default": "#000",
+        "info": "If no logo used, text is used of site title in Shopify settings"
+      },
+      {
+        "type": "color",
+        "id": "nav_link_color",
+        "label": "Nav Links",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "nav_link_dropdown_color",
+        "label": "Nav Links Drop Down",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "header_icons_color",
+        "label": "Icon's Color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "cart_bubble_color",
+        "label": "Cart Bubble",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "cart_bubble_number_color",
+        "label": "Cart Bubble Number",
+        "default": "#000"
+      },
+      {
+        "type": "header",
+        "content": "Slide Out Menu (Mobile)"
+      },
+      {
+        "id": "header_bg_color_mobile",
+        "type": "color",
+        "label": "Background",
+        "default": "#1c1b1b"
+      },
+      {
+        "type": "color",
+        "id": "mobile_nav_title_color",
+        "label": "Title",
+        "default": "#fff",
+        "info": "You can also add a title if desired which is found in the Header settings area."
+      },
+      {
+        "type": "color",
+        "id": "mobile_nav_link_color",
+        "label": "Nav Links",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "mobile_child_nav_link_color",
+        "label": "Child Nav Links",
+        "default": "#fff"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "id": "footer_bg_color",
+        "type": "color",
+        "label": "Background",
+        "default": "#f8f8f8"
+      },
+      {
+        "id": "footer_heading_color",
+        "type": "color",
+        "label": "Heading",
+        "default": "#000"
+      },
+      {
+        "id": "footer_text_color",
+        "type": "color",
+        "label": "Text",
+        "default": "#000"
+      },
+      {
+        "id": "footer_icon_color",
+        "type": "color",
+        "label": "Icon",
+        "default": "#000"
+      },
+      {
+        "id": "footer_hyperlink_color",
+        "type": "color",
+        "label": "Hyperlink",
+        "default": "#000"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "id": "button_background_color",
+        "type": "color",
+        "label": "Background",
+        "default": "#000"
+      },
+      {
+        "id": "button_bg_hover_color",
+        "type": "color",
+        "label": "Background Hover",
+        "default": "#fff"
+      },
+      {
+        "id": "button_text_color",
+        "type": "color",
+        "label": "Text",
+        "default": "#fff"
+      },
+      {
+        "id": "button_text_hover_color",
+        "type": "color",
+        "label": "Text Hover",
+        "default": "#000"
+      },
+      {
+        "id": "button_border_color",
+        "type": "color",
+        "label": "Border",
+        "default": "#000"
+      },
+      {
+        "id": "button_border_hover_color",
+        "type": "color",
+        "label": "Border Hover",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "button_text_size",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 14,
+        "info": "Universal on all devices"
+      },
+      {
+        "type": "range",
+        "id": "button_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "unit": "px",
+        "label": "Font Weight",
+        "default": 300,
+        "info": "Universal on all devices"
+      },
+      {
+        "type": "header",
+        "content": "Pagination"
+      },
+      {
+        "id": "pagination_active_color",
+        "type": "color",
+        "label": "Pagination Active Color",
+        "default": "#bababa"
+      },
+      {
+        "id": "pagination_active_text_color",
+        "type": "color",
+        "label": "Pagination Active Color",
+        "default": "#fff"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading Font Family"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font_family",
+        "label": "Font Family",
+        "default": "sans-serif"
+      },
+      {
+        "type": "header",
+        "content": "H1 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h1_desktop",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h1_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h1_mobile",
+        "min": 20,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h1_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "H2 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h2_desktop",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h2_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h2_mobile",
+        "min": 20,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h2_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "H3 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h3_desktop",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h3_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h3_mobile",
+        "min": 20,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h3_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "H4 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h4_desktop",
+        "min": 10,
+        "max": 110,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h4_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h4_mobile",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h4_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "H5 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h5_desktop",
+        "min": 10,
+        "max": 110,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h5_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h5_mobile",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h5_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "H6 Settings"
+      },
+      {
+        "type": "range",
+        "id": "h6_desktop",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h6_line_desktop",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Desktop (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "h6_mobile",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 20,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "h6_line_mobile",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "unit": "px",
+        "label": "Line Height",
+        "default": 1.2,
+        "info": "Mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "Body"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font_family",
+        "label": "Font Family",
+        "default": "sans-serif"
+      },
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "min": 12,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 16
+      },
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "range",
+        "id": "header_desktop_nav_size",
+        "min": 12,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "info": "Desktop only, before slide out nav activates. Works for Parent and Child links.",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "header_mobile_nav_size",
+        "min": 12,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size Slide Cart",
+        "info": "Desktop only, before slide out nav activates. Works for Parent and Child links.",
+        "default": 16
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "range",
+        "id": "footer_heading_size",
+        "min": 12,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Size",
+        "info": "Desktop only (769px+) for all headings.",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "footer_heading_size_mobile",
+        "min": 12,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Size Mobile",
+        "info": "(Max Width 768px)",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "footer_text_size",
+        "min": 12,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "info": "Desktop only (769px+) for all paragraph text and links within the footer.",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "footer_text_size_mobile",
+        "min": 12,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size Mobile",
+        "info": "(Max Width 768px)",
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Page Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "content_width",
+        "min": 900,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Content Width",
+        "default": 1300,
+        "info": "20px padding on each side by default for desktop (769px+), and 10px for mobile (Max 768px), refers to all pages and non full-width sections."
+      },
+      {
+        "type": "range",
+        "id": "content_padding",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding",
+        "default": 75,
+        "info": "Change the padding of the main content area, below the header and above the footer."
+      },
+      {
+        "type": "range",
+        "id": "section_space",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "unit": "px",
+        "label": "Section Space",
+        "default": 75,
+        "info": "The margins on top and bottom of all sections (769px+)"
+      },
+      {
+        "type": "range",
+        "id": "section_space_mobile",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "unit": "px",
+        "label": "Section Space",
+        "default": 50,
+        "info": "The margins on top and bottom of all sections for mobile (Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "Homepage"
+      },
+      {
+        "type": "checkbox",
+        "id": "turn_off_top_margin_hp",
+        "label": "Turn off",
+        "info": "Good if you are using a full width hero or another section which doesn't look right with the global section space",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "range",
+        "id": "header_padding_t_b",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Header Top & Bottom Padding",
+        "default": 25,
+        "info": "Use this to increase the height of the header. If Header is set to fixed then content will adjust accordingly"
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "min": 10,
+        "max": 110,
+        "step": 1,
+        "unit": "px",
+        "label": "Logo Height",
+        "default": 50,
+        "info": "Adjust logo height here to know exact height of header compared to the padding above, only applies for desktop. Mobile header settings below"
+      },
+      {
+        "type": "range",
+        "id": "logo_mobile_height",
+        "min": 10,
+        "max": 110,
+        "step": 1,
+        "unit": "px",
+        "label": "Logo Height Mobile",
+        "default": 30,
+        "info": "Adjust settings for header height mobile (Max 600px)"
+      },
+      {
+        "type": "checkbox",
+        "id": "currency_nav",
+        "label": "Turn On Currney Selector",
+        "info": "If you have different currencies set up in your SHOP account then you can turn this on in the header to let users choose the available currencies to show the product prices in. Will auto hide for mobile and then appear in the slide out menu by default.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Slide Out Mobile Nav",
+    "settings": [
+      {
+        "type": "text",
+        "id": "mobile_menu_title",
+        "label": "Title",
+        "info": "If blank nothing shows"
+      },
+      {
+        "type": "select",
+        "id": "mobile_nav_alignment",
+        "label": "Alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      }
+    ]
+  },
+  {
+    "name": "Slide Out Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "slide_cart_on_off",
+        "label": "Turn On",
+        "info": "When off every time a product is added to the cart, you go straight to the cart page.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "slide_cart_title",
+        "label": "Title",
+        "default": "Cart"
+      },
+      {
+        "type": "text",
+        "id": "view_cart_text",
+        "label": "View Cart",
+        "info": "You can choose to remove this button just by removing the default text, it wil disappear, if you'd prefer just to have the checkout button.",
+        "default": "View Cart"
+      },
+      {
+        "type": "header",
+        "content": "Styles"
+      },
+      {
+        "id": "slide_title_color",
+        "type": "color",
+        "label": "Title",
+        "default": "#000"
+      },
+      {
+        "id": "slide_cart_bg",
+        "type": "color",
+        "label": "Background",
+        "default": "#fff"
+      },
+      {
+        "id": "slide_close_color",
+        "type": "color",
+        "label": "Close Button",
+        "info": "The X at the top right.",
+        "default": "#000"
+      },
+      {
+        "id": "slide_text_color",
+        "type": "color",
+        "label": "Text",
+        "info": "All text on the slide cart including the plus and minus in the quantity buttons and it's border. If you want to get more custom use some CSS code to specifically target the title or price.",
+        "default": "#000"
+      },
+      {
+        "type": "header",
+        "content": "Styles Cart Footer"
+      },
+      {
+        "id": "slide_view_cart_bg",
+        "type": "color",
+        "label": "View Cart Background",
+        "default": "#000"
+      },
+      {
+        "id": "slide_view_cart_bg_hover",
+        "type": "color",
+        "label": "View Cart Background Hover",
+        "default": "#fff"
+      },
+      {
+        "id": "slide_view_cart_color",
+        "type": "color",
+        "label": "Text",
+        "default": "#fff"
+      },
+      {
+        "id": "slide_view_cart_color_hover",
+        "type": "color",
+        "label": "Text Hover",
+        "default": "#000"
+      },
+      {
+        "id": "slide_checkout_bg",
+        "type": "color",
+        "label": "Checkout Background",
+        "default": "#000"
+      },
+      {
+        "id": "slide_checkout_bg_hover",
+        "type": "color",
+        "label": "Checkout Background Hover",
+        "default": "#fff"
+      },
+      {
+        "id": "slide_checkout_color",
+        "type": "color",
+        "label": "Checkout Text",
+        "default": "#fff"
+      },
+      {
+        "id": "slide_checkout_color_hover",
+        "type": "color",
+        "label": "Checkout Text Hover",
+        "default": "#000"
+      }
+    ]
+  },
+  {
+    "name": "Product Cards",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Style",
+        "info": "For all product cards throughout the site within a Collection List. If not using the stacked setting. Then under 480px the text automatically stacks for the smaller screens if you are using both Product title and price."
+      },
+      {
+        "type": "text",
+        "id": "card_text",
+        "label": "Card Text",
+        "info": "Add your own custom text to the card. If left blank then Product Title will show by default."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_price",
+        "label": "Show Product Price",
+        "info": "Choose wether or not to show the product price.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_badge",
+        "label": "Show Badged Buy one get one one free",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_direction",
+        "label": "Stacked",
+        "info": "Choose wether or not the product title is stacked or side by side with the price if it's turned on.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "justify_stacked_content",
+        "label": "Justify Stacked Text",
+        "info": "If you have the stacked option turned on, use this to control the justification of the text.",
+        "options": [
+          {
+            "value": "items-start",
+            "label": "Start"
+          },
+          {
+            "value": "items-center",
+            "label": "Center"
+          },
+          {
+            "value": "items-end",
+            "label": "End"
+          }
+        ],
+        "default": "items-center"
+      },
+      {
+        "type": "select",
+        "id": "justify_card_content",
+        "label": "Justify Card Text",
+        "info": "Choose how the text is justified when the they are not stacked. (If both price and custom text, or product title show).",
+        "options": [
+          {
+            "value": "justify-start",
+            "label": "Start"
+          },
+          {
+            "value": "justify-center",
+            "label": "Center"
+          },
+          {
+            "value": "justify-between",
+            "label": "Spaced Between"
+          },
+          {
+            "value": "justify-evenly",
+            "label": "Spaced Evenly"
+          },
+          {
+            "value": "justify-around",
+            "label": "Spaced Around"
+          },
+          {
+            "value": "justify-end",
+            "label": "End"
+          }
+        ],
+        "default": "justify-between"
+      },
+      {
+        "id": "card_bg_color",
+        "type": "color",
+        "label": "Background",
+        "default": "#000"
+      },
+      {
+        "id": "card_bg_color_hover",
+        "type": "color",
+        "label": "Background Hover",
+        "default": "#fff"
+      },
+      {
+        "id": "card_text_color",
+        "type": "color",
+        "label": "Text Title Color",
+        "default": "#fff"
+      },
+      {
+        "id": "card_price_color",
+        "type": "color",
+        "label": "Price Color",
+        "default": "#fff"
+      },
+      {
+        "id": "card_text_color_hover",
+        "type": "color",
+        "label": "Text Title Color Hover",
+        "default": "#000"
+      },
+      {
+        "id": "card_price_color_hover",
+        "type": "color",
+        "label": "Price Color Hover",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "card_text_size",
+        "min": 14,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "card_text_size_mobile",
+        "min": 8,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size Mobile",
+        "default": 12
+      },
+      {
+        "type": "header",
+        "content": "Card Margin Desktop"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_top",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Top Margin",
+        "default": 10,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_right",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Margin",
+        "default": 10,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_bottom",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom Margin",
+        "default": 10,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_left",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Margin",
+        "default": 10,
+        "info": "(769px+)"
+      },
+      {
+        "type": "header",
+        "content": "Card Margin Mobile"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_top_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Top Margin",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_right_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Margin",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_bottom_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom Margin",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_margin_left_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Margin",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "Text Box Padding Desktop"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_top",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Top Padding",
+        "default": 15,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_right",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Padding",
+        "default": 15,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_bottom",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom Padding",
+        "default": 15,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_left",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Padding",
+        "default": 15,
+        "info": "(769px+)"
+      },
+      {
+        "type": "header",
+        "content": "Text Box Padding Mobile"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_top_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Top Padding",
+        "default": 10,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_right_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Padding",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_bottom_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom Padding",
+        "default": 10,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_left_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Padding",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "header",
+        "content": "Effects"
+      },
+      {
+        "type": "select",
+        "id": "card_effect",
+        "label": "Card Image",
+        "info": "Choose from two effects, a slight image zoom, or swapping to the last product image in your image order. Both occur on mouse hover of product card image.",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "zoom",
+            "label": "Zoom"
+          },
+          {
+            "value": "swap_image",
+            "label": "Swap Image"
+          }
+        ],
+        "default": "swap_image"
+      },
+      {
+        "type": "checkbox",
+        "id": "turn_on_shadow",
+        "label": "Turn On Shadow",
+        "info": "Add a shadow effect to all the cards site wide, choose the colour below",
+        "default": false
+      },
+      {
+        "id": "card_shaow_effect",
+        "type": "color",
+        "label": "Shadow Effect Colour",
+        "default": "#f8f8f8"
+      },
+      {
+        "type": "header",
+        "content": "Card Border Radius"
+      },
+      {
+        "type": "range",
+        "id": "border_radius_top_left",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius Top Left",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "border_radius_top_right",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius Top Right",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "border_radius_bottom_right",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius Bottom Right",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "border_radius_bottom_left",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Border Radius Bottom Left",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Sale Badge",
+        "info": "If a product is on sale then a badge will appear, style it here."
+      },
+      {
+        "id": "save_background",
+        "type": "color",
+        "label": "Background Color",
+        "default": "#fff"
+      },
+      {
+        "id": "save_text_color",
+        "type": "color",
+        "label": "Text Color",
+        "default": "#000"
+      },
+      {
+        "type": "text",
+        "id": "save_text",
+        "label": "Text",
+        "default": "SALE"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Accounts"
+      },
+      {
+        "type": "text",
+        "id": "twitter_link",
+        "label": "Twitter",
+        "info": "https:\/\/twitter.com\/shopify",
+        "default": "https:\/\/twitter.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "facebook_link",
+        "label": "Facebook",
+        "info": "https:\/\/facebook.com\/shopify",
+        "default": "https:\/\/facebook.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "pinterest_link",
+        "label": "Pinterest",
+        "info": "https:\/\/pinterest.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "instagram_link",
+        "label": "Instagram",
+        "info": "http:\/\/instagram.com\/shopify",
+        "default": "http:\/\/instagram.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_link",
+        "label": "TikTok",
+        "info": "https:\/\/tiktok.com\/@shopify"
+      },
+      {
+        "type": "text",
+        "id": "snapchat_link",
+        "label": "Snapchat",
+        "info": "https:\/\/www.snapchat.com\/add\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "youtube_link",
+        "label": "YouTube",
+        "info": "https:\/\/www.youtube.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "vimeo_link",
+        "label": "Vimeo",
+        "info": "https:\/\/vimeo.com\/shopify"
+      }
+    ]
+  },
+  {
+    "name": "Extra",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Customisations",
+        "info": "Mostly for web developers here to turn on and off the custom JS or CSS files when further adapting this theme."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_custom_css",
+        "label": "Show custom CSS file in Header",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_custom_js",
+        "label": "Show custom JS file in Header",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Homepage"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_swiperJS",
+        "label": "Turn On SwiperJS Homepage",
+        "info": "Uncheck this to disable the SwiperJS scripts on the homepage if you are not using a slider in any of the sections. Can help with speed slightly.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Ingredients Pop Up",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Pop Up Conent",
+        "info": "Edit the ingredients pop up that appears site wide"
+      },
+      {
+        "type": "textarea",
+        "id": "ingredients",
+        "label": "Text",
+        "default": "ALCOHOL DENAT., FRAGRANCE (PARFUM), WATER (AQUA), D-LIMONENE, BENZYL ALCOHOL, LINALOOL, CITRONELLOL, AMYL CINNAMIC ALDEHYDE (AMYL CINNAMAL), HEXYL CINNAMIC ALDEHYDE, CITRAL, AMYL CINNAMIC ALCOHOL (AMYLCINNAMYL ALCOHOL), BENZYL BENZOATE."
+      },
+      {
+        "type": "header",
+        "content": "Klaviyo Forms ID"
+      },
+      {
+        "type": "textarea",
+        "id": "klaviyo_form_id_css",
+        "label": "Add ID's separated by colum",
+        "default": "USxQ2f,T8Gncu"
+      }
+    ]
+  }
+]

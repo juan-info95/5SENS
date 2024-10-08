@@ -1,0 +1,121 @@
+<style>
+  #custom-popup {
+    align-items: center;
+    justify-content: center;
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 10000;
+  }
+
+  #custom-popup > div {
+    z-index: 1001;
+  }
+
+  #custom-popup > div > div {
+    background-image: url('{{ 'PopUp-Desktop.png' | asset_url }}');
+    background-size: cover;
+    position: relative;
+    width: 720px;
+    height: 300px;
+    margin: 10% auto;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  #close-popup {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #000;
+    font-size: 30px;
+  }
+
+  #close-popup svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+  }
+
+  #close-popup svg path {
+    stroke: black;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #custom-popup .botton-shop { /* Esto apuntará al botón SHOW NOW */
+    font-weight: 700;
+    background-color: #271B6B;
+    color: #fff;
+    padding: 9px;
+    text-decoration: none;
+    max-width: 276px;
+    max-height: 52px;
+    font-size: 24px;
+    line-height: 34px;
+    display: flex;
+    justify-content: center;
+    margin: 180px 10px 20px 370px;
+  }
+  #close-popup{
+    position:absolute;
+    right:10px;
+    top:10px;
+    color:#000;
+    font-size:30px;
+  }
+
+  @media (max-width: 1024px) {
+    #custom-popup > div > div {
+    background-image: url('{{ 'PopUp-Mobile.png' | asset_url }}');
+    background-size: cover;
+    position: relative;
+    width: 314px;
+    height: 502px;
+    margin: 10% auto;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+  }
+  #custom-popup .botton-shop {
+    margin: 400px 10px 20px 22px;
+    font-size: 20px;
+    width: 180px;
+    height: 40px;
+    line-height: 28px;
+    padding: 6px;
+  }
+  }
+</style>
+
+<section id="section-popup">
+  <div id="custom-popup"  >
+    <div>
+      <div>
+        <button id="close-popup" >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 6L18 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <a href="/collections" class="botton-shop">
+          SHOP NOW
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "section-popup",
+    "settings": [ ]
+  }
+{% endschema %}

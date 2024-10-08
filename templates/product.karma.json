@@ -1,0 +1,385 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "product_title_size": 32,
+            "product_title_size_mobile": 26,
+            "product_title_color": "#000000"
+          }
+        },
+        "b18c48d2-bb08-4c9e-954b-0cc4f246299b": {
+          "type": "fragrance-family",
+          "settings": {
+            "fragrance_family": "warm-spicy",
+            "fragrance_type": "woody-spices"
+          }
+        },
+        "variant_selector": {
+          "type": "variant_selector",
+          "settings": {
+            "variant_look": "swatches"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {
+            "show_quantity_label": false,
+            "side_by_side": true,
+            "reversed": false,
+            "atc_background_color": "#dfc8b7",
+            "atc_bg_hover_color": "#000000",
+            "atc_text_color": "#000000",
+            "atc_text_size": 14,
+            "atc_text_size_mobile": 12,
+            "atc_weight": 400
+          }
+        },
+        "fb86c8dc-e16c-44c2-b005-affe61e6cf4e": {
+          "type": "purchased_count",
+          "settings": {
+            "caption": "purchased last 24 hours"
+          }
+        },
+        "0268ad8b-0e0e-4419-bec6-e504776542fe": {
+          "type": "hightlights",
+          "settings": {
+          }
+        },
+        "47be9a13-2a84-485b-a364-07353908361a": {
+          "type": "key-notes",
+          "settings": {
+            "key_notes": "Atlas Cedarwood",
+            "key_notes_two": "Madagascar Vanilla",
+            "key_notes_three": "Clove Leaf",
+            "key_notes_four": "Cashmere Musk",
+            "key_notes_five": "Amber"
+          }
+        },
+        "d7d71375-40f1-4a43-b564-93e617f8bffb": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {
+            "title": "<p>This limited edition set features a full size and travel size.</p><p><br/>The<em> </em><strong>Burn For You </strong>perfume set contains:</p><p>- 1 <strong>Burn For You </strong>10 ML Eu de Parfum<br/>- 1 <strong>Burn For You </strong>30 ML Eu de Parfum</p>",
+            "text_sub_text_size": 16,
+            "text_sub_text_size_mobile": 10,
+            "text_sub_text_color": "#000000"
+          }
+        },
+        "84a7191a-7088-4570-b903-2c9affbf5724": {
+          "type": "what-it-is",
+          "settings": {
+            "what-it-is": "A lead of Atlas mountain cedarwood and Madagascar vanilla hit you like a hug in this warm, woody, irresistibly cozy gourmand scent. But let Burn For You linger, and it slips into something more intimate: a warm and spicy heart of clove, cashmere, and amber linger on the skin to make you feel empowered by desire. Ignite feelings so sparks fly.",
+            "what-it-is-bundle": "<p>This limited edition set features a full size and travel size. <br/>The<em> </em><strong>Burn For You </strong>perfume set contains:</p><p>-  1 <strong>Burn For You </strong>10 ML Eu de Perfum<br/>- 1 <strong>Burn For You </strong>30 ML  Eu de Perfum</p><p>A lead of Atlas mountain cedarwood and Madagascar vanilla hit you like a hug in this warm, woody, irresistibly cozy gourmand scent. But let Burn For You linger, and it slips into something more intimate: a warm and spicy heart of clove, cashmere, and amber linger on the skin to make you feel empowered by desire. Ignite feelings so sparks fly.</p>",
+            "what-it-is-without": "All 5 SENS fragrances are formulated with the highest quality clean ingredients so you can spritz with confidence. Our fine fragrances are formulated with sustainable ingredients and without phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more."
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b18c48d2-bb08-4c9e-954b-0cc4f246299b",
+        "variant_selector",
+        "quantity",
+        "fb86c8dc-e16c-44c2-b005-affe61e6cf4e",
+        "0268ad8b-0e0e-4419-bec6-e504776542fe",
+        "47be9a13-2a84-485b-a364-07353908361a",
+        "d7d71375-40f1-4a43-b564-93e617f8bffb",
+        "84a7191a-7088-4570-b903-2c9affbf5724"
+      ],
+      "settings": {
+        "slider_sticky": false,
+        "product_media_layout": "media_default",
+        "show_arrows": true,
+        "arrow_color": "#000000",
+        "arrow_size_desktop": 16,
+        "show_pagination": true,
+        "pagination_color": "#000000",
+        "product_info_sticky": true,
+        "ingredients": "ALCOHOL DENAT., FRAGRANCE (PARFUM), WATER (AQUA), EUGENOL, D-LIMONENE, ISOEUGENOL, CITRAL."
+      }
+    },
+    "1660991874ee224a06": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 20,
+        "inner_padding_mobile": 20,
+        "desktop_height": 720,
+        "mobile_height": 480,
+        "bg_video": "https://cdn.shopify.com/videos/c/o/v/8fd555b052c14b4393c0cb03e61e34bd.mp4",
+        "bg_video_mobile": "",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 1000,
+        "text_box_width_mobile": 290,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "",
+        "paragraph": "",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": false,
+        "title_color": "#000000",
+        "title_size": 40,
+        "title_size_mobile": 20,
+        "custom_settings_paragraph": false,
+        "paragraph_color": "#000000",
+        "paragraph_size": 14,
+        "paragraph_size_mobile": 14,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "1661156157ca2dae7c": {
+      "type": "section-double-slider",
+      "blocks": {
+        "7a74f654-b999-489e-a20a-93eb2377b0a9": {
+          "type": "slider-left",
+          "settings": {
+            "image_left": "shopify://shop_images/BFINGREDIENTS_SPLIT_SCREEN-01_1.png",
+            "image_left_two": "shopify://shop_images/BFYINGREDIENTS_SPLIT_SCREEN-02_56399dce-d1ca-4926-ac21-081546185bf9.png",
+            "image_left_three": "shopify://shop_images/BFINGREDIENTS_SPLIT_SCREEN-03.png"
+          }
+        },
+        "9e15e4bb-b378-4c59-8c2f-9140876b7601": {
+          "type": "slider-right",
+          "settings": {
+            "image_right": "shopify://shop_images/BFINGREDIENTS_SPLIT_SCREEN-04.png",
+            "image_right_two": "shopify://shop_images/BFINGREDIENTS_SPLIT_SCREEN-05.png",
+            "image_right_three": "shopify://shop_images/BFINGREDIENTS_SPLIT_SCREEN-01_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "7a74f654-b999-489e-a20a-93eb2377b0a9",
+        "9e15e4bb-b378-4c59-8c2f-9140876b7601"
+      ],
+      "settings": {
+        "image_absolute": "shopify://shop_images/5SENS_marketing_images_BFY_5.png",
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1310
+      }
+    },
+    "166437979895dfb049": {
+      "type": "apps",
+      "blocks": {
+        "0de98f72-b0f8-4b12-948f-cb01ff7a4892": {
+          "type": "shopify://apps/yotpo-product-reviews-ugc/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "0de98f72-b0f8-4b12-948f-cb01ff7a4892"
+      ],
+      "settings": {
+      }
+    },
+    "1661158380f540db5c": {
+      "type": "section-featured-collection",
+      "settings": {
+        "title": "Other Fragrances",
+        "featured_collection": "homepage-mobile",
+        "no_of_products_to_show": 5,
+        "justify_content": "justify-between",
+        "card_m_auto": true,
+        "justify_content_mobile": "center",
+        "card_width": "col-20",
+        "card_padding_left": 5,
+        "card_padding_right": 5,
+        "card_padding_left_mobile": 10,
+        "card_padding_right_mobile": 10,
+        "card_width_mobile": false,
+        "lazy_loading": true,
+        "title_custom": true,
+        "title_color": "#000000",
+        "title_size": 30,
+        "title_mobile_size": 24,
+        "title_weight": 300
+      }
+    },
+    "1661158990e44a107c": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“I never thought I would like a scent like Burn For You but now that I've tried it, I'm hooked. It starts with a deep smokiness and evolves into a gourmand vanilla that is simply. I've never felt so sensual and irresistible in my life.”</p>",
+            "person": "- Mariana E.",
+            "button": false
+          }
+        },
+        "2cb2ca64-379f-44f4-b503-265338296141": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Burn For You is quickly becoming my signature scent! It lasts all day - it's addicting! The combinations of warmth and spiciness leave you feeling so captivating.”</p>",
+            "person": "- Teri W.",
+            "button": false
+          }
+        },
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“It's warm and woody, but also so beautiful. Burn For You is unique in the way it melts into your skin. It evokes this sexiness that keeps me reaching for it. ”</p>",
+            "person": "- Emily I.",
+            "button": false
+          }
+        }
+      },
+      "block_order": [
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73",
+        "2cb2ca64-379f-44f4-b503-265338296141",
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "",
+        "star_color": "#000000"
+      }
+    },
+    "166115928112138d67": {
+      "type": "section-double-block",
+      "blocks": {
+        "95b07e8a-d761-44ce-a59a-44236d548da3": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "60567030-52aa-48a8-b431-34cf76c64e08": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "95b07e8a-d761-44ce-a59a-44236d548da3",
+        "60567030-52aa-48a8-b431-34cf76c64e08"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1660991874ee224a06",
+    "1661156157ca2dae7c",
+    "166437979895dfb049",
+    "1661158380f540db5c",
+    "1661158990e44a107c",
+    "166115928112138d67"
+  ]
+}

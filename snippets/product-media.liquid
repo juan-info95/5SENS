@@ -1,0 +1,17 @@
+{% case media.media_type %}
+    {% when 'image' %}
+    <img src="{{ media | img_url: 'original' }}" alt="{{ media.preview_image.alt }}" height="{{ media.height }}" width="{{ media.width }}" class="w-full" loading="lazy">
+
+    {% when 'external_video' %}
+    {{ media | external_video_tag: class: 'w-full h-320'}}
+
+    {% when 'video' %}
+    {{ media | video_tag: controls: true, class: 'w-full h-full', image_size: "720x810" }}
+    
+    {% when 'model' %}
+    {{ media | model_viewer_tag }}
+
+    {% else %}
+    {{ media | media_tag }}
+        
+{% endcase %}

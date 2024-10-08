@@ -1,0 +1,89 @@
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+{%- unless product.has_only_default_variant -%}
+<variant-radios class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
+  {%- for option in product.options_with_values -%}
+  <fieldset class="js product-form__input">
+    {% unless product.tags contains "isGifCard" %}
+      <legend class="form__label weight-700">{{ option.name }}</legend>
+    {% endunless %}
+    {%- for value in option.values -%}
+    <input type="radio" id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+           name="{{ option.name }}"
+           value="{{ value | escape }}"
+           form="{{ product_form_id }}"
+           {% if option.selected_value == value %}checked{% endif %}
+           >
+    <label class="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}" for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+      {{ value }}
+    </label>
+
+    <style>
+      input#{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}:checked + label.{{ section.id }}-{{ option.position }}-{{ forloop.index0 }} {
+        border-color: #000;
+    background:#DFC8B7;
+      }
+    </style>
+    
+    {%- endfor -%}
+  </fieldset>
+  {%- endfor -%}
+  <script type="application/json">
+     {{ product.variants | json }}
+  </script>
+</variant-radios>
+{%- endunless -%}
+
+<noscript class="product-form__noscript-wrapper-{{ section.id }}">
+  <div class="product-form__input{% if product.has_only_default_variant %} hidden{% endif %}">
+    <label class="form__label weight-700" for="Variants-{{ section.id }}">{{ 'products.product.product_variants' | t }}</label>
+    <div class="select">
+      <select name="id" id="Variants-{{ section.id }}" class="select__select" form="{{ product_form_id }}">
+        {%- for variant in product.variants -%}
+        <option
+                {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+                {% if variant.available == false %}disabled{% endif %}
+                value="{{ variant.id }}"
+                >
+          {{ variant.title }}
+          {%- if variant.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}
+           - {{ variant.price | money | strip_html }}
+        </option>
+        {%- endfor -%}
+      </select>
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+</noscript>
+
+<style>
+  fieldset.js.product-form__input input {
+    display: none;
+  }
+
+  fieldset.js.product-form__input label {
+    border: 1px solid #F5EDE6;
+    padding: 15px 20px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    display:inline-block;
+    cursor: pointer;
+    background:#F5EDE6;
+  }
+
+  fieldset.js.product-form__input legend {
+    padding-top:0;
+      padding-bottom:10px;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.03em;
+  }
+
+  fieldset.js.product-form__input {
+    padding-left: 0;
+    margin-left:0;
+  }
+
+    fieldset.js.product-form__input label {
+      margin-bottom:5px;
+    }
+</style>

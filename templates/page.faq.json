@@ -1,0 +1,348 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-faq",
+      "blocks": {
+        "db531a85-f17a-496b-9bea-3c3e32bec848": {
+          "type": "select",
+          "settings": {
+            "title-top": "Products",
+            "anchor": "products",
+            "title": "Are your fragrances clean?",
+            "answer": "<p>All 5 SENS fragrances are formulated with the highest quality ingredients so you can spritz with confidence. Our fine fragrances are formulated with sustainable ingredients and without phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more. </p>",
+            "answer_html": ""
+          }
+        },
+        "a7ac7ddb-04c4-4e4d-ad80-096d2856e947": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "I am allergic to traditional fragrances. Can I wear yours?",
+            "answer": "<p>Our fragrances are clean. All 5 SENS fragrances are formulated with the highest quality ingredients so you can spritz with confidence. Our fine fragrances are formulated with sustainable ingredients and without phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more. For the full list, check out the ingredients tab. The only way to be absolutely certain if you will have an allergic reaction is to test any fragrance on a small patch of your skin before using it, which we recommend. Everyone reacts differently to personal care and fragrance, so if you know you are sensitive or have any questions about allergies, we are here to answer questions.</p>",
+            "answer_html": ""
+          }
+        },
+        "b48ce048-3ea1-49cd-a004-77ea828da646": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Are your products cruelty free?",
+            "answer": "<p>Yes, our fragrances are never tested on animals. In addition, our materials are never sourced from threatened or endangered plant species or ecosystems.</p>",
+            "answer_html": ""
+          }
+        },
+        "9a589718-f919-4e3f-90ff-ee8f448c6449": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "What is your packaging made from?",
+            "answer": "<p>We’re serious about some R&R - <strong>reducing</strong> <strong>and recycling</strong>  from conception to creation. Plus, we want to extend the life of your little 5 SENS bottle for as long as possible. That’s why we:</p>",
+            "answer_html": "<ul>\n<li>Use glass for our fragrance bottles that can be upclyced and recycled.</li>\n<li>Use recyclable wood for our fragrance bottle caps.</li>\n<li>Opt for 35% <strong>PCR</strong> (post-consumer recycled) plastic for our inner wood caps</li>\n<li>Use fully recyclable paperboard for our outer carton packaging.</li>\n</ul>"
+          }
+        },
+        "9dc57993-68f0-4772-a93e-80c9ab3ccbba": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "How do you give back?",
+            "answer": "<p>At 5 SENS we want to make a positive impact in the world. Our scents capture moods and inspire moments. We know that every day is not a good day filled with a good mood and only good moments. That’s why we partnered with Bring Change to Mind to end the stigma and discrimination surrounding mental illness. We believe communication can end the stigma around mental health and save lives. These conversations should start early. That’s why we are donating 1% of our profits to Bring Change to Mind’s High School Program which gives teens a platform to share their voices and raise awareness around mental health. Our goal is to empower students to educate one another, and their communities, and to create a culture of peer support within their schools. Together, we’ll fight the stigma around mental illness.</p>",
+            "answer_html": ""
+          }
+        },
+        "61e326f3-2bbb-48ec-942b-828bd662b0d8": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Are you focused on sustainability?",
+            "answer": "<p>To us, talking sustainability and doing sustainability are very different. That’s why we’re making sure to outline our practices from the get-go, with a clear emphasis on specific steps towards our cleaner, greener, better smelling future. No: wishy-washy greenwashing. Yes: full accountability, always. </p><p><strong>Dirty Talk</strong></p><p>We’re willing to get down and dirty in order to be that much greener. That’s why we’re committed to:</p>",
+            "answer_html": "<ul>\n<li>Avoid single-use plastic anywhere we can. Our packaging is made entirely from <strong>recycled glass, wood,</strong> and <strong>PCR</strong> (post-consumer recycled) plastic.</li>\n<li>Reducing emissions in our manufacturing process by using cullet (scrap) that melts at a lower temperature.</li>\n<a href=\"/pages/sustainability\">Sustainability</a>\n</ul>"
+          }
+        },
+        "12fe7b90-8df6-4071-b4b8-e7bde964b061": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Do you offer samples?",
+            "answer": "<p>When you purchase our discovery kit you get a 2 ml sample of our 5 fine fragrances. You can sample each and you will receive a promo code via email to receive $20 off your first purchase of a full size 30 ml fragrance. If you experience an issue receiving the email or promo code, you can reach out to us at help@5sens.co and our client service team will happily assist.</p>",
+            "answer_html": ""
+          }
+        },
+        "2d7aa2d3-ae02-4d4f-b7bb-2b17460be241": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "How do I redeem my promo code?",
+            "answer": "<p>If you bought a discovery kit and want to order a 30 ml full size fine fragrance bottle, you can use your promo code at checkout for $20 off your purchase. The promo code expires 45 days after receiving it.</p>",
+            "answer_html": ""
+          }
+        },
+        "8aae83dd-31c3-4fc8-bcf7-c95dc3b551b6": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "What is your shipping policy?",
+            "answer": "<p>5 SENS offers free standard shipping in the contiguous US on all orders over $65 after any discounts have been applied, and before applicable taxes and shipping fees. For orders under $65, there is a flat fee of $5.00 per order.  Click <a href=\"https://5sens.co/policies/shipping-policy\" title=\"https://5sens.co/policies/shipping-policy\">here</a> to read our complete shipping policy</p>",
+            "answer_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "db531a85-f17a-496b-9bea-3c3e32bec848",
+        "a7ac7ddb-04c4-4e4d-ad80-096d2856e947",
+        "b48ce048-3ea1-49cd-a004-77ea828da646",
+        "9a589718-f919-4e3f-90ff-ee8f448c6449",
+        "9dc57993-68f0-4772-a93e-80c9ab3ccbba",
+        "61e326f3-2bbb-48ec-942b-828bd662b0d8",
+        "12fe7b90-8df6-4071-b4b8-e7bde964b061",
+        "2d7aa2d3-ae02-4d4f-b7bb-2b17460be241",
+        "8aae83dd-31c3-4fc8-bcf7-c95dc3b551b6"
+      ],
+      "settings": {
+        "quick_links_title": "Quick Links",
+        "quick_link_1": "Products",
+        "quick_link_1_anchor": "products",
+        "quick_link_2": "Returns",
+        "quick_link_2_anchor": "returns",
+        "quick_link_3": "Accessibility",
+        "quick_link_3_anchor": "accessibility",
+        "quick_link_4": "Promo Codes",
+        "quick_link_4_anchor": "promo",
+        "quick_link_5": "",
+        "quick_link_5_anchor": "",
+        "quick_link_6": "",
+        "quick_link_6_anchor": "",
+        "quick_link_7": "",
+        "quick_link_7_anchor": "",
+        "quick_link_8": "",
+        "quick_link_8_anchor": "",
+        "quick_link_9": "",
+        "quick_link_9_anchor": "",
+        "quick_link_10": "",
+        "quick_link_10_anchor": ""
+      }
+    },
+    "6584cc5b-be46-4b0a-b136-fcd359b12afe": {
+      "type": "template-faq",
+      "blocks": {
+        "d195eec7-c7f9-450f-8952-2cd5577ad244": {
+          "type": "select",
+          "settings": {
+            "title-top": "Returns",
+            "anchor": "returns",
+            "title": "What is your return policy?",
+            "answer": "<p><em>We offer returns on all orders $65 and over within 14 days of delivery. To initiate a return, please reach out to us directly at help@5sens.co and our team will assist you. Please include the order number and a reason for the return. Discovery sets are not available for return unless it arrives damaged.</em></p>",
+            "answer_html": ""
+          }
+        },
+        "f48b2664-992f-442e-aa64-d1aea5d46e33": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "How do I make a return?",
+            "answer": "<p>To initiate a return, please reach out to us directly at help@5sens.co with your order number and the issue. Our client service team will provide a return number which needs to be added on top of the box. The customer will need to ship the product back while covering the shipping cost and provide a tracking to our client service team by emailing help@5sens.co.</p>",
+            "answer_html": ""
+          }
+        },
+        "48507209-c053-4e34-8306-1fcc93608d60": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "How do you refund?",
+            "answer": "<p>Our team will issue a refund for valid requests within 3-4 business days once the product arrives at our warehouse. Refunds are issued back to the payment method used to place the order. Your financial institution may take up to 10 business days to post the refund to your account. Please note that your original shipping charge (if any) is not refundable.</p>",
+            "answer_html": ""
+          }
+        },
+        "bee9a057-2e81-413a-89a3-9067f976c5ae": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Can I amend my order once it has been placed?",
+            "answer": "<p>In order to get your purchase to you as quickly as possible, we begin processing all orders as soon as they are received. As a result, we are unable to make adjustments to items or guarantee that we will be able to accommodate any cancellation/alterations requests.</p><p>5 SENS does not take responsibility for orders placed with the incorrect shipping address.</p>",
+            "answer_html": ""
+          }
+        },
+        "9655dfc3-2dc4-4a19-8e5d-ccd9828386b8": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Gift With Purchases",
+            "answer": "<p>All gifts with purchase cannot be returned for a refund or exchange. If you have any other issues or questions in regard to the gift with purchase, please email help@5sens.co.</p>",
+            "answer_html": ""
+          }
+        },
+        "27947406-cdf8-435f-8572-d24db5fa1741": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Do we offer Replacements?",
+            "answer": "<p>We do not offer product replacement unless the wrong product was shipped to the consumer. Our client service team may ask the consumer to provide an image of the incorrect product, which is then shared with our quality team to ensure that future orders are shipped without errors.</p>",
+            "answer_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "d195eec7-c7f9-450f-8952-2cd5577ad244",
+        "f48b2664-992f-442e-aa64-d1aea5d46e33",
+        "48507209-c053-4e34-8306-1fcc93608d60",
+        "bee9a057-2e81-413a-89a3-9067f976c5ae",
+        "9655dfc3-2dc4-4a19-8e5d-ccd9828386b8",
+        "27947406-cdf8-435f-8572-d24db5fa1741"
+      ],
+      "settings": {
+        "quick_links_title": "",
+        "quick_link_1": "",
+        "quick_link_1_anchor": "",
+        "quick_link_2": "",
+        "quick_link_2_anchor": "",
+        "quick_link_3": "",
+        "quick_link_3_anchor": "",
+        "quick_link_4": "",
+        "quick_link_4_anchor": "",
+        "quick_link_5": "",
+        "quick_link_5_anchor": "",
+        "quick_link_6": "",
+        "quick_link_6_anchor": "",
+        "quick_link_7": "",
+        "quick_link_7_anchor": "",
+        "quick_link_8": "",
+        "quick_link_8_anchor": "",
+        "quick_link_9": "",
+        "quick_link_9_anchor": "",
+        "quick_link_10": "",
+        "quick_link_10_anchor": ""
+      }
+    },
+    "88fb163d-facd-4599-9d1a-4d73693b46ba": {
+      "type": "template-faq",
+      "blocks": {
+        "622b35e4-d805-4806-bfb0-7c7bec0b33f1": {
+          "type": "select",
+          "settings": {
+            "title-top": "Accessibility",
+            "anchor": "accessibility",
+            "title": "Is your website ADA compliant?",
+            "answer": "<p>Updates to our website are being made constantly, so any pages or sections that are not technologically solved are updating to become more accessible. If you need any help with our website or encounter any difficulty for any reason, please let us know by emailing us at help@5sens.co so that we may assist you.</p>",
+            "answer_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "622b35e4-d805-4806-bfb0-7c7bec0b33f1"
+      ],
+      "settings": {
+        "quick_links_title": "",
+        "quick_link_1": "",
+        "quick_link_1_anchor": "",
+        "quick_link_2": "",
+        "quick_link_2_anchor": "",
+        "quick_link_3": "",
+        "quick_link_3_anchor": "",
+        "quick_link_4": "",
+        "quick_link_4_anchor": "",
+        "quick_link_5": "",
+        "quick_link_5_anchor": "",
+        "quick_link_6": "",
+        "quick_link_6_anchor": "",
+        "quick_link_7": "",
+        "quick_link_7_anchor": "",
+        "quick_link_8": "",
+        "quick_link_8_anchor": "",
+        "quick_link_9": "",
+        "quick_link_9_anchor": "",
+        "quick_link_10": "",
+        "quick_link_10_anchor": ""
+      }
+    },
+    "f84cac62-6def-424a-a935-60a0925ea235": {
+      "type": "template-faq",
+      "blocks": {
+        "3a7149d2-ab87-478d-a758-6d099746d467": {
+          "type": "select",
+          "settings": {
+            "title-top": "Promo Codes",
+            "anchor": "promo",
+            "title": "How do I use a promo code on 5sens.co?",
+            "answer": "<p>If you have a valid code, you can enter it at checkout to redeem. If you have issues adding the code please email help@5sens.co.</p>",
+            "answer_html": ""
+          }
+        },
+        "6841c762-df6b-482b-b859-46e150c57d4d": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "Why isn't my promo code working?",
+            "answer": "<p>Please make sure that the promo code is entered correctly with no typos and that it has not expired.  If the code was entered correctly and is still valid but didn’t apply to your order, items in your cart may be excluded from the offer. Please also note that promo codes may not be combined.</p>",
+            "answer_html": ""
+          }
+        },
+        "56376d79-6077-46d3-9c72-c2633c984830": {
+          "type": "select",
+          "settings": {
+            "title-top": "",
+            "anchor": "",
+            "title": "What are the promo code terms and conditions?",
+            "answer": "<p>Promo codes cannot be applied to previously placed orders. Promo codes cannot be combined nor are they transferable or redeemable for cash or credit. Certain items may be excluded from promo codes. To apply a promo code, you must enter it prior to completing your order.</p>",
+            "answer_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "3a7149d2-ab87-478d-a758-6d099746d467",
+        "6841c762-df6b-482b-b859-46e150c57d4d",
+        "56376d79-6077-46d3-9c72-c2633c984830"
+      ],
+      "settings": {
+        "quick_links_title": "",
+        "quick_link_1": "",
+        "quick_link_1_anchor": "",
+        "quick_link_2": "",
+        "quick_link_2_anchor": "",
+        "quick_link_3": "",
+        "quick_link_3_anchor": "",
+        "quick_link_4": "",
+        "quick_link_4_anchor": "",
+        "quick_link_5": "",
+        "quick_link_5_anchor": "",
+        "quick_link_6": "",
+        "quick_link_6_anchor": "",
+        "quick_link_7": "",
+        "quick_link_7_anchor": "",
+        "quick_link_8": "",
+        "quick_link_8_anchor": "",
+        "quick_link_9": "",
+        "quick_link_9_anchor": "",
+        "quick_link_10": "",
+        "quick_link_10_anchor": ""
+      }
+    }
+  },
+  "order": [
+    "template",
+    "6584cc5b-be46-4b0a-b136-fcd359b12afe",
+    "88fb163d-facd-4599-9d1a-4d73693b46ba",
+    "f84cac62-6def-424a-a935-60a0925ea235"
+  ]
+}

@@ -1,0 +1,153 @@
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script type="module" src="{{ 'slick.min.js' | asset_url }}"></script>
+
+{{- 'slick-theme.css' | asset_url | stylesheet_tag: preload: true -}}
+{{- 'slick.css' | asset_url | stylesheet_tag: preload: true -}}
+
+<div class="section-space">
+  <div class="testimonials--custom--wrapper--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %} container_testimonials">
+    {% if section.settings.title != blank %}
+      <h2 class="text-center">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="flex justify-between testimonials">
+      
+     {% for block in section.blocks %}  
+    <div class="col-30 text-center testimonial">
+        {%- if block.settings.star_rating > 0 -%}
+        <div class="star-rating flex items-center justify-center {{ section.settings.star_alignment }}">
+          {%- for i in (1..block.settings.star_rating) -%}
+          <span class="star">{% render 'icon-star' %}</span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {% if block.settings.title != blank %}
+      <h3>{{ block.settings.title }}</h3>
+      {% endif %}
+      {{ block.settings.quote }}
+      <div class="person">{{ block.settings.person }}</div>
+
+      {% if block.settings.button %}
+      <a href="/collections"><button class="button">SHOP FRAGRANCES</button></a>
+      {% endif %}
+    </div>
+    {% endfor %}
+    </div>
+
+    <div class="testimonials-custom-slider">
+       {% for block in section.blocks %}  
+          <div class="col-30 text-center swiper-slide testimonial-slide">
+            {%- if block.settings.star_rating > 0 -%}
+                  <div class="star-rating flex items- justify-center {{ section.settings.star_alignment }}">
+                    {%- for i in (1..block.settings.star_rating) -%}
+                    <span class="star">{% render 'icon-star' %}</span>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                {% if block.settings.title != blank %}
+          <h3>{{ block.settings.title }}</h3>
+          {% endif %}
+          {{ block.settings.quote }}
+          <div class="person">{{ block.settings.person }}</div>
+
+          {% if block.settings.button %}
+          <a href="/collections"><button class="button">SHOP FRAGRANCES</button></a>
+          {% endif %}
+          </div>
+      {% endfor %}
+    </div>
+    
+  </div>
+</div>
+  
+{% schema %}
+  {
+    "name": "Testimonials Custom",
+    "max_blocks": 10,
+    "class": "testimonials-wrapp",
+    "settings": [
+    {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full Width?",
+        "info": "Choose if section is full width or confined within the page width settings.",
+        "default": false
+    },
+    {
+        "type": "checkbox",
+        "id": "custom_section_settings_width",
+        "label": "Custom Width?",
+        "info": "Override global Page Width settings.",
+        "default": true
+    },
+    {
+        "type": "range",
+        "id": "custom_width",
+        "min": 960,
+        "max": 1920,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom Width",
+        "default": 1080
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+      },
+      {
+        "id": "star_color",
+        "type": "color",
+        "label": "Star Color",
+        "default": "#000"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Testimonials Custom",
+        "category": "Custom"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "select",
+        "name": "Testimonial",
+        "settings": [
+        {
+            "type": "range",
+            "id": "star_rating",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "label": "Star rating",
+            "default": 5
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Title"
+          },
+          {
+            "id": "quote",
+            "type": "richtext",
+            "label": "Quote",
+            "default": "<p>“This is a glowing review of the fragrances. I love this product”</p>"
+          },
+          {
+            "id": "person",
+            "type": "text",
+            "label": "Person",
+            "default": "- JD"
+          },
+          {
+              "type": "checkbox",
+              "id": "button",
+              "label": "Explore All Button?",
+              "info": "Turn on collection page button.",
+              "default": false
+          }          
+        ]
+      }
+    ]
+  }
+  {% endschema %}

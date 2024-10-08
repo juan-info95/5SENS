@@ -1,0 +1,684 @@
+{% unless section.settings.show == false %}
+<div class="hidden-intoo hero--wrapper--bg {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %} relative" style="background-color:{{section.settings.bg_color}};
+                  {% if section.settings.bg_image != blank %}
+                              background-image: url({{ section.settings.bg_image | img_url: 'original' }});
+                              background-size:cover;
+                              background-repeat:no-repeat;
+                              background-position:center;
+                              {% endif %}" >
+                              {% if section.settings.bg_video != blank %}
+                              <video autoplay muted loop id="bgVideo" class="bg-video-desktop">
+                                <source src="{{section.settings.bg_video}}" type="video/mp4">
+                              </video>
+
+                              <video autoplay muted loop id="bgVideo" class="bg-video-mobile">
+                                <source src="{{section.settings.bg_video}}" type="video/mp4">
+                              </video>
+                              {% endif %}
+      {% if section.settings.full_width == true %}<div class="page-width-no-padding">{% endif %}	
+       <div class="flex hero--wrapper--{{ section.id }}" 
+          style="height: {{section.settings.desktop_height}}px;
+                  align-items:{{section.settings.box_v_alignment}};
+                  justify-content:{{section.settings.box_h_alignment}};
+                  padding: {{section.settings.inner_padding}}px;
+                  ">
+          	<div 
+              class="heroInner w-full"
+              style="background-color: {{section.settings.box_bg_color}};
+                      max-width: {{section.settings.text_box_width}}px;
+                      text-align:{{section.settings.text_alignment}};
+                      ">
+              <h1
+              class="m-0"
+              {% if section.settings.custom_settings_title %}
+              style="color:{{section.settings.title_color}};
+                      font-size:{{section.settings.title_size}}px;
+              "
+              {% endif %}
+              >{{ section.settings.title }}</h1>
+              
+              {% unless section.settings.paragraph == blank %}
+                <p {% if section.settings.custom_settings_paragraph %}style="color:{{ section.settings.paragraph_color }};font-size:{{ section.settings.paragraph_size }}px;"{% endif %}>{{ section.settings.paragraph }}</p>
+              {% endunless %}
+
+                      <div class="blocks">
+
+                        {% assign amount = 0 %}
+                        {% for block in section.blocks %}
+                        {% assign amount = amount | plus:1 %}
+                        <div class="inner-block">
+                          <h3>{{ block.settings.title }}</h3>
+                          <img class="block-img-{{amount}}" src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/drop.png?v=1668775701">
+                        </div>
+                        {% endfor %}
+
+                      </div>
+
+              {% if section.settings.button_text !=blank %}
+              <a href="{{section.settings.button_url}}"><button class="button"
+              {% if section.settings.custom_settings_button %}
+                      style="color:{{section.settings.button_color}};
+                              font-size:{{section.settings.button_size_desktop}}px;
+                              background-color:{{section.settings.button_background_color}};
+                              border-color:{{section.settings.button_border_color}};
+                              border-radius:{{section.settings.button_radius}}px;
+                				padding:{{section.settings.padding_top_bottom}}px {{section.settings.padding_left_right}}px"
+              {% endif %}
+              >{{section.settings.button_text}}</button></a>
+              {% endif %}
+          </div>
+      </div>
+      {% if section.settings.full_width == true %}</div>{% endif %}	
+</div>
+{% endunless %}
+
+<style>
+
+.hero--wrapper--{{ section.id }} .heroInner h1 span {
+  opacity: 0;
+  color:{{section.settings.title_color}};
+  font-size:{{section.settings.title_size}}px;
+}
+
+{% if section.settings.bg_video != blank %}
+
+.bg-video-mobile {
+  display:none;
+}
+
+#bgVideo {
+  width: 100%;
+  height: {{section.settings.desktop_height}}px;
+  object-fit: cover;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  bottom: 0;
+  z-index: -1;
+}
+
+.hero--wrapper--bg {
+  background:transparent!important;
+}
+{% endif %}
+
+{% if section.settings.custom_section_settings_width %}
+  
+  .heroWrapper--{{ section.id }}.page-width {
+    max-width: {{section.settings.custom_width}}px!important;
+  }
+  
+  {% endif %}
+
+@media (max-width:768px) {
+  {% if section.settings.bg_video != blank %}
+  #bgVideo {
+    height:100%!important;
+  min-height: {{section.settings.mobile_height}}px!important;
+  }
+
+  .bg-video-desktop {
+  display:none;
+}
+
+.bg-video-mobile {
+  display:block;
+}
+  {% endif %}
+
+  .hero--wrapper--{{ section.id }} {
+  padding: {{section.settings.inner_padding_mobile}}px!important;
+  height:100%!important;
+  min-height: {{section.settings.mobile_height}}px!important;
+  align-items:center!important;
+}
+
+    .hero--wrapper--bg {
+        
+        {% if section.settings.bg_image_mobile != blank %}
+            background-image: url({{ section.settings.bg_image_mobile | img_url: 'original' }})!important;
+            background-size: cover!important;
+            background-repeat: no-repeat!important;
+            background-position: center!important;
+        {% endif %}
+	}
+}
+
+{% if section.settings.custom_settings_title or section.settings.custom_settings_paragraph or section.settings.custom_settings_button %}
+
+{% if section.settings.custom_settings_paragraph %}
+.hero--wrapper--{{ section.id }} .heroInner p {
+        font-size:{{section.settings.paragraph_size}}px;
+        color:{{section.settings.paragraph_color}};
+    }
+{% endif %}
+  
+  @media (max-width:768px) {
+
+
+	{% if section.settings.custom_settings_button %}
+  .hero--wrapper--{{ section.id }} .button {
+    padding: {{section.settings.padding_top_bottom_mobile}}px {{section.settings.padding_left_right_mobile}}px!important;
+    }
+	{% endif %}
+    
+      {% if section.settings.custom_settings_title %}
+    .hero--wrapper--{{ section.id }} .heroInner h1, .hero--wrapper--{{ section.id }} .heroInner h1 span {
+    font-size:{{section.settings.title_size_mobile}}px!important;
+      }
+      {% endif %}
+ 
+    {% if section.settings.custom_settings_paragraph %}
+    .hero--wrapper--{{ section.id }} .heroInner p {
+    font-size:{{section.settings.paragraph_size_mobile}}px!important;
+   }
+   {% endif %}
+
+    {% if section.settings.custom_settings_button %}
+    .hero--wrapper--{{ section.id }} .button {
+        font-size:{{section.settings.button_size_mobile}}px!important;
+    }
+    {% endif %}
+
+    .heroInner {
+      max-width:{{section.settings.text_box_width_mobile}}px!important;
+  }
+}
+
+{% endif %}
+
+
+.hero--wrapper--bg .page-width-no-padding {
+  max-width:100%;
+}
+
+.blocks {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content: center;
+  margin:auto;
+  margin-bottom:35px;
+  position:relative;
+  max-width:900px;
+  
+}
+
+.blocks h3 {
+  color: #DFC8B7;
+  text-align:center;
+  margin: 0 27px;
+  font-weight:400;
+  letter-spacing: 0.1em;
+  font-size: 15px;
+line-height: 22px;
+}
+
+
+.inner-block {
+  display: flex;
+    align-items: center;
+}
+
+.block-img-5 {
+  display:none;
+}
+
+@media (max-width:768px) {
+  .blocks, .inner-block {
+    flex-direction: column;
+  }
+  .inner-block {
+    margin-bottom:5px;
+  }
+}
+
+</style>
+
+{% schema %}
+        {
+        "name": "Hero",
+        "max_blocks": 5,
+        "settings": [
+        {
+          "type": "header",
+          "content": "Main Hero Settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width",
+          "label": "Full Width?",
+          "info": "Choose if section is full width or confined within the page width settings.",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show",
+          "label": "Show slider",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Override Global Page Width Settings",
+          "info": "Custom Settings for this section only"
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_section_settings_width",
+          "label": "Custom Width",
+          "info": "Turn On",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "custom_width",
+          "min": 960,
+          "max": 1920,
+          "step": 10,
+          "unit": "px",
+          "label": "Custom Width",
+          "default": 1240
+        },
+        {
+          "type": "range",
+          "id": "inner_padding",
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Inner Padding",
+          "info": "769px+",
+          "min": 0,
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "inner_padding_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Inner Padding Mobile",
+          "info": "Max 768px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "desktop_height",
+          "min": 100,
+          "max": 1000,
+          "step": 20,
+          "unit": "px",
+          "label": "Desktop Height",
+          "info": "Min 769px",
+          "default": 720
+        },
+        {
+          "type": "range",
+          "id": "mobile_height",
+          "min": 100,
+          "max": 1000,
+          "step": 20,
+          "unit": "px",
+          "label": "Mobile Height",
+          "info": "Max 768px",
+          "default": 480
+        },
+        {
+          "id": "bg_video",
+          "type": "text",
+          "label" :"Background Video",
+          "info": "Add a self hosted mp4 video (preferred) and the code does the rest. Is no link here, nothing will show."
+        },
+        {
+          "id": "bg_video_mobile",
+          "type": "text",
+          "label" :"Background Video Mobile",
+          "info": "(Max Width: 768px)"
+        },
+        {
+          "id": "bg_image",
+          "type": "image_picker",
+          "label" :"Background Image",
+          "info": "Upload a high-res image, anything 1920px+ (Shopify handles compression)"
+        },
+        {
+          "id": "bg_image_mobile",
+          "type": "image_picker",
+          "label" :"Background Image Mobile",
+          "info": "Max Width 768px is suggested, always upload image size in proportion to the width and height of the container settings you have set."
+        },
+        {
+          "id": "bg_color",
+          "type": "color",
+          "label" :"Background Color",
+          "info": "If no image choose a background colour.",
+          "default": "#efefef"
+        },
+        {
+           "type": "header",
+           "content": "Text Box Settings"
+       },
+        {
+          "id": "box_bg_color",
+          "type": "color",
+          "label" :"Box Background Color",
+          "default": "transparent"
+        },
+       {
+         "type": "range",
+         "id": "text_box_width",
+         "min": 100,
+         "max": 2000,
+         "step": 20,
+         "unit": "px",
+         "label": "Text Box Width",
+         "default": 1000
+       },
+       {
+        "type": "range",
+        "id": "text_box_width_mobile",
+        "min": 10,
+        "max": 600,
+        "step": 10,
+        "unit": "px",
+        "label": "Text Box Width mobile",
+        "default": 290,
+      "info": "Max Width 768px"
+      },
+       {
+          "type": "select",
+          "id": "box_h_alignment",
+          "label": "Box Horizontal Alignment",
+          "options": [
+          {
+              "value": "flex-start",
+              "label": "Left"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "flex-end",
+              "label": "Right"
+          }
+          ],
+          "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "box_v_alignment",
+        "label": "Box Vertical Alignment",
+        "options": [
+        {
+            "value": "flex-start",
+            "label": "Top"
+        },
+        {
+            "value": "center",
+            "label": "Center"
+        },
+        {
+            "value": "flex-end",
+            "label": "Bottom"
+        }
+        ],
+        "default": "center"
+        },
+        {
+            "type": "select",
+            "id": "text_alignment",
+            "label": "Text Alignment",
+            "options": [
+            {
+                "value": "left",
+                "label": "Left"
+            },
+            {
+                "value": "center",
+                "label": "Center"
+            },
+            {
+                "value": "right",
+                "label": "Right"
+            }
+            ],
+            "default": "center"
+            },
+            {
+                "type": "header",
+                "content": "Text Settings"
+            },
+            {
+                "id": "title",
+                "type": "textarea",
+                "label" :"Title",
+                "default": "Excepteur sint occaecat"
+            },
+            {
+                "id": "paragraph",
+                "type": "textarea",
+                "label" :"Paragraph",
+                "default": "Lorem ipsum dolor sit amet."
+            },
+            {
+                "id": "button_text",
+                "type": "text",
+                "label" :"Button Text",
+                "default": "SHOP NOW"
+            },
+            {
+                "id": "button_url",
+                "type": "url",
+                "label" :"Button URL"
+            },
+            {
+              "type": "header",
+              "content": "Title",
+              "info": "Override the global style settings."
+            },
+            {
+              "id": "custom_settings_title",
+              "type": "checkbox",
+              "label" :"Add Custom Settings",
+              "default": false,
+              "info": "Override settings applied in main 'Theme Settings' area for the title."
+            },
+            {
+                "id": "title_color",
+                "type": "color",
+                "label" :"Color",
+                "default": "#000"
+            },
+            {
+                "type": "range",
+                "id": "title_size",
+                "min": 20,
+                "max": 120,
+                "step": 1,
+                "unit": "px",
+                "label": "Desktop Size",
+                "info": "769px+",
+                "default": 40
+            },
+            {
+                "type": "range",
+                "id": "title_size_mobile",
+                "min": 20,
+                "max": 150,
+                "step": 2,
+                "unit": "px",
+                "label": "Mobile Size",
+                "info": "Max 768px",
+                "default": 20
+            },
+            {
+              "type": "header",
+              "content": "Paragraph"
+            },
+              {
+                "id": "custom_settings_paragraph",
+                "type": "checkbox",
+                "label" :"Add Custom Settings",
+                "default": false,
+                "info": "Override settings applied in main 'Theme Settings' area for the paragraph text."
+              },
+              {
+                  "id": "paragraph_color",
+                  "type": "color",
+                  "label" :"Color",
+                  "default": "#000"
+              },
+              {
+                  "type": "range",
+                  "id": "paragraph_size",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Desktop Size",
+                  "info": "769px+",
+                  "default": 14
+                },
+                {
+                  "id": "paragraph_size_mobile",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Mobile Size",
+                  "info": "Max 768px",
+                  "type": "range",
+                   "default": 14
+                },
+              {
+                "type": "header",
+                "content": "Button"
+              },
+              {
+                "id": "custom_settings_button",
+                "type": "checkbox",
+                "label" :"Add Custom Settings",
+                "default": false,
+                "info": "Override settings applied in main 'Theme Settings' area for the button."
+              },
+              {
+                  "id": "button_background_color",
+                  "type": "color",
+                  "label" :"Background Color",
+                  "default": "#000"
+              },
+              {
+                  "id": "button_border_color",
+                  "type": "color",
+                  "label" :"Border Color",
+                  "default": "#000"
+              },
+              {
+                  "id": "button_color",
+                  "type": "color",
+                  "label" :"Text Color",
+                  "default": "#fff"
+              },
+              {
+                  "type": "range",
+                  "id": "button_size_desktop",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Desktop Size",
+                  "info": "769px+",
+                  "default": 14
+                },
+                {
+                  "id": "button_size_mobile",
+                  "min": 10,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Mobile Size",
+                  "info": "Max 768px",
+                  "type": "range",
+                   "default": 14
+                },
+                {
+                  "id": "button_radius",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Radius",
+                  "type": "range",
+                   "default": 0
+                },
+              {
+                "type": "header",
+                "content": "Padding Desktop (min 769px)"
+              },
+                {
+                  "id": "padding_top_bottom",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Top & Bottom",
+                  "type": "range",
+                   "default": 15
+                },
+                {
+                  "id": "padding_left_right",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Left & Right",
+                  "type": "range",
+                   "default": 30
+                },
+              {
+                "type": "header",
+                "content": "Padding Mobile (max 768px)"
+              },
+                {
+                  "id": "padding_top_bottom_mobile",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Top & Bottom",
+                  "type": "range",
+                   "default": 15
+                },
+                {
+                  "id": "padding_left_right_mobile",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "unit": "px",
+                  "label": "Padding Left & Right",
+                  "type": "range",
+                   "default": 30
+                }
+
+   ],
+    "presets": [
+        {
+           "name": "Hero"
+        }
+    ],
+    "blocks": [   
+        {
+          "type": "select",
+          "name": "Text Block",
+          "settings": [
+        {
+          "id": "title",
+          "type": "textarea",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

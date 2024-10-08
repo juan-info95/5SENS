@@ -1,0 +1,18 @@
+{% if pagination.pages > 0 %}
+    <nav role="navigation" class="flex justify-center pagination">
+        {% if pagination.previous %}
+            <a href="{{ pagination.previous.url }}">{{ pagination.previous.title }}</a>
+        {% endif %}
+        {% for part in pagination.parts %}
+        {% if part.is_link %}
+        <a href="{{ part.url }}">{{ part.title }}</a>
+        {% else %}
+        <a class="active" disabled>{{ part.title }}</a>
+        {% endif %}
+            
+        {% endfor %}
+        {% if pagination.next %}
+            <a href="{{ pagination.next.url }}">{{ pagination.next.title }}</a>
+        {% endif %}       
+    </nav>
+{% endif %}

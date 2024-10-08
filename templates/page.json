@@ -1,0 +1,29 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1040,
+        "turn_on_title": true,
+        "title_alignment": "text-center",
+        "turn_on_page_content": true,
+        "turn_off_padding_top": false,
+        "turn_off_padding_bottom": false
+      }
+    }
+  },
+  "order": [
+    "template"
+  ]
+}

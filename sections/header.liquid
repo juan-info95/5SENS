@@ -1,0 +1,498 @@
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+
+{% comment %} {{ 'rainsugar.js' | asset_url | script_tag }} {% endcomment %}
+
+{% if section.settings.menu.links == blank %}
+{% assign main_menu_linklist = linklists[section.settings.menu].links %}
+{% else %}
+{% assign main_menu_linklist = section.settings.menu.links %}
+{% endif %}
+
+{% assign right_menu_linklist = linklists[section.settings.right_menu].links %}
+
+<div class="w-full z-9999 top-0 fixed"
+x-data="{ isOpen: false, searchBarOpen: false }"
+@keydown.escape="isOpen = false"
+:class="{ 'shadow-lg headerOpen' : isOpen , 'headerClosed' : !isOpen}"
+x-cloak>
+
+{% if section.settings.message %}
+<style>
+  .announcement-bar {
+    background-color: {{ section.settings.color_bg }};
+    height:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:fixed;
+    width:100%;
+    left:0;
+    right:0;
+    z-index:0;
+  }
+
+  @media (max-width:600px) {
+    .announcement-bar {
+      font-size: 12px!important;
+      line-height: 15px!important;
+      letter-spacing: 0.03em!important;
+      padding-top: 0;
+      height:45px;
+      padding-top: 10px !important;
+    }
+
+  }
+  .announcement-bar__link:hover {
+    {% assign brightness = section.settings.color_bg | color_brightness %}
+
+    {% if brightness <= 192 %}
+      {% assign lightenAmount = 255 | minus: brightness | divided_by: 255 | times: 16 %}
+      background-color: {{ section.settings.color_bg | color_lighten: lightenAmount }};
+    {% else %}
+      {% assign darkenAmount = 255 | divided_by: brightness | times: 8 %}
+      background-color: {{ section.settings.color_bg | color_darken: darkenAmount }};
+    {% endif %}
+  }
+
+  .announcement-bar__message {
+    color: #000;
+    margin:0;
+    text-align: center;
+    text-transform:uppercase;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 15px;
+    letter-spacing: 0.03em;
+    font-family: source-sans-3,sans-serif!important;
+  }
+
+  .announement_close {
+    position:absolute;
+    right:10px;
+    cursor:pointer;
+  }
+
+</style>
+<div class="announcement-bar" role="region" aria-label="{{ 'sections.header.announcement_bar_label' | t }}">
+<div class="swiper">
+    <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+            {%- unless section.settings.message_link == blank -%}
+              <a href="{{ block.settings.announcement_link }}" class="announcement-bar__link">
+            {%- endunless -%}
+              <p class="announcement-bar__message">{{ block.settings.announcement_text | escape }}</p>
+            {%- unless section.settings.message_link == blank -%}
+              </a>
+            {%- endunless -%}
+          </div>
+        {% endfor %}
+    </div>
+  </div>
+  <button class="announement_close" onClick="hideAnnouncement()">X</button>
+</div>
+{% endif %}
+
+  <nav class="flex items-center justify-between headerWrapper page-width">
+
+    <!--SLIDE OUT NAV MENU TOGGLE BUTTON (mobile only)-->
+      {% render 'header-icon-hamburger' %}
+    <!--SLIDE OUT NAV MENU TOGGLE BUTTON (mobile only)-->
+
+    <!-- LOGO / SITE NAME -->
+      {% render 'header-logo-site-name' %}
+    <!-- LOGO / SITE NAME -->
+
+    <!-- CART / ACCOUNTS / SEARCH / mmmmmmm_HAMBURGER -->
+      {% render 'header-customer-nav', right_menu_linklist: right_menu_linklist %}
+    <!-- CART / ACCOUNTS / SEARCH / mmmmmmm_HAMBURGER -->
+
+    <!-- NAV MENU DESKTOP -->
+      {% render 'header-nav-menu-desktop', main_menu_linklist: main_menu_linklist %}
+    <!-- NAV MENU DESKTOP --> 
+
+  </nav>
+
+    <!-- SEARCH BAR -->
+      {% render 'header-search-bar' %}
+    <!-- SEARCH BAR -->
+</div>
+
+    <!-- MOBILE MENU SLIDE OUT CONTAINER -->
+      {% render 'header-slide-out-nav' %}
+    <!-- MOBILE MENU SLIDE OUT CONTAINER -->
+
+<style>
+
+  @media (max-width: 768px) {
+
+    .siteIDWrap{
+      justify-content:{{section.settings.logo_justify_mobile}}!important;
+    }
+
+    {% if section.settings.hide_search_mobile %}
+    .searchButton {
+      display:none;
+    }
+    {% endif %}
+
+  }
+
+</style>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+ // Initialize Swiper
+const swiper = new Swiper('.swiper', {
+    loop: true,
+    slidesPerView: 1,
+    autoplay: {
+        delay: 5000,
+    },
+});
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Desktop",
+      "info": "These settings are mostly for the desktop view, and some minor mobile settings for anything you see on the header in mobile. When it comes to the slide out menu, the settings for these are in the global Theme Settings wihin the theme."
+    },
+    {
+      "type": "header",
+      "content": "Identity"
+    },
+    {
+      "type": "image_picker",
+      "id": "site_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "select",
+      "id": "logo_order",
+      "label": "Order",
+      "info": "Choose the order of this section. Desktop only",
+      "options": [
+        {
+          "value": "order-1",
+          "label": "Order 1"
+        },
+        {
+          "value": "order-2",
+          "label": "Order 2"
+        },
+        {
+          "value": "order-3",
+          "label": "Order 3"
+        }
+      ],
+      "default": "order-2"
+    },
+    {
+      "type": "select",
+      "id": "logo_width_section",
+      "label": "Section Width",
+      "info": "This might help with how things look when changing their order, having longer menu's etc",
+      "options": [
+        {
+          "value": "w-10",
+          "label": "10%"
+        },
+        {
+          "value": "w-15",
+          "label": "15%"
+        },
+        {
+          "value": "w-25",
+          "label": "25%"
+        },
+        {
+          "value": "w-33",
+          "label": "33%"
+        },
+        {
+          "value": "w-50",
+          "label": "50%"
+        }
+      ],
+      "default": "w-15"
+    },
+    {
+      "type": "select",
+      "id": "logo_justify",
+      "label": "Align Logo Desktop",
+      "info": "769px+",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "logo_justify_mobile",
+      "label": "Align Logo Mobile",
+      "info": "(Max 768px)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Main Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Desktop Only"
+    },
+    {
+      "type": "link_list",
+      "id": "right_menu",
+      "default": "main-menu",
+      "label": "Right Menu Desktop Only"
+    },
+    {
+      "type": "select",
+      "id": "nav_order",
+      "label": "Order",
+      "info": "Choose the order of this section, default 2 (Middle), only applies to desktop menu",
+      "options": [
+        {
+          "value": "order-1",
+          "label": "Order 1"
+        },
+        {
+          "value": "order-2",
+          "label": "Order 2"
+        },
+        {
+          "value": "order-3",
+          "label": "Order 3"
+        }
+      ],
+      "default": "order-1"
+    },
+    {
+      "type": "select",
+      "id": "nav_width",
+      "label": "Section Width",
+      "info": "This might help with how things look when changing their order.",
+      "options": [
+        {
+          "value": "w-25",
+          "label": "25%"
+        },
+        {
+          "value": "w-33",
+          "label": "33%"
+        },
+        {
+          "value": "w-50",
+          "label": "50%"
+        }
+      ],
+      "default": "w-50"
+    },
+    {
+      "type": "select",
+      "id": "nav_justify",
+      "label": "Align Nav Content",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Icons Right"
+    },
+    {
+      "type": "select",
+      "id": "customer_order",
+      "label": "Order",
+      "info": "Choose the order of this section",
+      "options": [
+        {
+          "value": "order-1",
+          "label": "Order 1"
+        },
+        {
+          "value": "order-2",
+          "label": "Order 2"
+        },
+        {
+          "value": "order-3",
+          "label": "Order 3"
+        }
+      ],
+      "default": "order-3"
+    },
+    {
+      "type": "select",
+      "id": "customer_width",
+      "label": "Section Width",
+      "info": "This might help with how things look when changing their order, depending on an areas size.",
+      "options": [
+        {
+          "value": "w-10",
+          "label": "10%"
+        },
+        {
+          "value": "w-15",
+          "label": "15%"
+        },
+        {
+          "value": "w-25",
+          "label": "25%"
+        },
+        {
+          "value": "w-33",
+          "label": "33%"
+        },
+        {
+          "value": "w-50",
+          "label": "50%"
+        }
+      ],
+      "default": "w-15"
+    },
+    {
+      "type": "select",
+      "id": "account_text_or_icon",
+      "label": "Account Login Style",
+      "options": [
+        {
+          "value": "account_text",
+          "label": "Text"
+        },
+        {
+          "value": "account_icon",
+          "label": "Icon"
+        }
+      ],
+      "default": "account_icon"
+    },
+    {
+      "type": "select",
+      "id": "cart_icon",
+      "label": "Cart Icon",
+      "options": [
+        {
+          "value": "shopping_cart",
+          "label": "Shopping Cart"
+        },
+        {
+          "value": "shopping_bag",
+          "label": "Shoping Bag"
+        }
+      ],
+      "default": "shopping_cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "search_on_off",
+      "label": "Turn Search Function On",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_search_mobile",
+      "label": "Hide Search from Header (Max 768px)",
+      "default": true,
+      "info": "Check to remove the icon when the mobile menu hamburger comes on, you can switch on the search bar within the slide out cart below if you wish."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_on_slide_out",
+      "label": "Turn on Search within Slide out Cart",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "message",
+      "label": "Show",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "message_text",
+      "label": "Text",
+      "default": "Announce something here"
+    },
+    {
+      "type": "url",
+      "id": "message_link",
+      "label": "Link",
+      "info": "Optional"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Bar",
+      "default": "#81CAAC"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#246A5A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "announcement_text",
+          "label": "Announcement"
+        },
+        {
+          "type": "url",
+          "id": "announcement_link",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

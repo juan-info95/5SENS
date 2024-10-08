@@ -1,0 +1,88 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "turn_on_title": true,
+        "title_alignment": "text-center",
+        "turn_on_page_content": true,
+        "turn_off_padding_top": false,
+        "turn_off_padding_bottom": false
+      }
+    },
+    "1661583240487fe02c": {
+      "type": "section-accordion",
+      "blocks": {
+        "9337c449-27ee-49b0-b3df-77f5ac05d6d4": {
+          "type": "select",
+          "settings": {
+            "title": "What is your return policy?",
+            "description": "<p>We offer returns on all orders above $65 within 14 days of delivery. To initiate a return, please reach out to us directly at <a href=\"mailto:help@5ens.co\"><span style=\"text-decoration:underline\">help@5ens.co</span></a> and our team will assist you. Please include the order number and a reason for the return. Discovery sets are not available for return unless it arrives damaged.</p>",
+            "custom_html": ""
+          }
+        },
+        "23df1521-ee52-4399-877e-a01a2ead1794": {
+          "type": "select",
+          "settings": {
+            "title": "How do I make a return?",
+            "description": "<p>To initiate a return, please reach out to us directly at <a href=\"mailto:help@5ens.co\"><span style=\"text-decoration:underline\">help@5ens.co</span></a> with your order number and the issue. Our client service team will provide a return number which needs to be added on top of the box. The customer will need to ship the product back while covering the shipping cost and provide a tracking to our client service team by emailing <a href=\"mailto:help@5ens.co\"><span style=\"text-decoration:underline\">help@5ens.co</span></a>.</p>",
+            "custom_html": ""
+          }
+        },
+        "b383ca0a-8bfa-49bd-9141-87a9a41b979b": {
+          "type": "select",
+          "settings": {
+            "title": "How do you refund?",
+            "description": "<p>Our team will issue a refund for valid requests within 3-4 business days once the product arrives at our warehouse. Refunds are issued back to the payment method used to place the order. Your financial institution may take up to 10 business days to post the refund to your account. Please note that your original shipping charge (if any) is not refundable.</p>",
+            "custom_html": ""
+          }
+        },
+        "25f82209-46ac-4c97-aa08-e8494e54747d": {
+          "type": "select",
+          "settings": {
+            "title": "Gift With Purchases",
+            "description": "<p>All gifts with purchase cannot be returned for a refund or exchange. If you have any other issues or questions in regard to the gift with purchase, please email <a href=\"mailto:help@5ens.co\"><span style=\"text-decoration:underline\"><em>help@5ens.co</em></span></a>.</p>",
+            "custom_html": ""
+          }
+        },
+        "b1ba8f26-72ef-42d5-bbc7-59b548818857": {
+          "type": "select",
+          "settings": {
+            "title": "Do we offer Replacements?",
+            "description": "<p>We do not offer product replacement unless the wrong product was shipped to the consumer. Our client service team may ask the consumer to provide an image of the incorrect product, which is then shared with our quality team to ensure that future orders are shipped without errors.</p>",
+            "custom_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "9337c449-27ee-49b0-b3df-77f5ac05d6d4",
+        "23df1521-ee52-4399-877e-a01a2ead1794",
+        "b383ca0a-8bfa-49bd-9141-87a9a41b979b",
+        "25f82209-46ac-4c97-aa08-e8494e54747d",
+        "b1ba8f26-72ef-42d5-bbc7-59b548818857"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "accordion_open": ""
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1661583240487fe02c"
+  ]
+}

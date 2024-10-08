@@ -1,0 +1,54 @@
+{% liquid
+  capture arrow_normal
+    echo '<div class="product-card-inline__arrow"><svg width="86" height="17" viewBox="0 0 86 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.999998 11.1045C22 1.34082 55.5 1.34082 84.4507 11.1045M76.2941 15.1759C80.6722 12.8074 85.3189 11.6583 84.9171 11.0229C83.3943 8.61494 78.6349 4.1161 73.6554 1.34082" stroke="#C8A286" stroke-width="2"/></svg></div>'
+  endcapture
+
+  capture arrow_revert
+    echo '<svg width="71" height="17" viewBox="0 0 71 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M69.4603 15.3797C55.9348 0.206405 18.8726 -3.65856 1.05838 11.5445M9.51759 11.1669C5.68317 9.62326 0.587587 11.9578 1.05931 11.545C1.48125 11.1758 2.4251 5.55398 6.68853 2.63242" stroke="#C8A286" stroke-width="2"/></svg>'
+  endcapture
+
+  capture arrow_distinct
+    echo '<div class="product-card-inline__arrow"><svg width="62" height="17" viewBox="0 0 62 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60.5802 5.54986C44.4446 16.4358 28.3107 21.4761 2.15045 2.55147M11.385 3.50861C6.45804 4.30434 1.12808 0.554415 1.57977 2.2702C2.03145 3.98598 5.01818 8.19357 9.24942 12.4554" stroke="#C8A286" stroke-width="2"/></svg></div>'
+  endcapture
+
+  assign title         = block.settings.product.title
+  assign url           = block.settings.product.url
+  assign imagen        = block.settings.product.metafields.custom.giveway_image
+  assign description   = block.settings.description
+  assign flip          = block.settings.flip-arrow
+  assign image_pos     = block.settings.position-image
+  assign image_pos_mob = block.settings.position-image-mobile
+  assign pos_x         = block.settings.position_horizontal | append: '%'
+  assign pos_y         = block.settings.position_vertical | append: '%'
+  assign orderMobile   = block.settings.order
+%}
+
+{% style %}
+  @media screen and (min-width: 1024px){
+    #product-card-inline--{{ block.id }} {
+      right: {{ pos_x }};
+    }
+  }
+{% endstyle %}
+
+
+<article id="product-card-inline--{{ block.id }}" class="product-card-inline--order-{{ orderMobile }}  product-card-inline {% if index != 1 %}product-card-inline--two{% else %}product-card-inline--one{% endif %} product-card-inline--{{ flip }} product-card-inline--{{ image_pos }} product-card-inline--mobile-{{ orderMobile }} product-card-inline--mobile-{{ image_pos_mob }}">
+  <figure>
+    <img src="{{ imagen | image_url }}" width="{{ imagen.width }}" height="{{ imagen.height }}" loading="lazy" />
+  </figure>
+  <div class="product-card-inline__meta">
+    {% if flip == "normal" %}
+      {{ arrow_normal }}
+    {% elsif flip == "rever" %}\
+      {{ arrow_revert }}
+    {% else %}
+      {{ arrow_distinct }}
+    {% endif %}
+    <strong>{{ title }}</strong>
+    <div class="product-card-inline__meta-description">
+      {{ description }}
+    </div>
+    <a class="product-card-inline__cta" href="{{ url }}">Shop Now</a>
+  </div>
+</article>
+

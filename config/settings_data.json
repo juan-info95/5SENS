@@ -1,0 +1,403 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "current": {
+    "borders_color": "#c8a286",
+    "header_bg_color": "#dfc8b9",
+    "cart_bubble_color": "#000",
+    "cart_bubble_number_color": "#dfc8b7",
+    "header_bg_color_mobile": "#dfc8b7",
+    "mobile_nav_title_color": "#000000",
+    "mobile_nav_link_color": "#000000",
+    "mobile_child_nav_link_color": "#000000",
+    "footer_bg_color": "#dfc8b9",
+    "button_background_color": "#f5ede6",
+    "button_bg_hover_color": "#000000",
+    "button_text_color": "#000000",
+    "button_text_hover_color": "#c8a286",
+    "button_border_color": "#f5ede6",
+    "button_border_hover_color": "#000000",
+    "heading_font_family": "poppins_i4",
+    "h1_desktop": 36,
+    "body_font_family": "poppins_n7",
+    "header_desktop_nav_size": 14,
+    "header_mobile_nav_size": 14,
+    "content_width": 1440,
+    "content_padding": 25,
+    "section_space": 50,
+    "section_space_mobile": 25,
+    "turn_off_top_margin_hp": false,
+    "header_padding_t_b": 15,
+    "logo_height": 25,
+    "logo_mobile_height": 18,
+    "currency_nav": false,
+    "slide_cart_on_off": false,
+    "slide_cart_title": "Your Cart",
+    "view_cart_text": "",
+    "slide_cart_bg": "#dfc8b7",
+    "card_text": "SHOP",
+    "show_badge": true,
+    "card_direction": false,
+    "card_bg_color": "#dfc8b7",
+    "card_bg_color_hover": "#dfc8b7",
+    "card_text_color": "#000",
+    "card_price_color": "#000",
+    "card_text_size": 14,
+    "card_margin_top": 10,
+    "card_padding_right_mobile": 10,
+    "card_padding_left_mobile": 10,
+    "turn_on_shadow": false,
+    "save_text": "",
+    "twitter_link": "",
+    "facebook_link": "https://www.facebook.com/5sensinc",
+    "instagram_link": "https://www.instagram.com/5sensco/",
+    "tiktok_link": "https://www.tiktok.com/@5sensco?_t=8VsKE9BDKXu&_r=1",
+    "show_custom_css": false,
+    "show_swiperJS": true,
+    "checkout_logo_image": "shopify://shop_images/LOGO.png",
+    "checkout_heading_font": "Open Sans",
+    "checkout_body_font": "Open Sans",
+    "checkout_accent_color": "#c8a286",
+    "checkout_button_color": "#c8a286",
+    "card_alignment_h": "flex-start",
+    "sections": {
+      "header": {
+        "type": "header",
+        "blocks": {
+          "text_H3kghU": {
+            "type": "text",
+            "settings": {
+              "announcement_text": "Get a FREE travel size with the purchase of Life of the Party 30ML! Just add to cart",
+              "announcement_link": "shopify://products/life-of-the-party"
+            }
+          },
+          "ba11ecf8-2498-458f-ad55-eca652efc3cd": {
+            "type": "text",
+            "settings": {
+              "announcement_text": "Afterpay: Spritz Now, Pay Later with AfterPay!",
+              "announcement_link": ""
+            }
+          },
+          "123da0f9-c25e-4bb7-b6da-9e6689bcd7ff": {
+            "type": "text",
+            "settings": {
+              "announcement_text": "FREE SHIPPING on United States purchases over $65.",
+              "announcement_link": ""
+            }
+          },
+          "text_A7DgXX": {
+            "type": "text",
+            "settings": {
+              "announcement_text": "Get an In a Mood Luggage Tag Free with orders +75",
+              "announcement_link": "shopify://collections"
+            }
+          }
+        },
+        "block_order": [
+          "text_H3kghU",
+          "ba11ecf8-2498-458f-ad55-eca652efc3cd",
+          "123da0f9-c25e-4bb7-b6da-9e6689bcd7ff",
+          "text_A7DgXX"
+        ],
+        "custom_css": [
+          ".announcement-bar__message {color: #fff;}"
+        ],
+        "settings": {
+          "site_logo": "shopify://shop_images/LOGO.png",
+          "logo_order": "order-2",
+          "logo_width_section": "w-33",
+          "logo_justify": "center",
+          "logo_justify_mobile": "flex-start",
+          "menu": "main-menu",
+          "right_menu": "right-menu",
+          "nav_order": "order-1",
+          "nav_width": "w-33",
+          "nav_justify": "flex-start",
+          "customer_order": "order-3",
+          "customer_width": "w-33",
+          "account_text_or_icon": "account_icon",
+          "cart_icon": "shopping_cart",
+          "search_on_off": true,
+          "hide_search_mobile": true,
+          "show_search_on_slide_out": true,
+          "message": true,
+          "message_text": "FREE SHIPPING ON UNITED STATES PURCHASES OVER $65.",
+          "message_link": "",
+          "color_bg": "#c8a286",
+          "color_text": "#ffffff"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "footer-1": {
+            "type": "link_list",
+            "settings": {
+              "title": "SHOP",
+              "menu": "shop-footer"
+            }
+          },
+          "dc0aefc3-709a-4ebb-844d-df3681b55e6a": {
+            "type": "link_list",
+            "settings": {
+              "title": "ACCOUNT",
+              "menu": "account-footer"
+            }
+          },
+          "6076c2bb-9b68-42e9-ac78-b3550ae1c86a": {
+            "type": "link_list",
+            "settings": {
+              "title": "EARN REWARDS",
+              "menu": "rewards-footer"
+            }
+          },
+          "dab756be-89a3-427d-aaf6-5d1c9573d8fa": {
+            "type": "link_list",
+            "disabled": true,
+            "settings": {
+              "title": "Quick Links",
+              "menu": "footer"
+            }
+          }
+        },
+        "block_order": [
+          "footer-1",
+          "dc0aefc3-709a-4ebb-844d-df3681b55e6a",
+          "6076c2bb-9b68-42e9-ac78-b3550ae1c86a",
+          "dab756be-89a3-427d-aaf6-5d1c9573d8fa"
+        ],
+        "settings": {
+          "show_newsletter": true,
+          "newsletter_title": "Start Owning Your Energy.",
+          "newsletter_code": "<div class=\"klaviyo-form-Ue3p8G\"></div>",
+          "newsletter_text_1": "",
+          "newsletter_text_2": "Vegan, cruelty-free, BIPOC-founded fragrances on a mission to cultivate your ever-changing essence.",
+          "column_width": "col-25",
+          "card_padding_left": 5,
+          "card_padding_right": 5,
+          "card_padding_left_mobile": 0,
+          "card_padding_right_mobile": 0,
+          "column_width_mobile": false,
+          "justify_content": "justify-between",
+          "card_m_auto": false,
+          "justify_content_mobile": "space-between",
+          "show_logo": false,
+          "show_payment_icons": false,
+          "show_top_border": false,
+          "copyright_text": "Copyright 5 SENS Inc.",
+          "show_copyright_symbol": false,
+          "show_copyright_year": true,
+          "show_store_name": false,
+          "show_created_by": false
+        }
+      },
+      "slide-cart": {
+        "type": "slide-cart",
+        "settings": {
+        }
+      },
+      "side-cart-gamification": {
+        "type": "side-cart-gamification",
+        "settings": {
+          "reviews": true
+        }
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "blocks": {
+          "a5e1e161-2efe-4a43-a115-199dec254b9c": {
+            "type": "reviews",
+            "settings": {
+              "message": "I love all the different scents. I like wearing something different everyday. This allows me to make my own combos with a different twist.",
+              "quantity_stars": 5,
+              "author": "Marie S"
+            }
+          },
+          "f713b3a7-7d17-41c3-b1ef-150c4fc316f4": {
+            "type": "reviews",
+            "settings": {
+              "message": "So glad I found 5 SENS. I absolutely LOVE these scents. They are clean and made with sustainable ingredients. They last without being overpowering.",
+              "quantity_stars": 5,
+              "author": "Denise A."
+            }
+          },
+          "46ac2030-f6cf-44a4-abf4-6bdfaf9cae1f": {
+            "type": "values",
+            "settings": {
+              "title": "Clean, Long  Lasting Scents",
+              "icon": "shopify://shop_images/Group_388_90a3fe50-c67a-4d98-ad18-e1c8cd9ab78d.png"
+            }
+          },
+          "29a09b26-9860-4029-84cb-f196bc2da84e": {
+            "type": "values",
+            "settings": {
+              "title": "Cruelty Free",
+              "icon": "shopify://shop_images/Group_387_991d7977-9127-49a8-b65d-c53d693bb535.png"
+            }
+          },
+          "5bbd736a-74a2-4c3b-8f5f-80748e5df21f": {
+            "type": "values",
+            "settings": {
+              "title": "Eco-conscious",
+              "icon": "shopify://shop_images/eco_c40fb60e-6cec-4d08-bcae-d5e1686076f8.png"
+            }
+          },
+          "8096e479-b269-4852-9b3c-ff44a9f0072d": {
+            "type": "values",
+            "settings": {
+              "title": "Vegan",
+              "icon": "shopify://shop_images/Group_389.png"
+            }
+          },
+          "b90a5ddf-e711-4bb3-99fa-e1aec3c961c9": {
+            "type": "values",
+            "settings": {
+              "title": "Purpose Driven",
+              "icon": "shopify://shop_images/Group_c10ddc7b-1947-4e94-9804-880c1bd25b85.png"
+            }
+          }
+        },
+        "block_order": [
+          "a5e1e161-2efe-4a43-a115-199dec254b9c",
+          "f713b3a7-7d17-41c3-b1ef-150c4fc316f4",
+          "46ac2030-f6cf-44a4-abf4-6bdfaf9cae1f",
+          "29a09b26-9860-4029-84cb-f196bc2da84e",
+          "5bbd736a-74a2-4c3b-8f5f-80748e5df21f",
+          "8096e479-b269-4852-9b3c-ff44a9f0072d",
+          "b90a5ddf-e711-4bb3-99fa-e1aec3c961c9"
+        ],
+        "settings": {
+          "title": "Your Cart",
+          "position": "right",
+          "use_ecocart": true,
+          "use_backdrop": true
+        }
+      },
+      "collection-mobile-navigation": {
+        "type": "collection-mobile-navigation",
+        "blocks": {
+          "30953600-c208-41df-add0-3a4529efbdbe": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://collections",
+              "title": "Explore All"
+            }
+          },
+          "d8807245-9aa1-4fa0-a744-4fe42e3b7fc4": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/catch-feelings",
+              "title": "Catch Feelings"
+            }
+          },
+          "df4a12d6-a73f-4f62-b985-84269df9ec55": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/burn-for-you",
+              "title": "Burn For You"
+            }
+          },
+          "3167fdae-8dd5-4f6e-aa63-9b2433d7e1f1": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/lit",
+              "title": "Lit"
+            }
+          },
+          "8fe56553-c669-4f92-b6b3-fac87fd8a5e8": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/twin-flame",
+              "title": "Twin Flame"
+            }
+          },
+          "6a008676-5b32-4a61-a932-56cd09ab4f88": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/discovery-kit",
+              "title": "Discovery Kit"
+            }
+          },
+          "af07bba1-5458-4744-b496-bb005abc2420": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/ignite-your-senses-collection",
+              "title": "Ignite Your Senses"
+            }
+          },
+          "842140de-a194-4f14-b324-5b7b485a8635": {
+            "type": "Item",
+            "settings": {
+              "link": "shopify://products/life-of-the-party",
+              "title": "Life of the Party"
+            }
+          }
+        },
+        "block_order": [
+          "30953600-c208-41df-add0-3a4529efbdbe",
+          "d8807245-9aa1-4fa0-a744-4fe42e3b7fc4",
+          "df4a12d6-a73f-4f62-b985-84269df9ec55",
+          "3167fdae-8dd5-4f6e-aa63-9b2433d7e1f1",
+          "8fe56553-c669-4f92-b6b3-fac87fd8a5e8",
+          "6a008676-5b32-4a61-a932-56cd09ab4f88",
+          "af07bba1-5458-4744-b496-bb005abc2420",
+          "842140de-a194-4f14-b324-5b7b485a8635"
+        ],
+        "settings": {
+          "background_color": "#ffffff"
+        }
+      },
+      "section-popup": {
+        "type": "section-popup",
+        "settings": {
+        }
+      }
+    },
+    "content_for_index": [
+
+    ],
+    "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "7570552984445421165": {
+        "type": "shopify://apps/yotpo-product-photo-reviews/blocks/settings/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "1877152918344802950": {
+        "type": "shopify://apps/intelligems-a-b-testing/blocks/intelligems-script/fa83b64c-0c77-4c0c-b4b2-b94b42f5ef19",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": true,
+        "settings": {
+          "button_color": "#202a36",
+          "button_icon": "chat_bubble",
+          "button_text": "chat_with_us",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "greeting_message": "👋 Hi, message us with any questions. We're happy to help!"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+    }
+  }
+}

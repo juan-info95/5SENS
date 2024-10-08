@@ -1,0 +1,65 @@
+<template id="floating-atc">
+  <slot name="conten"></slot>
+</template>
+
+{% unless product == blank %}
+  {% liquid
+    
+    assign hasVariants = false
+    if product.variants.size > 1
+      assign hasVariants = true
+    endif
+
+    assign product_image_first = product.featured_image
+    if hasVariants
+      assign product_image_first = product.selected_or_first_available_variant.metafields.custom.imagen_sticky_atc
+    endif
+  %}
+  <floating-atc data-id="{{ product.id }}">
+    <div slot="conten">
+      <div class="floating-atc" data-visible="false">
+        <div class="floating-atc__grid">
+          <figure>
+            <img class="floating-atc__image" src="{{ product_image_first | image_url }}" width="{{ product_image_first.width }}" height="{{ product_image_first.height }}" loading="lazy">
+          </figure>
+          <div>
+            <div class="floating-atc__heading">
+              <div class="floating-atc__title">
+                <span>
+                  {{ product.title }}
+                </span>
+              </div>
+              <div class="floating-atc__variants">
+                {% if hasVariants %}
+                  <select class="floating-atc__select" name="id" id="fatc-{{ product.id }}">
+                    {% for variant in product.variants %}
+                      <option
+                        {% if variant.id == product.selected_or_first_available_variant.id %}
+                          selected
+                        {% endif %}
+                        data-price="{{ variant.price | money }}"
+                        data-image="{{ variant.metafields.custom.imagen_sticky_atc | image_url }}"
+                        value="{{ variant.id }}"
+                      >
+                        {{ variant.title }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+
+                <div class="floating-atc__price">
+                  <strong>{{ product.selected_or_first_available_variant.price | money }}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="floating-atc__submit">
+              <button type="button" class="button floating-atc__button">
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </floating-atc>
+{% endunless %}

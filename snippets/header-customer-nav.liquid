@@ -1,0 +1,83 @@
+<div class="customer-nav flex items-center justify-end {{ section.settings.customer_order }} {{ section.settings.customer_width }}">
+    {% if settings.currency_nav %}
+    <div class="m-x-10 currency--wrap max1024Hide">
+        {% form 'currency' %}
+            {{ form | currency_selector }}
+        {% endform %}
+    </div>
+    {% endif %}
+    <nav class="flex navMenu">
+        {% for link in right_menu_linklist %}
+            {% if link.links != blank %}
+            {% assign link_handle = link.handle | replace: '-', '_' %}
+                <div class="relative" x-data="{ {{ link_handle }} : false }">
+                    <a x-on:click="{{ link_handle }} = ! {{ link_handle }}" 
+                    class="nav-link inline-flex items-center underline-0 pointer rightLink">
+                        {{ link.title }}
+                        {% render 'icon-chevron-down' %}
+                    </a>
+
+                    <div 
+                    x-show.transition.duration.300ms="{{ link_handle }}"
+                    @click.away=" {{ link_handle }} = false" 
+                    class="absolute z-10 navDropWidth m-y-5">
+                        <div class="relative">
+                            {% for childLink in link.links %}
+                                <a href="{{ childLink.url }}" class="flex items-start underline-0">
+                                    <div class="text-center w-full">
+                                        <p class="childLink underline-0 pointer m-0 uppercase p-15">
+                                            {{ childLink.title }}
+                                        </p>
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                    <a class="nav-link inline-flex items-center underline-0 pointer rightLink" href="{{ link.url }}">{{ link.title }}</a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+{% if shop.customer_accounts_enabled %}
+<div class="account--wrap">
+{% if section.settings.account_text_or_icon == 'account_text' %}
+    {% if customer %}
+        <a href="{{ routes.account_url }}">Account</a>
+        {{ 'Log Out' | customer_logout_link  | replace: '<a', '<a class="underline-0 loginLinks m-x-5 nav-link max1024Hide"' }}
+    {% else %}
+        {{ 'Log In/Register' | customer_login_link  | replace: '<a', '<a class="underline-0 loginLinks m-x-5 nav-link max1024Hide"' }}
+    {% endif %}
+{% else %}
+<div class="relative">
+    <a href="{{ routes.account_url }}">
+    {% render 'icon-account-user' %}
+</a>
+    </div>
+{% endif %}
+</div>
+{% endif %}
+
+{% if section.settings.search_on_off %}
+<button x-on:click="searchBarOpen = true" type="button" class="searchButton m-x-10">{% render 'icon-search' %}</button>
+{% endif %}
+
+<a data-href="{{ routes.cart_url }}" class=" m-x-10" data-cart-drawer-toggle="true">
+    {% if section.settings.cart_icon == 'shopping_cart' %}
+    <div class="relative">
+        {% render 'icon-shopping-cart' %}
+        <div class="cartItemCountHeader absolute" data-ajax-cart-bind-state="cart.item_count">
+            {{ cart.item_count }}
+          </div>
+        </div>
+    {% else %}
+    <div class="relative">
+        {% render 'icon-shopping-bag' %}
+        <div class="cartItemCountHeader absolute" data-ajax-cart-bind-state="cart.item_count">
+            {{ cart.item_count }}
+          </div>
+        </div>
+    {% endif %}  
+</a>
+
+</div>

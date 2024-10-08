@@ -1,0 +1,432 @@
+<div class="press__container">
+  <div class="press__template" id="press__{{ section.id }}">
+    <div class="press__template--container">
+      <div class="press__content">
+        {% if section.settings.title != blank %}
+          <div class="press__heading">
+            <h2 class="press__title">{{ section.settings.title }}</h2>
+          </div>
+        {% endif %}
+        {% if section.settings.is_slider %}
+          <div id="press__list--{{ section.id }}" class="swiper press__swiper">
+        {% endif %}
+        <ul
+          class="{% if section.settings.is_slider %}swiper-wrapper swiper--remove-margin{% else %}press__list{% endif %}"
+          role="list"
+        >
+          {% for block in section.blocks %}
+            <li class="{% if section.settings.is_slider %}swiper-slide{% endif %}">
+              <div
+                class="press__item {% if section.settings.is_slider %}press__item--no-width{% endif %}"
+                id="press-card__{{ block.id }}"
+              >
+                <a class="press__item--link" href="{{ block.settings.button_link }}">
+                  <div class="press__item--inner">
+                    {% if block.settings.featured_image != blank %}
+                      <div class="press__item--media">
+                        <img
+                          class="lazyload"
+                          src="{{ block.settings.featured_image | image_url: width: 380 }}"
+                          srcset="{{ block.settings.featured_image | image_url: width: 380 }}"
+                          alt="{{ block.settings.title }}"
+                        >
+                      </div>
+                    {% endif %}
+                    {% if block.settings.logo != blank %}
+                      <div class="press__item--logo">
+                        <img
+                          class="lazyload"
+                          src="{{ block.settings.logo | image_url: height: 30 }}"
+                          srcset="{{ block.settings.logo | image_url: height: 30 }}"
+                          alt="{{ block.settings.title }}"
+                        >
+                      </div>
+                    {% endif %}
+                    <div class="press__item--content">
+                      {% if block.settings.title != blank %}
+                        <h4 class="press__item--title">{{ block.settings.title }}</h4>
+                      {% endif %}
+                      {% if block.settings.richtext != blank %}
+                        <div class="press__item--richtext">{{ block.settings.richtext }}</div>
+                      {% endif %}
+                      {% if block.settings.button_link != blank and block.settings.button_label != blank %}
+                        <a target="_blank" href="{{ block.settings.button_link }}">{{ block.settings.button_label }}</a>
+                      {% endif %}
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if section.settings.is_slider %}
+          <div class="swiper-pagination"></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if section.settings.is_slider %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let slider = '#press__list--{{ section.id }}';
+      new Swiper(slider, {
+        slidesPerView: 3.2,
+        spaceBetween: 40,
+        mousewheel: true,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        breakpoints: {
+          280: {
+            slidesPerView: 1,
+          },
+          560: {
+            slidesPerView: 1.2,
+          },
+          768: {
+            slidesPerView: 2.2,
+          },
+          1024: {
+            slidesPerView: 3.2,
+          },
+        },
+      });
+    });
+  </script>
+{% endif %}
+
+{%- style -%}
+  #press__{{ section.id }} {
+      background-color: {{ section.settings.background_color }};
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      padding-top: {{ section.settings.padding_top }}px;
+  }
+{%- endstyle -%}
+
+<style>
+  .swiper--remove-margin {
+    margin-inline: 0;
+    margin-block: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .press__heading {
+    margin: 0 auto calc(30px + (60 - 30) * ((100vw - 480px) / (1440 - 480)));
+    text-align: center;
+  }
+
+  .press__title {
+    font-size: calc(24px + (46 - 24) * ((100vw - 480px) / (1440 - 480)));
+    line-height: calc(29px + (55 - 29) * ((100vw - 480px) / (1440 - 480)));
+    margin: 0 auto;
+    padding: 0;
+    text-transform: uppercase;
+  }
+
+  .press__list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .press__swiper {
+    padding-bottom: 3rem;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: #dfc8b9 !important;
+  }
+
+  @media screen and (min-width: 600px) {
+    .press__container {
+      margin-left: 90px;
+      margin-bottom: 40px;
+    }
+  }
+
+  @media screen and (min-width: 800px) {
+    .press__container {
+      margin-left: 120px;
+    }
+  }
+
+  @media screen and (max-width: 820px) {
+    .press__list {
+      margin: 0;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      overflow: scroll;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: transparent transparent;
+      scrollbar-width: none;
+      align-items: start;
+      justify-items: center;
+      align-content: center;
+      justify-content: start;
+    }
+
+    .press__list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .press__list > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  .press__item {
+    border: solid 1px #d8d8d8;
+  }
+
+  .press__item:not(.press__item--no-width) {
+    border: solid 1px #d8d8d8;
+    width: 380px;
+  }
+
+  @media screen and (min-width: 821px) {
+    .press__item:not(:last-of-type) {
+      margin-right: 40px;
+    }
+  }
+
+  @media screen and (max-width: 820px) {
+    .press__item {
+    }
+  }
+
+  .press__item:hover .press__item--media > img {
+    object-fit: fill;
+    object-position: center;
+    opacity: 0.7;
+    transform: scale(1.005);
+    transition: all 0.5s linear;
+  }
+
+  .press__item--media > img {
+    display: block;
+    margin: 0 auto;
+    opacity: 1;
+    transition: all 0.5s linear;
+    width: 100%;
+  }
+
+  .press__item--logo {
+    background-color: #f8f8f8;
+    padding: 13px;
+  }
+
+  .press__item--logo > img {
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    width: max-content;
+  }
+
+  .press__item--content {
+    padding: 12px;
+    position: relative;
+    height: 180px;
+  }
+
+  @media screen and (max-width: 820px) {
+    .press__item--content {
+      padding: 10px;
+    }
+  }
+
+  .press__item--title {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 24px;
+    margin: 0 0 10px;
+
+    padding: 0;
+  }
+
+  .press__item:nth-of-type(2) .press__item--title {
+    max-width: 312px;
+  }
+
+  .press__item--richtext {
+    margin-bottom: 10px;
+    max-width: 344px;
+  }
+
+  @media screen and (max-width: 820px) {
+    .press__item--richtext {
+      max-width: 100%;
+    }
+  }
+
+  .press__item--richtext > p {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 19px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .press__item--content > a {
+    color: #000;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: underline;
+    position: absolute;
+    bottom: 10px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Press",
+  "class": "press",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Look and Feel"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Lastest Posts"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_slider",
+      "label": "Slider mode",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "is_slider_home",
+      "label": "Slider mode home",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "press_item",
+      "name": "Press item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Press item"
+        },
+        {
+          "type": "header",
+          "content": "Media"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_image",
+          "label": "Featured image"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "header",
+          "content": "Title"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Lorem Ipsum"
+        },
+        {
+          "type": "header",
+          "content": "Richtext"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "Richtext"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Read More"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press",
+      "category": "Feature"
+    }
+  ]
+}
+{% endschema %}

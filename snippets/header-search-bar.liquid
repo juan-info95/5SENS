@@ -1,0 +1,24 @@
+<div x-show="searchBarOpen" class="w-full absolute top-0 searchBarMainOpen">
+    <button x-on:click="searchBarOpen = false"  class="absolute top-0 right-0 mt-10 mr-10 searchIconClose">
+        {% render 'icon-close' %}
+    </button>
+    <div class="searchBarWrap flex flex-wrap justify-center items-center">
+        <form action="{{ routes.search_url }}" method="get" class="flex-auto p-x-10">
+        <div class="relative w-full m-auto mw-768">
+            <label for="SiteNavSearch" class="w-full m-auto mw-768">WHAT ARE YOU LOOKING FOR?</label>
+            <input type="search" name="q" placeholder="Search Products..." id="searchInputField" class="w-full p-10 border-1">
+            <button type="submit" class="absolute top-27-5- right-5">
+            {% render 'icon-search' %}
+            </button>
+        </div>
+        </form>
+    </div>
+    
+    <div class="relative w-full m-auto mw-768 hidden" tabindex="-1" id="searchResult">
+        <div class="offcanvas-header">
+        <h5>Product Search Result</h5>
+        </div>
+        <div class="mb-25" id="search_results_body">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,214 @@
+<div class="no-ingredients--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+<div class="no-ingredients-inner">
+<div class="no-ingedients-inner-text">
+        {% if section.setting.title != blank %}
+      <h2 class="mt-0">{{ section.settings.title }}</h2>
+      {% endif %}
+
+  {{ section.settings.paragraph }}
+
+  <hr>
+  {% for block in section.blocks %}
+  {% case block.type %}
+
+  {% when 'small' %}
+            <div class="noingredients-info-wrap">
+                <div class="flex noingredients-info-top">
+                    <div class="flex"> <h2 class="mt-0">INGREDIENT: </h2><span> {{ block.settings.title }}</span></div>
+
+                    <div class="flex ml-10"> <h2 class="mt-0">REQUIREMENTS: </h2><span> {{ block.settings.requirement }}</span></div>
+                </div>
+
+                <div class="noingredients-info-bottom">
+                <h2 class="mt-0">INCI Names (non-exhaustive lists):</h2>
+
+                {{ block.settings.inci-names }}
+            </div>
+            </div>
+
+            <hr>
+
+            {% when 'large' %}
+        <div class="noingredients-info-wrap">
+        <div class="flex noingredients-info-top direction-column">
+        <div class="flex"> <h2 class="mt-0">INGREDIENT: </h2><span> {{ block.settings.title }}</span></div>
+
+        <div> <h2 class="mt-0">REQUIREMENTS: </h2><span> {{ block.settings.requirement }}</span></div>
+        </div>
+
+        <div class="noingredients-info-bottom" style="margin-top:15px;">
+        <h2 class="mt-0">INCI Names (non-exhaustive lists):</h2>
+
+        {{ block.settings.inci-names }}
+        </div>
+        </div>
+
+        <hr>
+
+        {% endcase %}
+    {% endfor %}
+
+  
+</div>
+</div>
+</div>
+<style>
+
+
+{% if section.settings.custom_section_settings_width %}
+  
+  .no-ingredients--{{ section.id }}.page-width {
+    max-width: {{section.settings.custom_width}}px!important;
+  }
+  
+  {% endif %}
+
+
+    .no-ingredients-inner {
+      padding:20px 0;
+    }
+
+    .no-ingredients-inner h2 {
+      font-family: source-sans-3, sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #C8A286;
+      margin-right:5px;
+    }
+
+    .no-ingredients-inner p {
+      font-family: source-sans-3, sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.03em;
+      color: #000000;
+    }
+
+    .no-ingredients-inner h2 {
+      padding-top: 35px;
+    }
+
+    .no-ingedients-inner-text hr {
+        border: 1px solid #C8A286;
+    }
+
+    .noingredients-info-wrap {
+      margin-top:20px;
+      margin-bottom:10px;
+    }
+
+    .noingredients-info-top span {
+        font-family: source-sans-3, sans-serif;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 18px;
+        color: #000000;
+        letter-spacing: 0.03em;
+    }
+
+    .noingredients-info-top h2 {
+        padding:0;
+    }
+
+    .noingredients-info-bottom h2, .noingredients-info-bottom p {
+        padding:0;
+    }
+    </style>
+
+{% schema %}
+    {
+     "name": "Ingredients never used",
+     "settings": [
+     {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full Width?",
+        "info": "Choose if section is full width or confined within the global Page Width settings.",
+        "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_section_settings_width",
+      "label": "Custom Width?",
+      "info": "Override global Page Width settings.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "min": 960,
+      "max": 1920,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom Width",
+      "default": 1240
+    },
+    {
+        "id": "title",
+        "type": "text",
+        "label" :"Custom Title"
+    },
+    {
+        "id": "paragraph",
+        "type": "richtext",
+        "label" :"Paragraph"
+    }
+       ],
+        "blocks": [
+              {
+                  "type": "small",
+                  "name": "Small Text",
+                  "settings": [
+                  {
+                    "id": "title",
+                    "type": "text",
+                    "label" :"Ingredient"
+                },
+                {
+                    "id": "requirement",
+                    "type": "text",
+                    "label" :"Requirement"
+                },
+                {
+                    "id": "inci-names",
+                    "type": "richtext",
+                    "label" :"INCI Names"
+                }
+            ]
+          },
+          {
+            "type": "large",
+            "name": "Large Text",
+            "settings": [
+            {
+                "id": "title",
+                "type": "text",
+                "label" :"Ingredient"
+            },
+            {
+                "id": "requirement",
+                "type": "text",
+                "label" :"Requirement"
+            },
+            {
+                "id": "inci-names",
+                "type": "richtext",
+                "label" :"INCI Names"
+            }
+             ]
+        }
+        ],
+        "presets": [
+            {
+               "name": "Ingredients never used"
+            }
+        ]
+    }
+    {% endschema %}

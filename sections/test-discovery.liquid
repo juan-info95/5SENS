@@ -1,0 +1,395 @@
+<script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+<script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+
+
+<script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+{{ 'slick.css' | asset_url | stylesheet_tag }}
+{{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+
+
+{{ 'product.min.css' | asset_url | stylesheet_tag }}
+<noscript>{{ 'product.min.css' | asset_url | stylesheet_tag }}</noscript>
+
+
+
+<div id="sectionDiscoveryKit" class="page-width template-product-wrap m-auto discoverykit_custom">
+  <div class="flex flex-wrap justify-between">
+
+        <div class="product--medias col-50-stacked relative colo-left">
+
+          <div class="product-slider--wrap">
+            <div class="swiper relative swiper-initialized swiper-horizontal swiper-pointer-events swiper-autoheight">
+              <div class="discovery_gallery-slider">
+
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/NEWdiscoverygradient_1024x1024.jpg?v=1701828072" alt="NEWdiscoverygradient" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/NEWdiscoveryvials_1024x1024.jpg?v=1701828072" alt="NEWdiscoveryvials" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/NEWDiscoverykitmatketing_discovery3_1024x1024.jpg?v=1698717797" alt="NEWDiscoverykitmatketing_discovery3" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/5SENSSephoravidassets-35_1024x1024.jpg?v=1698717797" alt="5SENSSephoravidassets-35" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/ITDingredientspread_1024x1024.jpg?v=1698717797" alt="ITDingredientspread" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/CFingredientcallout_1024x1024.jpg?v=1698717797" alt="CFingredientcallout" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/5SENSSephoravidassets-32_1024x1024.jpg?v=1698717797" alt="5SENSSephoravidassets" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/5SENSSephoravidassets-34_1024x1024.jpg?v=1698717797" alt="5SENSSephoravidassets" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/files/NEWDiscoverykitmatketing_1024x1024.jpg?v=1698717797" alt="NEWDiscoverykitmatketing" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+                <div class="swiper-slide overflow-hidden">
+                  <img src="//5sensco.myshopify.com/cdn/shop/products/5sens-sustentabilty_a083b775-9968-4585-9899-3205b7219f91_1024x1024.jpg?v=1698717782" alt="5sens-sustentabilty" height="1608" width="1440" class="w-full" loading="lazy">
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="w-full col-50-stacked relative col-right">
+          <div class="product--information sticky top-20">
+            <form method="post" action="/cart/add" id="product-form" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" novalidate="novalidate">
+                <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓">
+                <input type="hidden" name="id" value="39955132317809">
+                
+                <div class="flex direction-column product-information-wrap product__desktop-info">
+                
+                  <div class="product-title">
+                    <h1 class="m-0">{{ section.settings.title }}</h1>
+                    <div class="yotpo-widget-instance" data-yotpo-instance-id="245384" data-yotpo-product-id="6783116771441"></div>
+                  </div>
+
+
+                  {% for block in section.blocks %}
+                    <div class="row-grid" id="block-{{ forloop.index }}" {% if forloop.index == 1 %}style="display: flex;"{% endif %}>
+                      <div class="col-image">
+                        <img src="{{ block.settings.image |  image_url: width: 2000 }}" alt="{{ block.settings.image.alt }}" loading="lazy">
+                      </div>
+                      <div class="col-copy">
+                        <div class="copy">
+                          <h3>{{ block.settings.title_product }}</h3>
+                          <span>{{ block.settings.sub_title_product }}</span>
+                          <p>{{ block.settings.description_product }}</p>
+                        </div>
+
+                        <div class="content">
+                          {% for block in section.blocks %}
+                            <div class="items-click" data-target="block-{{ forloop.index }}">
+                              <img src="{{ block.settings.image_click | image_url: width: 2000 }}" alt="{{ block.settings.image_click.alt }}" loading="lazy"
+                              {% if forloop.first %}style="filter: blur(2px);" {% endif %}>
+                            </div>
+                          {% endfor %}
+                        </div>
+
+                      </div>
+                    </div>
+                  {% endfor %}
+
+                  <div class="btn_action--discovery">
+                    <div class="flex mb-15">
+                      <div class="qtyButtonWrapProduct">
+                        <div class="qty flex items-center">
+                          <span class="flex items-center justify-center">–</span>
+                          <input name="quantity" id="Quantity-template--14927734341745__template" value="1" min="1" class="w-full">
+                          <span class="flex items-center justify-center">+</span>
+                        </div>
+                      </div>
+                      <div class="addToCartWrapper w-full h-full">
+                          <button id="addToCartButton" type="submit" name="add" class="button w-full js-my-cart-open relative" style="
+                              background-color: #dfc8b7;
+                              color: #000000;
+                              font-weight: 400;
+                              font-size: 14px;">
+                              <span>
+                                    <span class="flex items-center justify-between">
+                                      <span id="addCartText">ADD TO BAG</span>
+                                      <div id="price-template--14927734341745__template" class="priceWrap ml-5">
+                                        <span class="price strike"></span>
+                                        <span class="price">$25</span>
+                                      </div>
+                                    </span>
+                              </span>
+                          </button>
+
+                          <div id="addToCartNotificationButton" class="button w-full relative" style="
+                              background-color: #dfc8b7;
+                              color: #000000;
+                              font-weight: 400;
+                              font-size: 14px;" data-product-title="Discovery Kit - Curated Set of Mini 5 SENS Fine Fragrances">
+                              <span>
+                                <span class="flex items-center justify-between">
+                                  <span id="addCartText">ADD TO BAG</span>
+                                  <div id="price-template--14927734341745__template" class="priceWrap ml-5">
+                                    <span class="price strike"></span>
+                                    <span class="price">$25</span>
+                                  </div>
+                                </span>
+                              </span>
+                          </div>
+                      </div>
+                    </div>
+
+                    <script type="text/javascript">
+                      var currentProduct = {"id":6783116771441,"title":"Discovery Kit - Curated Set of Mini 5 SENS Fine Fragrances","handle":"discovery-kit","description":"Whether you are&nbsp;seizing the day or ready to light up the night, there’s a&nbsp;fine fragrance for your every mood","published_at":"2023-03-21T09:09:35-04:00","created_at":"2022-09-16T03:43:51-04:00","vendor":"5sensco","type":"","tags":["travel-bundle"],"price":2500,"price_min":2500,"price_max":2500,"available":true,"price_varies":false,"compare_at_price":null,"compare_at_price_min":0,"compare_at_price_max":0,"compare_at_price_varies":false,"variants":[{"id":39955132317809,"title":"Default Title","option1":"Default Title","option2":null,"option3":null,"sku":"SEN123-KIT","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"Discovery Kit - Curated Set of Mini 5 SENS Fine Fragrances","public_title":null,"options":["Default Title"],"price":2500,"weight":45,"compare_at_price":null,"inventory_management":"shopify","barcode":"850044154173","requires_selling_plan":false,"selling_plan_allocations":[]}],"images":["\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoverygradient.jpg?v=1701828072","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoveryvials.jpg?v=1701828072","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing_discovery3.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-35.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/ITDingredientspread.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/CFingredientcallout.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-32.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-34.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing.jpg?v=1698717797","\/\/5sensco.myshopify.com\/cdn\/shop\/products\/5sens-sustentabilty_a083b775-9968-4585-9899-3205b7219f91.jpg?v=1698717782"],"featured_image":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoverygradient.jpg?v=1701828072","options":["Title"],"media":[{"alt":null,"id":23319426269297,"position":1,"preview_image":{"aspect_ratio":1.0,"height":4240,"width":4240,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoverygradient.jpg?v=1701828072"},"aspect_ratio":1.0,"height":4240,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoverygradient.jpg?v=1701828072","width":4240},{"alt":null,"id":23319434723441,"position":2,"preview_image":{"aspect_ratio":1.0,"height":2000,"width":2000,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoveryvials.jpg?v=1701828072"},"aspect_ratio":1.0,"height":2000,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWdiscoveryvials.jpg?v=1701828072","width":2000},{"alt":null,"id":23319429513329,"position":3,"preview_image":{"aspect_ratio":1.0,"height":1081,"width":1081,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing_discovery3.jpg?v=1698717797"},"aspect_ratio":1.0,"height":1081,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing_discovery3.jpg?v=1698717797","width":1081},{"alt":null,"id":23216814194801,"position":4,"preview_image":{"aspect_ratio":1.0,"height":2000,"width":2000,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-35.jpg?v=1698717797"},"aspect_ratio":1.0,"height":2000,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-35.jpg?v=1698717797","width":2000},{"alt":null,"id":23319436099697,"position":5,"preview_image":{"aspect_ratio":1.0,"height":2001,"width":2001,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/ITDingredientspread.jpg?v=1698717797"},"aspect_ratio":1.0,"height":2001,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/ITDingredientspread.jpg?v=1698717797","width":2001},{"alt":null,"id":23216814162033,"position":6,"preview_image":{"aspect_ratio":1.0,"height":2000,"width":2000,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/CFingredientcallout.jpg?v=1698717797"},"aspect_ratio":1.0,"height":2000,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/CFingredientcallout.jpg?v=1698717797","width":2000},{"alt":null,"id":23216814063729,"position":7,"preview_image":{"aspect_ratio":1.0,"height":2000,"width":2000,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-32.jpg?v=1698717797"},"aspect_ratio":1.0,"height":2000,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-32.jpg?v=1698717797","width":2000},{"alt":null,"id":23216814096497,"position":8,"preview_image":{"aspect_ratio":1.0,"height":2000,"width":2000,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-34.jpg?v=1698717797"},"aspect_ratio":1.0,"height":2000,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/5SENSSephoravidassets-34.jpg?v=1698717797","width":2000},{"alt":null,"id":23319433052273,"position":9,"preview_image":{"aspect_ratio":1.0,"height":1081,"width":1081,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing.jpg?v=1698717797"},"aspect_ratio":1.0,"height":1081,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/files\/NEWDiscoverykitmatketing.jpg?v=1698717797","width":1081},{"alt":"sustemtability-desktop","id":23122573033585,"position":10,"preview_image":{"aspect_ratio":0.896,"height":1608,"width":1440,"src":"\/\/5sensco.myshopify.com\/cdn\/shop\/products\/5sens-sustentabilty_a083b775-9968-4585-9899-3205b7219f91.jpg?v=1698717782"},"aspect_ratio":0.896,"height":1608,"media_type":"image","src":"\/\/5sensco.myshopify.com\/cdn\/shop\/products\/5sens-sustentabilty_a083b775-9968-4585-9899-3205b7219f91.jpg?v=1698717782","width":1440}],"requires_selling_plan":false,"selling_plan_groups":[],"content":"Whether you are seizing the day or ready to light up the night, there’s a fine fragrance for your every mood"};
+                      if(currentProduct.available) {
+                        document.querySelector('.klaviyo-bis-trigger').classList.add('hidden');
+                      } else {
+                        document.querySelector('.klaviyo-bis-trigger').classList.remove('hidden');
+                      }
+                    </script>
+
+                    <div data-ajax-cart-messages="form" class="text-center">
+                      <!-- Errors and messages appear here -->
+                    </div>
+                  </div>
+                </div>
+            </form>
+
+            <input type="hidden" name="product-id" value="6783116771441">
+          </div>  
+        </div>
+  </div>  
+</div>
+
+<style>
+
+.contactFormInner input {
+    border: 1px solid #9d9995;
+    padding: 10px 15px;
+    box-shadow: none;
+    margin: 0 10px 0 0;
+    height: 46px;
+}
+
+.contactFormInner textarea {
+    border: 1px solid #9d9995;
+    padding: 10px 15px;
+    box-shadow: none;
+    margin-bottom:25px;
+}
+</style>
+
+
+
+  <style>
+ /* Quantity & Add to Cart Button */
+
+ .qty {
+  border: 1px solid {{ settings.borders_color }};
+ }
+
+ .qty span {
+    width: 40px;
+    min-height:48px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .qty input {
+    width: 36px;
+    min-height:48px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .addToCartWrapper .button {
+    border-radius: 0px;
+    min-height:50px;
+    border:1px solid #DFC8B7;
+  }
+
+  .addToCartWrapper .button:hover {
+      background-color: {{atc_bg_hover}}!important;
+  }
+
+  .addToCartWrapper .button:hover {
+      color: #DFC8B7!important;
+  }
+
+  @media (max-width:768px) {
+
+  /* Quantity & Add to Cart Button */
+
+  .addToCartWrapper .button {
+      font-size: {{atc_text_size_mobile}}px!important;
+  }
+
+  .flex-wrap-wty-atc {
+    flex-wrap:wrap;
+  }
+
+
+}
+
+
+  /* Slider */
+
+  .product-slider--wrap .swiper-button-next:after, .product-slider--wrap  .swiper-button-prev:after {
+    font-size: {{section.settings.arrow_size}}px;
+    color: {{section.settings.arrow_color}};
+  }
+
+  .product-slider--wrap .swiper-pagination-bullet-active {
+    background: {{section.settings.pagination_color}};
+  }
+
+  .product-slider--wrap .zoomSwiper {
+    cursor:zoom-in;
+  }
+
+  .product-slider--wrap .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-slider--wrap .swiper-slide {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .product-slider--wrap .swiper {
+    height: 80%;
+    width: 100%;
+  }
+
+  .product-slider--wrap .mySwiper {
+    height: 20%;
+    box-sizing: border-box;
+    padding: 10px 0;
+  }
+
+  .product-slider--wrap .mySwiper .swiper-slide {
+    width: 25%;
+    height: 100%;
+    opacity: 0.4;
+  }
+
+  .product-slider--wrap .mySwiper .swiper-slide-thumb-active {
+    opacity: 1;
+  }
+
+  .product-slider--wrap .swiper-wrapper {
+    max-width:280px;
+    box-sizing: border-box;
+  }
+
+
+  /* 5SENS Custom */
+
+  #addToCartNotificationButton {
+    display: none;
+  }
+
+  #addToCartButton span,
+  #addToCartNotificationButton span {
+    font-family: source-sans-3, sans-serif!important;
+    font-weight: 400!important;
+    font-size: 14px!important;
+    line-height: 15px!important;
+  }
+</style>
+
+<script>
+jQuery(document).ready(function(){
+
+  //Slider brands global
+  jQuery(".discovery_gallery-slider").slick({
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      dots: true,
+      arrows: true
+  });
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  const tabItems = document.querySelectorAll('.items-click');
+  const blocks = document.querySelectorAll('.row-grid');
+
+  tabItems.forEach(item => {
+    item.addEventListener('click', function() {
+      const targetId = this.getAttribute('data-target');
+      blocks.forEach(block => {
+        if (block.id === targetId) {
+          block.style.display = 'flex';
+
+          // Obtener el índice del bloque actual
+          const currentIndex = parseInt(targetId.replace('block-', ''));
+
+          block.querySelectorAll('.items-click img').forEach((img, index) => {
+            img.style.filter = index === currentIndex - 1 ? 'blur(2px)' : 'none';
+          });
+        } else {
+          block.style.display = 'none';
+        }
+      });
+    });
+  });
+});
+
+</script>
+
+
+{% schema %}
+  {
+    "name": "Product Discovery Kit",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title Product Here"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "item_image",
+        "name": "Item image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image Product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_click",
+            "label": "Image click action"
+          },
+          {
+            "type": "text",
+            "id": "title_product",
+            "label": "Title Product"
+          },
+          {
+            "type": "text",
+            "id": "sub_title_product",
+            "label": "Sub Title Product"
+          },
+          {
+            "type": "textarea",
+            "id": "description_product",
+            "label": "Descriptin Product"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+

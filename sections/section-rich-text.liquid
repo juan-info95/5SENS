@@ -1,0 +1,147 @@
+<div class="section-space">
+    <div class="rich-text--{{section.id}} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}" style="background-color:{{section.settings.bg_color}};">
+      
+      {% if section.settings.custom_text_box_width %}
+      <div style="margin:auto;max-width:{{section.settings.text_box_width}}px;">
+        {% endif %}
+      
+      {% if section.settings.title %}
+          <h1 class="{{ section.settings.title_alignment }}">{{ section.settings.title }}</h1>
+      {% endif %}
+      {% if section.settings.paragraph !=blank %}
+          {{ section.settings.paragraph }}
+      {% endif %}
+        
+        {% if section.settings.custom_text_box_width %}
+      </div>
+        {% endif %}
+
+    </div>
+  </div>
+  
+  <style>
+  
+    {% if section.settings.custom_section_settings_width %}
+        .rich-text--{{section.id}}.page-width {
+            max-width: {{ section.settings.custom_width }}px;
+        }
+    {% endif %}
+    
+    .rich-text--{{section.id}} p {
+    text-align:{{ section.settings.paragraph_alignment }};
+    }
+  
+  </style>
+  
+  {% schema %}
+  {
+      "name": "Rich Text",
+      "settings": [
+        {
+            "id": "bg_color",
+            "type": "color",
+            "label" :"Background Color",
+            "default": "#fff"
+        },
+		{
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Full Width?",
+            "info": "Choose if section is full width or confined within the page width settings.",
+            "default": false
+        },
+		{
+            "type": "checkbox",
+            "id": "custom_section_settings_width",
+            "label": "Custom Width?",
+            "info": "Override global Page Width settings.",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "custom_width",
+            "min": 960,
+            "max": 1920,
+            "step": 10,
+            "unit": "px",
+            "label": "Custom Width",
+            "default": 1240
+        },
+		{
+            "type": "checkbox",
+            "id": "custom_text_box_width",
+            "label": "Custom Text Box Width?",
+            "info": "Add a custom width if using Full Width",
+            "default": false
+        },
+        { 
+         "type": "range",
+         "id": "text_box_width",
+         "min": 100,
+         "max": 2000,
+         "step": 20,
+         "unit": "px",
+         "label": "Text Box Width",
+         "default": 1000
+        },
+          {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+          },
+          {
+          "type": "select",
+          "id": "title_alignment",
+          "label": "Title Alignment",
+          "options": [
+          {
+              "value": "text-left",
+              "label": "Left"
+          },
+          {
+              "value": "text-center",
+              "label": "Center"
+          },
+          {
+              "value": "text-right",
+              "label": "Right"
+          }
+          ],
+          "default": "text-center"
+          },
+          {
+          "type": "richtext",
+          "id": "paragraph",
+          "label": "Paragraph",
+		  "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ornare erat at quam volutpat blandit. Pellentesque posuere orci sit amet massa ultrices mollis. In hac habitasse platea dictumst. Quisque vitae nisi in sem venenatis facilisis sit amet sit amet lectus.</p>"
+          },
+          {
+          "type": "select",
+          "id": "paragraph_alignment",
+          "label": "Paragraph Alignment",
+          "options": [
+          {
+              "value": "left",
+              "label": "Left"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "right",
+              "label": "Right"
+          }
+          ],
+          "default": "center"
+          }
+      ],
+      "presets": [
+          {
+             "name": "Rich Text"
+          }
+      ]
+  }
+  
+  {% endschema %}

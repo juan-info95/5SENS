@@ -1,0 +1,58 @@
+<ul class="list-unstyled flex flex-wrap socialMedia" role="list">
+    {%- if settings.twitter_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.twitter_link }}">
+          {%- render 'icon-twitter' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.facebook_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.facebook_link }}">
+          {%- render 'icon-facebook' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.pinterest_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.pinterest_link }}">
+          {%- render 'icon-pinterest' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.instagram_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.instagram_link }}">
+          {%- render 'icon-instagram' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.tiktok_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.tiktok_link }}">
+          {%- render 'icon-tiktok' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.snapchat_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.snapchat_link }}">
+          {%- render 'icon-snapchat' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.youtube_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.youtube_link }}">
+          {%- render 'icon-youtube' -%}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.vimeo_link != blank -%}
+      <li class="m-25">
+        <a href="{{ settings.vimeo_link }}">
+          {%- render 'icon-vimeo' -%}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>

@@ -1,0 +1,82 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "page-settings": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "turn_on_title": false,
+        "title_alignment": "text-center",
+        "turn_on_page_content": false,
+        "turn_off_padding_top": false,
+        "turn_off_padding_bottom": false
+      }
+    },
+    "hero": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 0,
+        "inner_padding_mobile": 0,
+        "desktop_height": 320,
+        "mobile_height": 240,
+        "bg_video": "",
+        "bg_video_mobile": "",
+        "bg_image": "shopify://shop_images/bg_Story.jpg",
+        "bg_image_mobile": "shopify://shop_images/bg_Story_mobile.jpg",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 620,
+        "text_box_width_mobile": 350,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "REVIEWS",
+        "paragraph": "",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": true,
+        "title_color": "#dfc8b7",
+        "title_size": 45,
+        "title_size_mobile": 30,
+        "custom_settings_paragraph": true,
+        "paragraph_color": "#dfc8b7",
+        "paragraph_size": 25,
+        "paragraph_size_mobile": 20,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "template": {
+      "type": "yotpo-reviews-site",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "page-settings",
+    "hero",
+    "template"
+  ]
+}

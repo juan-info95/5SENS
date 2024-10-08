@@ -1,0 +1,53 @@
+{% unless item == blank %}
+  <article
+    data-key="{{ item.key  }}"
+    data-variant="{{ item.variant_id }}"
+    data-id="{{ item.id }}"
+    class="CartDrawer__item aparecer">
+    <figure class="CartDrawer__item-image">
+      <img
+        src="{{ item.image | image_url }}"
+        width=""
+        height=""
+        loading="lazy">
+    </figure>
+    <div class="CartDrawer__item-meta">
+      <div class="CartDrawer__item-meta--title">
+        <strong>{{ item.title | split: ' - ' | first }}</strong>
+        <button
+          data-key="{{ item.key  }}"
+          data-variant="{{ item.variant_id }}"
+          data-id="{{ item.id }}"
+          type="button"
+          class="CartDrawer__remove">x</button>
+          <p>
+            {% if item.variant_id == 40670759092337 %}
+              Free Gift
+            {% else %}
+              {{ item.title | split: ' - ' | last }}
+            {% endif %}
+          </p>
+      </div>
+      <div class="CartDrawer__item-meta--controls">
+        <div class="CartDrawer__item-meta--form" role="form">
+          <button type="button" data-action="less">-</button>
+          <input
+            data-key="{{ item.key  }}"
+            data-variant="{{ item.variant_id }}"
+            data-id="{{ item.id }}"
+            type="number"
+            name="quantity_{{ item.id  }}"
+            value="{{ item.quantity  }}" />
+          <button type="button" data-action="plus">+</button>
+        </div>
+        <div class="CartDrawer__item-meta--price">
+          {{ item.price | money }}
+        </div>
+      </div>
+      {% if item.variant_id == 39893736325233 %}
+        <small><strong>Add the Travel Size to your order and get it for FREE! </strong></small>
+      {% endif %}
+      
+    </div>
+  </article>
+{% endunless %}

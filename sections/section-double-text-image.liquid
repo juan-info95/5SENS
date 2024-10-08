@@ -1,0 +1,187 @@
+<div class="section-space text-center">
+    <div class="double-text-image-wrapper--{{ section.id }} page-width">
+        <div class="flex flex-wrap relative">
+            {% for block in section.blocks %}
+            {% case block.type %}
+            {% when 'slider-left' %}
+                <div class="double-text-image-wrap--{{ block.id }} relative col-50-stacked" style="background-image: url({{block.settings.image_left | img_url: 'original' }}) ;background-position:center;background-size:cover;">
+                    <div class="double-text-image-inner-wrap text">
+                    <div class="double-text-image-inner">
+                        <h3 class="m-0 mb-25">{{ block.settings.title }}</h3>
+                        <p>{{ block.settings.paragraph }}</p>
+                    </div>
+                </div>
+                </div>
+
+                {% when 'slider-right' %}
+                <div class="double-text-image-wrap--{{ block.id }} relative col-50-stacked" style="background-image: url({{block.settings.image_right_bg | img_url: 'original' }}) ;background-position:center;background-size:cover;">
+                    <div class="double-text-image-inner-wrap">
+                    <div class="double-text-image-inner">
+                        <img class="w-full" src="{{ block.settings.image_right | img_url: 'original' }}">
+                    </div>
+                    </div>
+                </div>
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+    
+    <style>
+
+        /* Sustainability Page CHeat*/
+
+        .content-pt-pb {
+            padding:0!important;
+        }
+
+    {% if section.settings.custom_section_settings_width %}
+      
+      .double-text-image-wrapper--{{ section.id }}.page-width {
+        max-width: {{section.settings.custom_width}}px!important;
+      }
+      
+      {% endif %}
+    
+    @media (max-width:600px) {
+      .double-text-image-wrapper--{{ section.id }}.page-width {
+        padding-left:45px;
+        padding-right:45px;
+      }
+    }
+    
+    @media (max-width:400px) {
+      .double-text-image-wrapper--{{ section.id }}.page-width {
+        padding-left:15px;
+        padding-right:15px;
+      }
+    
+      .double-text-image-wrapper--{{ section.id }} img {
+        object-fit: cover;
+    }
+    }
+
+    .double-text-image-inner-wrap {
+        padding: 58px 10px;
+        align-self: center;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        max-width: 530px;
+        margin:auto;
+        height:100%;
+    }
+
+    .double-text-image-inner-wrap.text {
+        max-width:480px;
+    }
+
+    .double-text-image-inner h3 {
+        font-style: normal;
+        font-weight: 450;
+        font-size: 30px;
+        line-height: 40px;
+        letter-spacing: 0.03em;
+        color: #F5EDE6;
+    }
+
+    .double-text-image-inner p {
+        font-style: normal;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 30px;
+        color: #F5EDE6;
+    }
+
+    @media (max-width:600px) {
+        .double-text-image-inner-wrap {
+        padding: 40px;
+    }
+}
+    
+    </style>
+    
+    {% schema %}
+            {
+            "name": "Double Text Image",
+            "max_blocks": 2,
+            "settings": [
+            {
+                "type": "checkbox",
+                "id": "full_width",
+                "label": "Full Width?",
+                "info": "Choose if section is full width or confined within the page width settings.",
+                "default": false
+              },
+              {
+                "type": "header",
+                "content": "Override Global Page Width Settings",
+                "info": "Custom Settings for this section only"
+              },
+              {
+                "type": "checkbox",
+                "id": "custom_section_settings_width",
+                "label": "Custom Width",
+                "info": "Turn On",
+                "default": true
+              },
+              {
+                "type": "range",
+                "id": "custom_width",
+                "min": 960,
+                "max": 1920,
+                "step": 10,
+                "unit": "px",
+                "label": "Custom Width",
+                "default": 1310
+              }
+       ],
+        "blocks": [
+              {
+                  "type": "slider-left",
+                  "name": "Left Block",
+                  "settings": [
+                  {
+                    "id": "title",
+                    "type": "text",
+                    "label" :"Title",
+                    "default": "The Essence Behind 5 SENS"
+                },
+                {
+                    "id": "paragraph",
+                    "type": "textarea",
+                    "label" :"Paragraph",
+                    "default": "At 5 SENS, we believe in a little serendipity. From the brand's conception to its coming-of-age, the number 5 has been omnipresent: 5 days spent inspired in Paris, the 5th company of our Founder’s entrepreneur journey, and 5 core eau de perfumes that strive to ignite all 5 senses. What’s more, the number 5 is tied to mercury - representing spiritual growth, self-confidence, and the senses. Here’s to a brand founded on love, trust, and some magic."
+                },
+                {
+                    "id": "image_left",
+                    "type": "image_picker",
+                    "label" :"Background Image"
+                }
+            ]
+          },
+          {
+            "type": "slider-right",
+            "name": "Right Block",
+            "limit": 1,
+            "settings": [
+            {
+                "id": "image_right",
+                "type": "image_picker",
+                "label" :"Image"
+            },
+            {
+                "id": "image_right_bg",
+                "type": "image_picker",
+                "label" :"Background Image"
+            }
+             ]
+        }
+        ],
+        "presets": [
+            {
+               "name": "Double Text Image"
+            }
+        ]
+    }
+    {% endschema %}

@@ -1,0 +1,46 @@
+<div class="page-width flex direction-column justify-center m-50-auto">
+    {% form 'contact', id: 'ContactForm' %}
+        <div class="contactFormInner w-50 m-auto">
+            <label class="visibility-hidden" for="contact_name">Name</label>
+            <input placeholder="Name" type="text" name="contact[name]" id="contact_name" class="w-full">
+
+            <label class="visibility-hidden" for="contact_email">Email</label>
+            <input placeholder="Email" type="text" name="contact[email]" id="contact_email" class="w-full">
+
+            <label class="visibility-hidden" for="contact_message">Message</label>
+            <textarea placeholder="Message" type="text" name="contact[body]" id="contact_message" class="w-full" rows="4"></textarea>
+
+            <input style="font-weight:700" class="button border-none mt-25" type="submit" value="SUBMIT MESSAGE">
+        </div>
+    {% endform %}
+</div>
+
+<style>
+
+.contactFormInner input {
+    border: 1px solid #9d9995;
+    padding: 10px 15px;
+    box-shadow: none;
+    margin: 0 10px 0 0;
+    height: 46px;
+}
+
+.contactFormInner textarea {
+    border: 1px solid #9d9995;
+    padding: 10px 15px;
+    box-shadow: none;
+    margin-bottom:25px;
+}
+
+</style>
+
+{% schema %}
+{
+    "name": "Contact Form",
+    "presets": [
+        {
+           "name": "Contact Form"
+        }
+    ]
+}
+{% endschema %}

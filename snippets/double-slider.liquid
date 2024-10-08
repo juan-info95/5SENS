@@ -1,0 +1,94 @@
+<div class="section-space text-center double-slider-wrapper--main">
+    <div class="double-slider-wrapper--{{ section.id }} page-width">
+      <div class="flex flex-wrap relative">
+        {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'slider-left' %}
+            <div class="double-slider-wrap--{{ block.id }} relative col-50-stacked slider-left">
+              <div class="double-slider">
+                <div class="fade">
+                  {% if block.settings.image_left != blank %}
+                  <div class="column">
+                    <img class="w-full" src="{{ block.settings.image_left | img_url: 'original' }}"
+                      loading="lazy" width="{{ block.settings.image_left.width }}" height="{{ block.settings.image_left.height }}">
+                  </div>
+                  {% endif %}
+  
+                  {% if block.settings.image_left_two != blank %}
+                  <div class="column">
+                    <img class="w-full" src="{{ block.settings.image_left_two | img_url: 'original' }}"
+                      loading="lazy" width="{{ block.settings.image_left_two.width }}" height="{{ block.settings.image_left_two.height }}">
+                  </div>
+                  {% endif %}
+  
+                  {% if block.settings.image_left_three != blank %}
+                  <div class="column">
+                    <img class="w-full" src="{{ block.settings.image_left_three | img_url: 'original' }}"
+                      loading="lazy" width="{{ block.settings.image_left_three.width }}" height="{{ block.settings.image_left_three.height }}">
+                  </div>
+                  {% endif %}
+  
+                  {% if block.settings.image_left_four != blank %}
+                  <div class="column">
+                    <img class="w-full" src="{{ block.settings.image_left_four | img_url: 'original' }}"
+                      loading="lazy" width="{{ block.settings.image_left_four.width }}" height="{{ block.settings.image_left_four.height }}">
+                  </div>
+                  {% endif %}
+  
+                  {% if block.settings.image_left_five != blank %}
+                  <div class="column">
+                    <img class="w-full" src="{{ block.settings.image_left_five | img_url: 'original' }}"
+                      loading="lazy" width="{{ block.settings.image_left_five.width }}" height="{{ block.settings.image_left_five.height }}">
+                  </div>
+                  {% endif %}
+                    </div>
+                </div>
+            </div>
+  
+          {% when 'slider-right' %}
+            <div class="double-slider-wrap--{{ block.id }} relative col-50-stacked slider-right">
+              <div class="double-slider-two">
+                <div class="fade">
+                    {% if block.settings.image_right != blank %}
+                    <div class="column">
+                      <img class="w-full" src="{{ block.settings.image_right | img_url: 'original' }}"
+                        loading="lazy" width="{{ block.settings.image_right.width }}" height="{{ block.settings.image_right.height }}">
+                    </div>
+                    {% endif %}
+                    {% if block.settings.image_right_two != blank %}
+                    <div class="column">
+                      <img class="w-full" src="{{ block.settings.image_right_two | img_url: 'original' }}"
+                        loading="lazy"  width="{{ block.settings.image_right_two.width }}" height="{{ block.settings.image_right_two.height }}">
+                    </div>
+                    {% endif %}
+                    {% if block.settings.image_right_three != blank %}
+                    <div class="column">
+                      <img class="w-full" src="{{ block.settings.image_right_three | img_url: 'original' }}"
+                        loading="lazy"  width="{{ block.settings.image_right_three.width }}" height="{{ block.settings.image_right_three.height }}">
+                    </div>
+                    {% endif %}
+                    {% if block.settings.image_right_four != blank %}
+                    <div class="column">
+                      <img class="w-full" src="{{ block.settings.image_right_four | img_url: 'original' }}"
+                        loading="lazy"  width="{{ block.settings.image_right_four.width }}" height="{{ block.settings.image_right_four.height }}">
+                    </div>
+                    {% endif %}
+                    {% if block.settings.image_right_five != blank %}
+                    <div class="column">
+                      <img class="w-full" src="{{ block.settings.image_right_five | img_url: 'original' }}"
+                        loading="lazy"  width="{{ block.settings.image_right_five.width }}" height="{{ block.settings.image_right_five.height }}">
+                    </div>
+                    {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endcase %}
+        {% endfor %}
+        {% if section.settings.image_absolute != blank %}
+          <div class="image_absolute">
+            <img src="{{ section.settings.image_absolute | img_url: 'original' }}" loading="lazy">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>

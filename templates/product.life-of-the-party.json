@@ -1,0 +1,380 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "product_title_size": 32,
+            "product_title_size_mobile": 26,
+            "product_title_color": "#000000"
+          }
+        },
+        "b18c48d2-bb08-4c9e-954b-0cc4f246299b": {
+          "type": "fragrance-family",
+          "settings": {
+            "fragrance_family": "floral",
+            "fragrance_type": "fruity-florals"
+          }
+        },
+        "variant_selector": {
+          "type": "variant_selector",
+          "settings": {
+            "variant_look": "swatches"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {
+            "show_quantity_label": false,
+            "side_by_side": true,
+            "reversed": false,
+            "atc_background_color": "#dfc8b7",
+            "atc_bg_hover_color": "#000000",
+            "atc_text_color": "#000000",
+            "atc_text_size": 14,
+            "atc_text_size_mobile": 12,
+            "atc_weight": 400
+          }
+        },
+        "366b5dc8-d40c-4e2f-922c-b6cef572871b": {
+          "type": "purchased_count",
+          "settings": {
+            "caption": "purchased last 24 hours"
+          }
+        },
+        "84e577bb-a17f-4bf3-bc14-d9b16931ea11": {
+          "type": "hightlights",
+          "settings": {
+          }
+        },
+        "47be9a13-2a84-485b-a364-07353908361a": {
+          "type": "key-notes",
+          "settings": {
+            "key_notes": "Blackcurrant",
+            "key_notes_two": "Peach Blossom",
+            "key_notes_three": "Saffron",
+            "key_notes_four": "Midnight Jasmine",
+            "key_notes_five": "Ambrox"
+          }
+        },
+        "84a7191a-7088-4570-b903-2c9affbf5724": {
+          "type": "what-it-is",
+          "settings": {
+            "what-it-is": "A little escapism never hurt anybody. Notes of blackcurrant and peach blossom flirt with an earthy base of saffron, midnight jasmine, and ambrox for a deliciously dizzying, undeniably magnetic aura. Slip into something silky and spritz this fruity floral to turn heads. Experience confidence in a bottle.",
+            "what-it-is-bundle": "<p>This limited edition set features a full size and travel size. <br/>The<em> </em><strong>Life of the Party </strong>perfume set contains:</p><p>-  1 <strong>Life of the Party </strong>10 ML Eu de Perfum<br/>- 1 <strong>Life of the Party </strong>30 ML  Eu de Perfum</p><p>A little escapism never hurt anybody. Notes of blackcurrant and peach blossom flirt with an earthy base of saffron, midnight jasmine, and ambrox for a deliciously dizzying, undeniably magnetic aura. Slip into something silky and spritz this fruity floral to turn heads. Experience confidence in a bottle.</p>",
+            "what-it-is-without": "All 5 SENS fragrances are formulated with the highest quality clean ingredients so you can spritz with confidence. Our fine fragrances are formulated with sustainable ingredients and without phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more."
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b18c48d2-bb08-4c9e-954b-0cc4f246299b",
+        "variant_selector",
+        "quantity",
+        "366b5dc8-d40c-4e2f-922c-b6cef572871b",
+        "84e577bb-a17f-4bf3-bc14-d9b16931ea11",
+        "47be9a13-2a84-485b-a364-07353908361a",
+        "84a7191a-7088-4570-b903-2c9affbf5724"
+      ],
+      "settings": {
+        "slider_sticky": false,
+        "product_media_layout": "media_default",
+        "show_arrows": true,
+        "arrow_color": "#000000",
+        "arrow_size_desktop": 16,
+        "show_pagination": true,
+        "pagination_color": "#000000",
+        "product_info_sticky": true,
+        "ingredients": "ALCOHOL DENAT., FRAGRANCE (PARFUM), WATER (AQUA), D-LIMONENE, BENZYL ALCOHOL, LINALOOL, CITRONELLOL, AMYL CINNAMIC ALDEHYDE (AMYL CINNAMAL), HEXYLCINNAMIC ALDEHYDE, CITRAL, AMYL CINNAMIC ALCOHOL (AMYLCINNAMYL ALCOHOL), BENZYL BENZOATE."
+      }
+    },
+    "1660991874ee224a06": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 20,
+        "inner_padding_mobile": 20,
+        "desktop_height": 720,
+        "mobile_height": 480,
+        "bg_video": "https://cdn.shopify.com/videos/c/o/v/5a2b256b77e04bc8a4630462872ac30d.mp4",
+        "bg_video_mobile": "",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 1000,
+        "text_box_width_mobile": 290,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "",
+        "paragraph": "",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": false,
+        "title_color": "#000000",
+        "title_size": 40,
+        "title_size_mobile": 20,
+        "custom_settings_paragraph": false,
+        "paragraph_color": "#000000",
+        "paragraph_size": 14,
+        "paragraph_size_mobile": 14,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "1661156157ca2dae7c": {
+      "type": "section-double-slider",
+      "blocks": {
+        "7a74f654-b999-489e-a20a-93eb2377b0a9": {
+          "type": "slider-left",
+          "settings": {
+            "image_left": "shopify://shop_images/LOTPIMAGE1.png",
+            "image_left_two": "shopify://shop_images/LOTP2.png",
+            "image_left_three": "shopify://shop_images/LOTP3.png"
+          }
+        },
+        "9e15e4bb-b378-4c59-8c2f-9140876b7601": {
+          "type": "slider-right",
+          "settings": {
+            "image_right": "shopify://shop_images/LOTP4.png",
+            "image_right_two": "shopify://shop_images/LOTP5.png",
+            "image_right_three": "shopify://shop_images/WIP_INGREDIENT_6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "7a74f654-b999-489e-a20a-93eb2377b0a9",
+        "9e15e4bb-b378-4c59-8c2f-9140876b7601"
+      ],
+      "settings": {
+        "image_absolute": "shopify://shop_images/LOTP_NOTES5.png",
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1310
+      }
+    },
+    "1664380265856843bb": {
+      "type": "apps",
+      "blocks": {
+        "af2a5ce0-d9b6-4eb7-83ae-50a9384d1ac5": {
+          "type": "shopify://apps/yotpo-product-reviews-ugc/blocks/reviews/eb7dfd7d-db44-4334-bc49-c893b51b36cf",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "af2a5ce0-d9b6-4eb7-83ae-50a9384d1ac5"
+      ],
+      "settings": {
+      }
+    },
+    "1661158380f540db5c": {
+      "type": "section-featured-collection",
+      "settings": {
+        "title": "Other Fragrances",
+        "featured_collection": "homepage-mobile",
+        "no_of_products_to_show": 5,
+        "justify_content": "justify-between",
+        "card_m_auto": true,
+        "justify_content_mobile": "center",
+        "card_width": "col-20",
+        "card_padding_left": 5,
+        "card_padding_right": 5,
+        "card_padding_left_mobile": 10,
+        "card_padding_right_mobile": 10,
+        "card_width_mobile": false,
+        "lazy_loading": true,
+        "title_custom": true,
+        "title_color": "#000000",
+        "title_size": 30,
+        "title_mobile_size": 24,
+        "title_weight": 300
+      }
+    },
+    "1661158990e44a107c": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Life of the Party is such a beautiful and comforting scent to me. The mix of woods and florals is a combination I never knew I needed and now can't live without.”</p>",
+            "person": "- Blake C.",
+            "button": false
+          }
+        },
+        "2cb2ca64-379f-44f4-b503-265338296141": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“This is my number one scent for those nights you want to remember! I'll be reaching for Life of the Party for every special occasion.”</p>",
+            "person": "- Susan J.",
+            "button": false
+          }
+        },
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Every time I wear Life of the Party my mood immediately elevates! I like to call it fun in a bottle, and not to mention the longevity never fails me! ”</p>",
+            "person": "- Jennifer L.",
+            "button": false
+          }
+        }
+      },
+      "block_order": [
+        "23a4e6f3-09b9-4d05-8865-74e0ab8bdd73",
+        "2cb2ca64-379f-44f4-b503-265338296141",
+        "53cddd78-82b1-4ce6-ad1b-9bb21f56812c"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "",
+        "star_color": "#000000"
+      }
+    },
+    "166115928112138d67": {
+      "type": "section-double-block",
+      "blocks": {
+        "95b07e8a-d761-44ce-a59a-44236d548da3": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "60567030-52aa-48a8-b431-34cf76c64e08": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Copy_of_Asset_7_1.png",
+            "bg_image_mobile": "shopify://shop_images/Copy_of_Asset_7_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "All 5 SENS fragrances are formulated clean",
+            "paragraph": "<p>5 SENS is focused on transparency in formulation and sourcing.</p>",
+            "button_text": "OUR INGREDIENTS",
+            "button_url": "shopify://pages/ingredients-we-never-use",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 24,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "95b07e8a-d761-44ce-a59a-44236d548da3",
+        "60567030-52aa-48a8-b431-34cf76c64e08"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350
+      }
+    },
+    "e3ab3096-b060-44f4-b483-486cad71f8d8": {
+      "type": "life-of-party-slider",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1660991874ee224a06",
+    "1661156157ca2dae7c",
+    "1664380265856843bb",
+    "1661158380f540db5c",
+    "1661158990e44a107c",
+    "166115928112138d67",
+    "e3ab3096-b060-44f4-b483-486cad71f8d8"
+  ]
+}

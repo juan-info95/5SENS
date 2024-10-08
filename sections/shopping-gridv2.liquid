@@ -1,0 +1,402 @@
+<style>
+.shopping-gray[data-visible="false"]{
+  display: none;
+}
+
+@media screen and (max-width: 768px){
+  .shopping-gray[data-visible="true"][data-version="desktop"]{
+    display: none;
+  }
+  .shopping-gray[data-visible="true"][data-version="mobile"]{
+    display: block;
+  }
+}
+
+@media screen and (min-width: 768px){
+  .shopping-gray[data-visible="true"][data-version="desktop"]{
+    display: block;
+  }
+  .shopping-gray[data-visible="true"][data-version="mobile"]{
+    display: none;
+  }
+}
+
+.page-width--small {
+  max-width: 1280px !important;
+}
+
+.shopping-grid {
+  background: #FFF;
+}
+
+.shopping-grid .shopping-grid__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 10px;
+}
+
+.shopping-grid .image_mobile {
+  display: none;
+}
+
+.shopping-grid .shopping-grid__item {
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.shopping-grid .shopping-grid__item .swiper-pagination-bullets{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  bottom: 10px;
+  position: absolute;
+  z-index: 9999;
+}
+
+.shopping-grid .shopping-grid__item .swiper-pagination-bullets .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background-color: #000 !important;
+}
+
+.shopping-grid .shopping-grid__item .swiper-pagination-bullets .swiper-pagination-bullet {
+  background-color: #D9D9D9 !important;
+  opacity: 1 !important;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__item-title {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: normal;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__item-button {
+  width: 100%;
+  font-size: 18px;
+  color: #fff;
+  background: #C8A286;
+  padding: 7px 45px;
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-decoration: none;
+  font-family: source-sans-3, sans-serif;
+  max-width: 180px;
+  letter-spacing: normal;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__item-subtext {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 19.94px;
+  margin-bottom: 12px;
+  font-family: minerva-modern, sans-serif;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__item-description {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 16.1px;
+  margin-bottom: 6px;
+  min-height: 50px;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__image {
+  height: 0;
+  overflow: hidden;
+  padding-top: 115%;
+  position: relative;
+  width: 100%;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__image .shopping-grid__image-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-transition: opacity 0.3s ease-in-out;
+  -moz-transition: opacity 0.3s ease-in-out;
+  -o-transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.shopping-grid .shopping-grid__item .shopping-grid__image .shopping-grid__image-img.shopping-grid__image-img--alt {
+  opacity: 0;
+}
+
+.shopping-grid .shopping-grid__item:hover .shopping-grid__image .shopping-grid__image-img:not(.shopping-grid__image-img--alt) {
+  opacity: 0;
+}
+
+.shopping-grid .shopping-grid__item:hover .shopping-grid__image .shopping-grid__image-img.shopping-grid__image-img--alt {
+  opacity: 1;
+}
+
+.shopping-gray {
+  background: #FAFAFA;
+  width: 100%;
+}
+
+.shopping-grid-gray {
+  background: #FAFAFA;
+  width: 100%;
+  padding: 45px 0 30px;
+  position: relative;
+}
+
+.shopping-grid-gray::before {
+  content: "";
+  width: 100%;
+  height: 47%;
+  position: absolute;
+  bottom: 0%;
+  background: #f1f1f1;
+}
+
+.shopping-grid__head {
+  padding-top: 60px;
+  padding-bottom: 34px;
+}  
+
+.shopping-grid__head h2 {
+  font-size: 46px;
+  text-align: center;
+  color: #000;
+  margin: 10px 0 20px; 
+}
+
+.shopping-grid__head p {
+  font-size: 24px;
+  text-align: center;
+  color: #000;
+  font-family:source-sans-3, sans-serif;
+}
+
+@media screen and (min-width: 768px){
+  .shopping-grid .shopping-grid__item .shopping-grid__body {
+    margin-top: -30px;
+  }
+  .shopping-grid__head p {
+    max-width: 60%;
+    margin: auto;
+  }
+}
+
+@media screen and (max-width: 768px){
+  .shopping-grid .shopping-grid__list .shopping-grid__item .shopping-grid__image .shopping-grid__image-img.shopping-grid__image-img--alt {
+    opacity: 1;
+  }
+
+  .shopping-grid__head h2 {
+    font-size: 22px;
+  }
+
+  .shopping-grid__head p {
+    font-size: 14px;
+    margin-bottom: 27px;
+  }
+
+  .shopping-grid {
+    margin-bottom: 30px; 
+  }
+
+  .shopping-grid .shopping-grid__item .shopping-grid__item-button {
+    max-width: 190px;
+    font-size: 16px;
+    padding: 4px 20px;
+    position: absolute;
+    margin-bottom: auto;
+    bottom: 0;
+  }
+
+  .shopping-grid .shopping-grid__item .shopping-grid__item-title {
+    font-size: 16px;
+  }
+}
+
+@media(min-width: 767px) and (max-width: 991px){
+  .shopping-grid .shopping-grid__list {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: initial;
+      gap: 20px;
+  }
+  .shopping-grid-gray::before {
+      height: 75% !important;
+  }
+  .shopping-grid-gray {
+      padding: 45px 0 60px !important;
+  }
+}
+
+
+#shopify-section-template--14580113244273__16609843554b75072c {
+  display : none !important;
+}
+
+div.custom--collection-wrapper {
+  display : none;
+}
+
+
+</style>
+
+{% liquid
+  assign image_mobile = section.settings.image | image_url: width: 138, height: 368
+%}
+
+
+<div class="shopping-gray" data-visible="true" data-version="desktop">
+  <div class="shopping-grid" >
+    {% unless section.settings.title == blank %}
+      <div class="page-width page-width--small">
+        <div class="shopping-grid__head">
+          <h2>{{ section.settings.title }}</h2>
+          
+          <p>
+            {{ section.settings.subtitle }}
+          </p>
+        </div>
+      </div>
+    {% endunless %}
+    <div class="shopping-grid-gray intodeep_hidden">
+      <div class="page-width page-width--small">
+        {% unless section.settings.collection == blank %}
+          <div class="shopping-grid__list">
+            {% for product in collections[section.settings.collection].products %}
+              {% render "shopping-grid-card", product: product, section: section %}
+            {% endfor %}
+          </div>
+        {% endunless %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="shopping-gray" data-visible="true" data-version="mobile">
+  <div class="shopping-grid">
+    {% unless section.settings.title == blank %}
+      <div class="page-width page-width--small">
+        <div class="shopping-grid__head">
+          <h2>{{ section.settings.title }}</h2>
+          <p>
+            {{ section.settings.subtitle }}
+          </p>
+        </div>
+      </div>
+    {% endunless %}
+    <div class="page-width page-width--small">
+      {% unless section.settings.collection == blank %}
+        <div class="swiper shopping-slider__list">
+          <div class="swiper-wrapper">
+            {% for product in collections[section.settings.collection].products %}
+              {% render "shopping-grid-card", product: product, section: section, showSliderImage: true, class: "swiper-slide" %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endunless %}
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const shopping_slider__list = document.querySelector('.shopping-slider__list');
+    if(!shopping_slider__list) return;
+
+    new Swiper(shopping_slider__list, {
+      slidesPerView: 1.5,
+      spaceBetween: 20,
+      loop: true,
+      nested: true
+    });
+
+    const sectionMobile = document.querySelector('.shopping-gray[data-version="mobile"]');
+    if(!sectionMobile) return;
+    
+    const shopping_grid__items = [...sectionMobile.querySelectorAll('.shopping-grid__item')];
+    console.log(shopping_grid__items);
+    
+    if(shopping_grid__items.length == 0) return;
+
+    shopping_grid__items.map(function(gridItem){
+      const dataId = gridItem.dataset.product;
+      if(!dataId) return;
+
+      const idSelector = "#product-cart-slider-" + dataId;
+      const pagination = ".swiper-pagination-" + dataId;
+
+      setTimeout(function(){
+        new Swiper(idSelector, {
+          
+          slidesPerView: 1,
+          spaceBetween: 30,
+          pagination: {
+            el: pagination,
+            clickable: true,
+          }
+        });
+      }, 900);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Shopping grid v2",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "default": "DYNAMIC, LONG-LASTING FRAGRANCES"
+    },
+    {
+      "id": "subtitle_card",
+      "type": "text",
+      "label": "Subtitle card",
+      "default": "Eau de Parfum"
+    },
+    {
+      "id": "subtitle",
+      "type": "richtext",
+      "label": "Subtitle"
+    },
+    {
+      "id": "collection",
+      "type": "collection",
+      "label": "Collection"
+    },
+    {
+      "id": "image",
+      "type": "image_picker",
+      "label": "Imagen mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shopping grid v2"
+    }
+  ]
+}
+{% endschema %}

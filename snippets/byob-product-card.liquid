@@ -1,0 +1,67 @@
+<div 
+    class="byob-product-card" 
+    id="byob-product-card__{{ item.id }}"
+>
+    <div class="byob-product-card__container">
+        <div class="byob-product-card__inner">
+            <div class="byob-product-card__media">
+                <a href="{{ variant.url }}">
+                    {% assign featuredImages = variant.metafields.custom.byob_featured_image %}
+                    {% if featuredImages != blank %}
+                        {% for featuredImage in featuredImages.value %}
+                            {% if forloop.first %}
+                                <div class="byob-product-card__featured-image">
+                                    {{ featuredImage | image_url: width: 206, height: 263 | image_tag: alt: product.title }}
+                                </div>
+                            {% else %}
+                                <div class="byob-product-card__secondary-image">
+                                    {{ featuredImage | image_url: width: 206, height: 263 | image_tag: alt: product.title }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="byob-product-card__featured-image">
+                            {{ item.featured_image | image_url: width: 206, height: 263 | image_tag: alt: product.title }}
+                        </div>
+                        <div class="byob-product-card__secondary-image">
+                            {{ item.featured_image | image_url: width: 206, height: 263 | image_tag: alt: product.title }}
+                        </div>
+                    {% endif %}
+                </a>
+            </div>
+            <div class="byob-product-card__actions">
+                <button 
+                    class="byob-product-card__add-to-cart"
+                    id="byob-add-to-cart__{{ variant.id }}"
+                    data-product-title="{{ product.title }}"
+                    data-variant-title="{{ variant.title }}"
+                    data-variant-option="{{ variant.option1 }}"
+                    data-variant-id="{{ variant.id }}"
+                    data-product-id="{{ product.id }}"
+                    data-price="{{ variant.price }}"
+                > 
+                    {% render 'byob-add-to-cart-icon', item: item %}
+                    Add to Bundle
+                </button>
+                <button type="button" 
+                    data-image="{{ product.metafields.custom.byob_image.value | img_url: 'master' }}"
+                    data-title="{{product.title}}"
+                    data-key-notes="{{product.metafields.custom.key_notes.value}}"
+                    data-fragrance-family="{{product.metafields.custom.fragrance_family.value}}"
+                    data-fragrance-type="{{product.metafields.custom.fragrance_type.value}}"
+                    data-ingredients="{{product.metafields.custom.ingredients.value}}"
+                    data-extra-info="{{product.metafields.custom.what_it_is.value}}" 
+                    data-review="{{product.metafields.yotpo.reviews_count}}"
+                    class="byob-product-card__quick-view-action" data-product-title-show-more="{{product.title}}">Show More</button>
+            </div>
+            <div class="byob-product-card__meta">
+                <h2 class="byob-product-card__title">{{ product.title }}</h2>
+                <h3 class="byob-product-card__caption">Eau de Parfum</h3>
+                {% if product.metafields.custom.byob_product_card_description != blank %}
+                    <div class="byob-product-card__description">{{ product.metafields.custom.byob_product_card_description }}</div>
+                {% endif %}
+                <div class="byob-product-card__price"><span><strong>{{ item.price | money }}</strong></span></div>
+            </div>
+        </div>
+    </div>
+</div>

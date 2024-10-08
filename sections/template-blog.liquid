@@ -1,0 +1,296 @@
+<div class="page-width">
+    {% paginate blog.articles by section.settings.posts_per_page %}
+    <h1 class="{{ section.settings.title_alignment }}">{{ blog.title }}</h1>
+    
+    <div id="AjaxinateContainer" class="flex flex-wrap {{ section.settings.justify_content }} m-50-auto blog--template--wrap">
+    {% for article in blog.articles %}
+        <div class="mt-25 {{ section.settings.card_width }} shadow-lg bg-white {% if section.settings.card_m_auto %}m-0-auto{% endif %} blog-card"
+            style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+            {% if article.image %}
+                <img class="w-full" src="{{ article.image | img_url: 'medium' }}" width="{{ article.image.width }}" height="{{ article.image.height }}" alt="{{ article.image.alt | escape }}" loading="lazy">
+                {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'w-full' }}
+            {% endif %}
+            <div class="p-15">
+            <h2 class="m-0">{{article.title }}</h2>
+            {% if article.excerpt.size > 0 %}
+                <p>{{ article.excerpt | strip_html | truncatewords: 25, '...'}}</p>
+            {% else %}
+                <p>{{ article.content | strip_html | truncatewords: 25, '...'}}</p>
+            {% endif %}
+
+            <a href="{{ article.url }}">{{ section.settings.blog_read_more }}</a>
+        </div>
+        </div>
+    {% endfor %}
+    </div>
+    <div class="paginationWrapper">
+        {% if section.settings.pagination_settings == 'ajax_pagination' %}
+        <div id="AjaxinatePagination" class="text-center">
+            {% if paginate.next %}
+              <a class="underline-0 button" href="{{ paginate.next.url }}">{{ section.settings.blog_read_more }}</a>
+            {% endif %}
+        </div>
+        {% else %}
+        {% render 'pagination', pagination: paginate %}
+        {% endif %}
+    </div>
+    {% endpaginate %}
+</div>
+
+{% if section.settings.pagination_settings == 'ajax_pagination' %}
+<script>
+  
+    document.addEventListener("DOMContentLoaded", function() {
+      var endlessScroll = new Ajaxinate({
+        container: '#AjaxinateContainer',
+        pagination: '#AjaxinatePagination',
+        method: 'click',
+        offset: 0
+      });
+    });
+      
+    </script>
+
+
+<style>
+
+#AjaxinateContainer {
+		width:100%;
+  }
+  
+  #AjaxinatePagination {
+    text-align:center;
+          margin-bottom: 140px;
+  }
+  
+  #AjaxinatePagination a {
+font-size: 18px;
+font-style: normal;
+font-weight: 700;
+line-height: 18px;
+letter-spacing: 0.1em;
+  }
+
+</style>
+{% endif %}
+
+<style>
+  @media (max-width:768px) {
+
+    .blog--template--wrap .blog-card {
+    padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+    padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+    {% if section.settings.card_width_mobile %}
+    width:100%;
+    {% endif %}
+  }
+
+  .blog--template--wrap {
+    justify-content:{{ section.settings.justify_content_mobile }};
+  }
+
+}
+</style>
+
+{% schema %}
+{
+    "name": "Blog Template",
+    "settings": [
+    {
+        "type": "select",
+        "id": "title_alignment",
+        "label": "Title Alignment",
+        "options": [
+        {
+            "value": "text-left",
+            "label": "Left"
+        },
+        {
+            "value": "text-center",
+            "label": "Center"
+        },
+        {
+            "value": "text-right",
+            "label": "Right"
+        }
+        ],
+        "default": "text-center"
+     },
+    {
+        "type": "range",
+        "id": "posts_per_page",
+        "step": 1,
+        "min": 1,
+        "max": 16,
+        "label": "Posts Per Page",
+        "default": 3
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "label": "Justify Cards Desktop",
+      "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+      "options": [
+      {
+          "value": "justify-start",
+          "label": "Start"
+      },
+      {
+          "value": "justify-center",
+          "label": "Center"
+      },
+      {
+          "value": "justify-between",
+          "label": "Spaced Between"
+      },
+      {
+          "value": "justify-end",
+          "label": "End"
+      }
+      ],
+      "default": "justify-between"
+    },
+    {
+      "id": "card_m_auto",
+      "type": "checkbox",
+      "label" :"Turn on margin:auto",
+      "default": false,
+      "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes."
+    },
+    {
+      "type": "select",
+      "id": "justify_content_mobile",
+      "label": "Justify Cards Mobile",
+      "info": "(Max 768px)",
+      "options": [
+      {
+          "value": "flex-start",
+          "label": "Start"
+      },
+      {
+          "value": "center",
+          "label": "Center"
+      },
+      {
+          "value": "space-between",
+          "label": "Spaced Between"
+      },
+      {
+          "value": "flex-end",
+          "label": "End"
+      }
+      ],
+      "default": "space-between"
+    },
+    {
+      "type": "select",
+      "id": "card_width",
+      "label": "Card Width Desktop",
+      "info": "(769px+)",
+      "options": [
+      {
+          "value": "col-20",
+          "label": "20%"
+      },
+      {
+          "value": "col-25",
+          "label": "25%"
+      },
+      {
+          "value": "col-30",
+          "label": "30%"
+      },
+      {
+          "value": "col-50",
+          "label": "50%"
+      }
+      ],
+      "default": "col-25"
+    },
+    {
+      "id": "card_width_mobile",
+      "type": "checkbox",
+      "label" :"Full Width Card for Mobile",
+      "default": false,
+      "info": "Override default theme settings of 50%. (Max 768px)."
+    },
+    {
+      "type": "header",
+      "content": "Card Padding Desktop"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_left",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Left Padding",
+      "default": 5,
+      "info": "(769px+)"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_right",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Right Padding",
+      "default": 5,
+      "info": "(769px+)"
+    },
+    {
+      "type": "header",
+      "content": "Card Padding Mobile"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_left_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Left Padding",
+      "default": 0,
+      "info": "(Max 768px)"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_right_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Right Padding",
+      "default": 0,
+      "info": "(Max 768px)"
+    },
+    {
+    "type": "select",
+    "id": "pagination_settings",
+    "label": "Pagination Settings",
+    "info": "Choose between and AJAX infinite load button or default pageination and split posts by pages. If the load more button doesn't show, don't worry, sometimes the customeriser can screw with JavaScript when reloading a change.",
+    "options": [
+    {
+        "value": "ajax_pagination",
+        "label": "Infinite Load Button"
+    },
+    {
+        "value": "pagination_default",
+        "label": "Pagination (Numbered Pages)"
+    }
+    ],
+    "default": "ajax_pagination"
+    },
+    {
+        "type": "text",
+        "id": "blog_read_more",
+        "label": "Blog Button Label",
+        "default": "Load More",
+        "info": "If Infinite Cart Button Selected"
+    }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,111 @@
+<div class="desktop--menu--wrap flex items-center {{ section.settings.nav_order }} {{ section.settings.nav_width }}" style="justify-content:{{section.settings.nav_justify}};">
+    <div class="headerInner flex justify-between items-center">
+        <!-- NAV MENU -->
+        <nav class="flex navMenu">
+            {% for link in main_menu_linklist %}
+                {% if link.links !=blank %}
+                {% assign link_handle = link.handle | replace: '-', '_' %}
+                    <div class="relative" x-data="{ {{ link_handle }} : false }">
+                        <a x-on:click="{{ link_handle }} = ! {{ link_handle }}" 
+                        style="margin: 0 10px"
+                        class="nav-link inline-flex items-center underline-0 pointer">
+                            {{ link.title }}
+                            {% render 'icon-chevron-down' %}
+                        </a>
+
+                        <div 
+                        x-show.transition.duration.300ms="{{ link_handle }}"
+                        @click.away=" {{ link_handle }} = false" 
+                        class="absolute z-10 navDropWidth m-y-5 {% if link.title == "SHOP" %}{{ 'navDropWidth__new' }}{% endif %}">
+                        <div class="relative">
+                            {% for childLink in link.links %}
+                                
+                                {% assign product_menu = all_products[childLink.object.handle] %}
+                                {% assign variant_menu = product_menu.first_available_variant %}
+                                
+
+                                <a href="{{ childLink.url }}" class="flex items-start underline-0">
+                                    {% unless product_menu == blank %}
+                                        {% assign isBest = false %}
+                                        {% assign isNew = false %}
+                                        {% assign imageField = product_menu.metafields.custom.imagen_menu %}
+                                        
+                                        {% if product_menu.tags contains "best-sellers" %}
+                                            {% assign isBest = true %}
+                                        {% endif %}
+
+                                        {% if product_menu.tags contains "NEW" %}
+                                            {% assign isNew = true %}
+                                        {% endif %}
+
+                                        <div class="navDropWidth__box">
+                                            {% unless imageField == blank %}
+                                                <div class="navDropWidth__image">
+                                                    <img
+                                                        width="144"
+                                                        height="182"
+                                                        src="{{ imageField | image_url }}"
+                                                        loading="eager" />
+                                                    {% if isBest == true %}
+                                                    <span class="navDropWidth__badge">
+                                                        {% if childLink.title == "Life of the Party" %}
+                                                            BOGO
+                                                           {% else %}
+                                                             BEST SELLER
+                                                        {% endif %}
+                                                    </span>
+                                                    {% endif %}
+                                                    {% if isNew == true %}
+                                                        <span class="navbar_badge new">
+                                                            New
+                                                        </span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="text-left w-full navDropWidth__padding">
+                                                    <p class="navDropWidth__name-product pointer m-0 uppercase">
+                                                        {{ childLink.title }}
+                                                    </p>
+                                                    <p class="navDropWith__price-product underline-0 pointer m-0 uppercase">
+                                                        {{ variant_menu.price | money }}
+                                                    </p>
+                                                </div>
+                                            {% endunless %}
+                                        </div>
+                                    {% else %}
+                                    <div class="navDropWidth__box">
+                                        <div class="navDropWidth__image">
+                                            <img
+                                                width="100%"
+                                                height="182"
+                                                src="{{ 'Frame_132.png' | file_url }}"
+                                                loading="eager" />
+                                        </div>
+                                        <div class="text-left w-full navDropWidth__padding">
+                                            <p class="navDropWidth__name-product underline-0 pointer m-0 uppercase">
+                                                {{ childLink.title }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    {% endunless %}
+                                    {% comment %}
+                                    <div class="text-center w-full">
+                                        <p class="childLink underline-0 pointer m-0 uppercase p-15">
+                                            {{ childLink.title }}
+                                        </p>
+                                    </div>
+                                    <pre>
+                                        {{ product_menu.metafields.custom.imagen_menu | image_url }}
+                                    </pre>
+                                    {% endcomment %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                        </div>
+                    </div>
+                    {% else %}
+                        <a style="margin: 0 10px" class="nav-link underline-0 pointer" href="{{ link.url }}">{{ link.title }}</a>
+                {% endif %}
+            {% endfor %}
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,247 @@
+{% liquid
+  assign general_title       = section.settings.title
+  assign general_description = section.settings.description
+  assign general_cta         = section.settings.cta_label
+  assign general_cta_link    = section.settings.cta_link
+
+  assign suscribe_title      = section.settings.title_form
+  assign suscribe_form       = section.settings.klaviyo_form_id
+
+  assign thumbnail_a         = section.settings.thumbnail_a
+  assign thumbnail_b         = section.settings.thumbnail_b
+
+  assign review_title        = section.settings.review_title
+  assign review_subject      = section.settings.review_subject
+  assign review_author       = section.settings.review_author
+  assign review_comment      = section.settings.review_comment
+  assign review_start        = section.settings.review_start
+%}
+<div class="suscribe-blue">
+  <div class="suscribe-blue__row suscribe-blue__wrapper" data-mobile-order="{{ section.settings.mobile_invert }}">
+    <div class="suscribe-blue__col suscribe-blue__col--left">
+      {% unless general_title == blank %}
+        <h3 class="suscribe-blue__title">{{ general_title }}</h3>
+      {% endunless %}
+      {% unless general_description == blank %}
+        <div class="suscribe-blue__description">{{ general_description }}</div>
+      {% endunless %}
+      {% if general_cta != blank and general_cta_link != blank %}
+        <a class="suscribe-blue__cta" href="{{ general_cta_link }}">
+          {{ general_cta }}
+        </a>
+      {% endif %}
+
+      <!--review-->
+      <div class="suscribe-blue__review suscribe-blue__review--desktop">
+        {% unless review_title == blank %}<h3 class="suscribe-blue__review-title">{{ review_title }}</h3>{% endunless %}
+        <div class="suscribe-blue__review-subject">
+          {% unless review_subject == blank %}<h4>{{ review_subject }}</h4>{% endunless %}
+          <ul class="suscribe-blue__review-start">
+            {% for i in (1..review_start) %}
+              <li>
+                <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 0L9.79611 5.52786H15.6085L10.9062 8.94427L12.7023 14.4721L8 11.0557L3.29772 14.4721L5.09383 8.94427L0.391548 5.52786H6.20389L8 0Z" fill="#DFC8B8"/>
+                </svg>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% unless review_comment == blank %}<div class="suscribe-blue__review-comment">{{ review_comment }}</div>{% endunless %}
+        {% unless review_author == blank %}<p class="suscribe-blue__review-author">{{ review_author }}</p>{% endunless %}
+
+      </div>
+
+    </div>
+    <div class="suscribe-blue__col suscribe-blue__col--right">
+      {% unless suscribe_title == blank %}
+        <div class="suscribe-blue__form-title">{{ suscribe_title }}</div>
+      {% endunless %}
+      {% unless suscribe_form == blank %}
+        <div class="suscribe-blue__form">
+          <div class="{{ suscribe_form }}"></div>
+        </div>
+      {% endunless %}
+    </div>
+  </div>
+  <div class="suscribe-blue__row suscribe-blue__row--gap-0">
+    <div class="suscribe-blue__col suscribe-blue__col--left">
+      {% unless thumbnail_a == blank %}
+        <img class="suscribe-blue__thumb" src="{{ thumbnail_a | image_url }}" loading="lazy" width="{{ thumbail_a.width }}" height="{{ thumbail_a.height }}">
+      {% endunless %}
+    </div>
+    <div class="suscribe-blue__col suscribe-blue__col--right">
+      {% unless thumbnail_b == blank %}
+        <img class="suscribe-blue__thumb" src="{{ thumbnail_b | image_url }}" loading="lazy" width="{{ thumbail_b.width }}" height="{{ thumbail_b.height }}">
+      {% endunless %}
+    </div>
+  </div>
+  <!--review-->
+  <div class="suscribe-blue__review suscribe-blue__review--mobile">
+    {% unless review_title == blank %}<h3 class="suscribe-blue__review-title">{{ review_title }}</h3>{% endunless %}
+    <div class="suscribe-blue__review-subject">
+      {% unless review_subject == blank %}<h4>{{ review_subject }}</h4>{% endunless %}
+      <ul class="suscribe-blue__review-start">
+        {% for i in (1..review_start) %}
+          <li>
+            <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 0L9.79611 5.52786H15.6085L10.9062 8.94427L12.7023 14.4721L8 11.0557L3.29772 14.4721L5.09383 8.94427L0.391548 5.52786H6.20389L8 0Z" fill="#DFC8B8"/>
+            </svg>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% unless review_comment == blank %}<div class="suscribe-blue__review-comment">{{ review_comment }}</div>{% endunless %}
+    {% unless review_author == blank %}<p class="suscribe-blue__review-author">{{ review_author }}</p>{% endunless %}
+
+  </div>
+  <ul class="value-props__list suscribe-blue__row--icons" role="list">
+    {% for block in section.blocks %}
+      {% liquid
+        assign icon = block.settings.icon
+        assign label = block.settings.label
+      %}
+                
+      <li class="value-props__item">
+        <div class="value-props__item--media">
+          <img src="{{ icon | image_url }}" width="auto" height="auto" loading="lazy">
+        </div>
+        <h3 class="value-props__item--caption">
+          {{ label }}
+        </h3>  
+      </li>
+    {% endfor %}
+  </ul>
+  
+</div>
+
+<script>
+  window.addEventListener("klaviyoForms", function(e) { 
+    if (e.detail.type == 'stepSubmit') {
+      fbq('track', 'Lead');
+      console.log("sus", e.detail.type);
+    }
+  });
+</script>
+
+<style>
+.go3938254384.go3938254384.go3938254384:focus {
+  box-shadow: none !important;
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Suscribe blue",
+  "blocks": [
+    {
+      "type": "valueprop",
+      "name": "Value prop",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon name"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "General settings",
+      "info": "Set info to left side section"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Title"
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": "Description"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "CTA Link"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "CTA Label"
+    },
+    {
+      "type": "header",
+      "content": "Review",
+      "info": "Set info to review"
+    },
+    {
+      "id": "review_title",
+      "type": "text",
+      "label": "Review title"
+    },
+    {
+      "id": "review_subject",
+      "type": "text",
+      "label": "Review subject"
+    },
+    {
+      "id": "review_author",
+      "type": "text",
+      "label": "Review author"
+    },
+    {
+      "id": "review_comment",
+      "type": "textarea",
+      "label": "Review comment"
+    },
+    {
+      "id": "review_start",
+      "type": "number",
+      "label": "Review quality"
+    },
+    {
+      "type": "header",
+      "content": "Suscribe section"
+    },
+    {
+      "id": "title_form",
+      "type": "text",
+      "label": "Title form"
+    },
+    {
+      "id": "klaviyo_form_id",
+      "type": "text",
+      "label": "Klaviyo form"
+    },
+    {
+      "id": "thumbnail_a",
+      "type": "image_picker",
+      "label": "Thumbnail A"
+    },
+    {
+      "id": "thumbnail_b",
+      "type": "image_picker",
+      "label": "Thumbnail B"
+    },
+    {
+      "id": "mobile_invert",
+      "type": "checkbox",
+      "label": "Change order mobile",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Suscribe blue"
+    }
+  ]
+}
+{% endschema %}

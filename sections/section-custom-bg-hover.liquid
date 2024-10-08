@@ -1,0 +1,215 @@
+{% style %}
+  {% if section.settings.custom_section_settings_width %}
+    .accordion--{{ section.id }}.page-width {
+      max-width: {{ section.settings.custom_width }}px;
+      margin:auto;
+    }
+  {% endif %}
+    
+  #bg-main {
+    width: 100%;
+    background-image: url({{ section.settings.main_bg_image | img_url: 'original' }} );
+    background-position: center;
+    background-size: cover;
+    height: 100%;
+  }
+
+  .hover-bg-desktop h3 {
+    font-family: minerva-modern, sans-serif;
+    color: #dfc8b7;
+    padding-top:50px;
+    font-size: 45px;
+    font-weight: 400;
+  }
+
+  .hover-bg-mobile h3 {
+    font-family: minerva-modern, sans-serif;
+    color: #dfc8b7;
+    padding-bottom:50px;
+    font-size: 28px;
+    font-weight: 400;
+  }
+
+  .bg-hover-inner {
+    max-width: 1028px;
+    margin:auto;
+    padding: 80px 10px 70px 10px;
+  }
+
+  .bottom-button {
+    padding-bottom:80px;
+  }
+
+  .image-wrap {
+    cursor: pointer;
+  }
+
+  .hover-bg-mobile {
+    display:none;
+    padding-top:65px;
+  }
+
+  .hover-bg-mobile .swiper-slide {
+    padding-left:125px;
+    padding-right:125px;
+  }
+
+  .hover-bg-mobile .swiper-pagination {
+    position:relative!important;
+    margin-bottom:35px;
+  }
+
+  @media (max-width:768px) {
+    .bottom-button {
+      padding-bottom:0px;
+    }
+    .bottom-button {
+      margin-top:25px;
+      margin-bottom:35px;
+    }
+    .custom-bg-hover--{{ section.id }}.page-width {
+      padding-left:0;
+      padding-right:0;
+    }
+    .hover-bg-desktop {
+      display:none;
+    }
+    .hover-bg-mobile {
+      display:block;
+    }
+  }
+{% endstyle %}
+
+<div class="section-space">
+  <div id="bg-main" class="custom-bg-hover--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+
+    <div class="hover-bg-desktop">
+      <h3 class="text-center">LOVE AT FIRST SNIFF</h3>
+      {% comment %} {% render 'iconography' %} {% endcomment %}
+      <div class="bg-hover-inner flex justify-between">
+        {% for block in section.blocks %}
+        {% assign count = count | plus: 1 %}
+          <div id="image-wrap-{{ count }}" class="image-wrap">
+            <a href="{{ block.settings.url }}">
+              <img class="w-full" src="{{ block.settings.image | img_url: '185x' }}"
+                loading="lazy" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
+            </a>
+          </div>
+
+          <script>
+            let image{{ count }} = document.getElementById('image-wrap-{{ count }}');
+            let backgroundMain{{ count }} = document.getElementById('bg-main');
+              image{{ count }}.addEventListener('mouseover', () => {
+                backgroundMain{{ count }}.style.backgroundImage = `url('{{ block.settings.bg_image | img_url: 'original' }}')`;
+              });
+          </script>
+        {% endfor %}
+      </div>
+
+      <div class="text-center bottom-button">
+        <a href="{{ section.settings.button_url }}"><button class="button">{{ section.settings.button_text }}</button></a>
+      </div>
+    </div>
+
+    <div class="hover-bg-mobile">
+      <h3 class="text-center m-0">LOVE AT FIRST SNIFF</h3>
+      {% comment %} {% render 'iconography' %} {% endcomment %}
+      <div class="swiper hover-bg-slider">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <a href="{{ block.settings.url }}">
+                <img class="w-full" src="{{ block.settings.image | img_url: '185x' }}"
+                  loading="lazy" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}">
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="text-center bottom-button">
+          <a href="{{ section.settings.button_url }}"><button class="button">{{ section.settings.button_text }}</button></a>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+    
+{% schema %}
+{
+  "name": "Custom Background Hover",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "main_bg_image",
+      "label": "Main Background Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width?",
+      "info": "Choose if section is full width or confined within the global Page Width settings.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_section_settings_width",
+      "label": "Custom Inner Width",
+      "info": "Override default global page width.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "min": 600,
+      "max": 1600,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom Width",
+      "default": 1240
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": "Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "id": "button_url",
+      "type": "url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "select",
+      "name": "Accordion Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bottle"
+        },
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "Custom",
+      "name": "Custom Background Hover",
+      "settings": {
+      }
+    }
+  ]
+}
+{% endschema %}

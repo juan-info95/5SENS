@@ -1,0 +1,318 @@
+<div 
+    class="byob-collection__template" 
+    id="byob-collection-template__{{ collection.id }}--{{ section.id }}"
+>
+    <div class="byob-collection__conatiner">
+        <div class="byob-collection__grid">
+            <div class="byob-collection__grid--item byob-collection__collection">
+                <div class="byob-collection__collection--container">
+                    <ul 
+                        class="byob-collection__list" 
+                        id="collection-list__{{ collection.id }}"
+                        role="list"
+                    >
+                        {% for product in collection.products %}
+                            {% for variant in product.variants %}
+                                {% if variant.inventory_quantity > 1 %}
+                                    <li 
+                                        class="byob-collection__item {% if variant.option1 == '10 ML' %}hidden{% endif %}"
+                                        id="byob-collection-item__{{ product.title | handleize }}--{{ variant.id }}"
+                                        data-variant-title="{{ variant.title }}"
+                                        data-variant-option="{{ variant.option1 }}"
+                                        data-variant-id="{{ variant.id }}"
+                                        data-stock="{{ variant.inventory_quantity }}"
+                                    >
+                                        {% include 'byob-product-card', product: product, item: variant, collection: collection, section: section %}
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                    <div class="overlay-quick-view"></div>
+                    <div class="byob-collection__quick-view"></div>
+                </div>
+            </div>
+            <div class="byob-collection__grid--item byob-collection__actions">
+                <div class="byob-collection__actions--container">
+                    {% if section.settings.title != blank %}
+                        <h2 class="byob-collection__title">{{ section.settings.title }}</h2>
+                    {% endif %}
+                    {% if section.settings.bundle_size_30ml != blank and section.settings.bundle_size_10ml != blank %}
+                        <div class="byob-collection__size-bundles">
+                            <div class="byob-collection__tabs">
+                                {% if section.settings.bundle_size_30ml != blank %}
+                                    <div 
+                                        class="byob-collection__tab byob-collection__full-size-tab byob-collection__tab--active"
+                                        data-size-bundle="Full size"
+                                    >
+                                        {{ section.settings.bundle_size_30ml }}
+                                    </div>
+                                {% endif %}
+                                {% if section.settings.bundle_size_10ml != blank %}
+                                    <div 
+                                        class="byob-collection__tab byob-collection__travel-size-tab"
+                                        data-size-bundle="Travel size"
+                                    >
+                                        {{ section.settings.bundle_size_10ml }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                    <div 
+                        class="byob-collection__bundle-size-panel byob-collection__full-size-panel"
+                        data-size-bundle-panel="Full size"
+                        data-size-limit="2"
+                    >
+                        <div class="byob-collection__bundle-size-panel--container">
+                            <h3 class="byob-collection__subtitle">Your Full Size Bundle is Empty</h3>
+                            <h4 class="byob-collection__caption">Add <span>2</span>, get <small>$25 OFF</small>. Complete your bundle!</h4>
+                            <div class="byob-collection__bundle-content">
+                                <div class="byob-collection__bundle-content--container">
+                                    <ul 
+                                        class="byob-collection__bundle-list"
+                                        role="list"
+                                    >
+                                        <li 
+                                            class="byob-collection__bundle-item" 
+                                            data-variant-id 
+                                            data-status="empty"
+                                            data-index="0"
+                                        >
+                                            <div class="bundle-thumb">
+                                                <div class="bundle-thumb__delete" disabled>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                                        <circle cx="12" cy="11.5" r="11.5" fill="#DBC9B9"/>
+                                                        <path d="M15 14.5L9.5 9" stroke="white" stroke-linecap="round"/>
+                                                        <path d="M9.5 14.5L15 9" stroke="white" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="bundle-thumb__inner">
+                                                    <div 
+                                                        class="bundle-thumb__media"
+                                                        data-size-bundle="Full size"
+                                                    >
+                                                        <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.078 5.07H5.78V8.572H4.0715V5.07H0.7905V3.5145H4.0715V0.0294992H5.78V3.5145H9.078V5.07Z" fill="#DBC9B9"/>
+                                                        </svg>                                                            
+                                                    </div>
+                                                    <div class="bundle-thumb__meta">
+                                                        <div class="bundle-thumb__meta--title" data-item="Item 1">Item 1</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li 
+                                            class="byob-collection__bundle-item" 
+                                            data-variant-id 
+                                            data-status="empty"
+                                            data-index="1"
+                                        >
+                                            <div class="bundle-thumb">
+                                                <div class="bundle-thumb__delete" disabled>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                                        <circle cx="12" cy="11.5" r="11.5" fill="#DBC9B9"/>
+                                                        <path d="M15 14.5L9.5 9" stroke="white" stroke-linecap="round"/>
+                                                        <path d="M9.5 14.5L15 9" stroke="white" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="bundle-thumb__inner">
+                                                    <div 
+                                                        class="bundle-thumb__media"
+                                                        data-size-bundle="Full size"
+                                                    >
+                                                        <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.078 5.07H5.78V8.572H4.0715V5.07H0.7905V3.5145H4.0715V0.0294992H5.78V3.5145H9.078V5.07Z" fill="#DBC9B9"/>
+                                                        </svg>                                                            
+                                                    </div>
+                                                    <div class="bundle-thumb__meta">
+                                                        <div class="bundle-thumb__meta--title" data-item="Item 2">Item 2</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button 
+                                class="byob-collection__checkout"
+                                data-size-bundle-panel="Full size"
+                                disabled
+                            >
+                                Go to Checkout <span data-full-price="0" data-initial-price="0">$0.00</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div 
+                        class="byob-collection__bundle-size-panel byob-collection__travel-size-panel hidden"
+                        data-size-bundle-panel="Travel size"
+                        data-size-limit="3"
+                    >
+                        <div class="byob-collection__bundle-size-panel--container">
+                            <h3 class="byob-collection__subtitle">Your Travel Size Bundle is Empty</h3>
+                            <h4 class="byob-collection__caption">Add <span>3</span>, get <small>$17 OFF</small>. Complete your bundle!</h4>
+                            <div class="byob-collection__bundle-content">
+                                <div class="byob-collection__bundle-content--container">
+                                    <ul 
+                                        class="byob-collection__bundle-list"
+                                        role="list"
+                                    >
+                                        <li 
+                                            class="byob-collection__bundle-item" 
+                                            data-variant-id 
+                                            data-status="empty"
+                                            data-index="0"
+                                        >
+                                            <div class="bundle-thumb">
+                                                <div class="bundle-thumb__delete" disabled>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                                        <circle cx="12" cy="11.5" r="11.5" fill="#DBC9B9"/>
+                                                        <path d="M15 14.5L9.5 9" stroke="white" stroke-linecap="round"/>
+                                                        <path d="M9.5 14.5L15 9" stroke="white" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="bundle-thumb__inner">
+                                                    <div 
+                                                        class="bundle-thumb__media"
+                                                        data-size-bundle="Travel size"
+                                                    >
+                                                        <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.078 5.07H5.78V8.572H4.0715V5.07H0.7905V3.5145H4.0715V0.0294992H5.78V3.5145H9.078V5.07Z" fill="#DBC9B9"/>
+                                                        </svg>                                                            
+                                                    </div>
+                                                    <div class="bundle-thumb__meta">
+                                                        <div class="bundle-thumb__meta--title" data-item="Item 1">Item 1</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li 
+                                            class="byob-collection__bundle-item" 
+                                            data-variant-id 
+                                            data-status="empty"
+                                            data-index="1"
+                                        >
+                                            <div class="bundle-thumb">
+                                                <div class="bundle-thumb__delete" disabled>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                                        <circle cx="12" cy="11.5" r="11.5" fill="#DBC9B9"/>
+                                                        <path d="M15 14.5L9.5 9" stroke="white" stroke-linecap="round"/>
+                                                        <path d="M9.5 14.5L15 9" stroke="white" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="bundle-thumb__inner">
+                                                    <div 
+                                                        class="bundle-thumb__media"
+                                                        data-size-bundle="Travel size"
+                                                    >
+                                                        <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.078 5.07H5.78V8.572H4.0715V5.07H0.7905V3.5145H4.0715V0.0294992H5.78V3.5145H9.078V5.07Z" fill="#DBC9B9"/>
+                                                        </svg>                                                            
+                                                    </div>
+                                                    <div class="bundle-thumb__meta">
+                                                        <div class="bundle-thumb__meta--title" data-item="Item 2">Item 2</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li 
+                                            class="byob-collection__bundle-item" 
+                                            data-variant-id 
+                                            data-status="empty"
+                                            data-index="2"
+                                        >
+                                            <div class="bundle-thumb">
+                                                <div class="bundle-thumb__delete" disabled>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                                        <circle cx="12" cy="11.5" r="11.5" fill="#DBC9B9"/>
+                                                        <path d="M15 14.5L9.5 9" stroke="white" stroke-linecap="round"/>
+                                                        <path d="M9.5 14.5L15 9" stroke="white" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="bundle-thumb__inner">
+                                                    <div 
+                                                        class="bundle-thumb__media" 
+                                                        data-size-bundle="Travel size"
+                                                    >
+                                                        <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.078 5.07H5.78V8.572H4.0715V5.07H0.7905V3.5145H4.0715V0.0294992H5.78V3.5145H9.078V5.07Z" fill="#DBC9B9"/>
+                                                        </svg>                                                            
+                                                    </div>
+                                                    <div class="bundle-thumb__meta">
+                                                        <div class="bundle-thumb__meta--title" data-item="Item 3">Item 3</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button 
+                                class="byob-collection__checkout"
+                                data-size-bundle-panel="Travel size"
+                                disabled
+                            >
+                                Go to Checkout <span data-full-price="0"  data-initial-price="0">$0.00</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%- comment -%} BYOB {%- endcomment -%}
+{{ 'byob.min.css' | asset_url | stylesheet_tag }}
+{{ 'byob.min.js' | asset_url | script_tag }}
+
+{% schema %}
+    {
+        "name": "BYOB collection",
+        "tag": "section",
+        "class": "byob-collection",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Look and feel"
+            },
+            {
+                "type": "color",
+                "id": "background_color",
+                "label": "Background color",
+                "default": "#FFFFFF"
+            },
+            {
+                "type": "header",
+                "content": "Content"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Choose Your Bundle Size"
+            },
+            {
+                "type": "header",
+                "content": "Bundle size tabs"
+            },
+            {
+                "type": "text",
+                "id": "bundle_size_30ml",
+                "label": "Bundle size 30ml",
+                "default": "Full Size - 30ml"
+            },
+            {
+                "type": "text",
+                "id": "bundle_size_10ml",
+                "label": "Bundle size 10ml",
+                "default": "Travel Size - 10ml"
+            }
+        ],
+        "presets": [
+            {
+               "name": "BYOB collection"
+            }
+        ]
+    }
+{% endschema %}

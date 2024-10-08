@@ -1,0 +1,116 @@
+<div class="content-slide-out-nav h-full">
+  <div class="relative flex direction-column h-full">
+    {% if settings.mobile_menu_title != blank %}
+      <h2 class="text-center m-0" style="color:{{settings.mobile_nav_title_color}};">{{ settings.mobile_menu_title }}</h2>
+    {% endif %}
+    <button data-ajax-cart-toggle-class-button="js-nav-menu | remove" class="navCloseButton absolute top--20 right--15">
+      {% render 'icon-close' %}
+    </button> 
+    <div class="flex direction-column overflow-y-scroll overflow-x-hidden">
+      <!-- MOBILE MENU CONTAINER -->
+      <div class="mobileMenu z-10 min1025Hide w-full">
+        <!-- NAV LINKS -->
+        <nav class="flex direction-column">
+          {% for link in linklists.mobile-menu.links %}
+            {% if link.links != blank %}
+              {% assign mobile_link_handle = link.handle | replace: '-', '_' %}
+              <div class="relative" x-data="{ {{ mobile_link_handle }}: false }">
+                {% unless link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                  <button x-on:click="{{ mobile_link_handle }} = ! {{ mobile_link_handle }}" class="mobile-link flex items-center justify-between w-full">
+                {% endunless %}
+                  <div 
+                    class="mobileMenuLink m-y-10 {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}mobileMenuLink__label{% endif %}"
+                  >
+                    {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                      {{ link.title | append: ' All' | link_to: link.url }}
+                    {% else %}
+                      {{ link.title }}
+                    {% endif %}
+                  </div>
+                  <div 
+                    class="mobileMenuLink m-y-10 {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}mobileMenuLink__label{% endif %}"
+                  >
+                    {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                       <strong><a href="/collections/build-your-own-bundle"><img src="{{ 'bundle-banner.png' | asset_url }}" width="100%" height="111px" style="object-fit: cover;" /></strong>
+                    {% else %}
+                       <strong><a href="/collections/build-your-own-bundle"><img src="{{ 'bundle-banner.png' | asset_url }}" width="100%" height="111px" style="object-fit: cover;" /></strong>
+                    {% endif %}
+                  </div>
+                  <div class="mobileMenuLink m-y-10 mobileMenuLink__label">
+                      <strong><a href="/products/in-too-deep"><img src="{{ 'itd_banner_mobile.png' | asset_url }}" width="100%" height="111px" style="object-fit: cover;" /></strong>
+                  </div>
+                {% unless link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                    <div>{% render 'icon-chevron-down' %}</div>
+                  </button>
+                {% endunless %}
+                <div 
+                  {% unless link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                    x-show.transition.scale.80="{{ mobile_link_handle }}" 
+                  {% endunless %}
+                  class="navDropWidth__mobile flex direction-column"
+                >
+                  {% for childLink in link.links %}
+                    {% assign product_menu = all_products[childLink.object.handle] %}
+                    {% assign isBest = false %}                
+                    {% if product_menu.tags contains "best-sellers" %}
+                      {% assign isBest = true %}
+                    {% endif %}
+                    <a 
+                      class="mobileChildLink m-y-10 underline-0 {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}mobileChildLink__opt{% endif %}" 
+                      href="{{ childLink.url }}" 
+                      data-link-title="{{ childLink.title }}"
+                    >
+                      {% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                        {% if childLink.object.metafields.custom.nav_featured_image != blank %}
+                          {{ childLink.object.metafields.custom.nav_featured_image.value | image_url: width: 350, height: 120 | image_tag: loading: 'lazy', class: 'mobileChildLink__banner' }}
+                        {% endif %}
+                      {% endif %}
+                      <span class="{% unless link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}ml-15{% endunless %}{% if link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}{% if childLink.object.metafields.custom.nav_featured_image != blank %}hidden{% endif %}{% endif %}">{{ childLink.title }}</span>
+                      {% unless link.title == 'Shop' or link.title == 'SHOP' or link.title == 'shop' %}
+                        {% if isBest == true %}
+                          <span class="best-sellers-badge">
+                            <img src="{{ 'bes-sellers-mobile.png' | file_url }}" loading="eager" width="78" height="31" />
+                          </span>
+                        {% endif %}
+                      {% endunless %}
+                    </a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% else %}
+              <a class="mobileMenuLink m-y-10 underline-0" href="{{ link.url }}">{{ link.title }}</a>                                    
+            {% endif %}  
+          {% endfor %}
+          <div class="customerMobileNav m-y-10">
+            {% if shop.customer_accounts_enabled %}
+              {% if customer %}
+                <a href="{{ routes.account_url }}">account</a>
+                {{ 'Log Out' | customer_logout_link  | replace: '<a', '<a class="loginLinks mobileMenuLink underline-0"' }}
+              {% else %}
+                {{ 'Log In /' | customer_login_link  | replace: '<a', '<a class="loginLinks mobileMenuLink underline-0"' }}
+                {{ 'Register' | customer_register_link  | replace: '<a', '<a class="loginLinks mobileMenuLink underline-0" href="/account/register#register"' }}
+              {% endif %}
+            {% endif %}
+          </div>
+          {% if settings.currency_nav %}
+            <div class="currency--wrap mt-20">
+              {% form 'currency' %}
+                {{ form | currency_selector }}
+              {% endform %}
+            </div>
+          {% endif %}
+        </nav>
+        <div class="slideNavSearch flex justify-center items-center mt-20">
+          <form action="{{ routes.search_url }}" method="get" class="flex-auto">
+            <div class="relative w-full m-auto mw-768 border-1">
+              <input type="search" name="q" placeholder="Search Products..." id="" class="w-full p-10">
+              <button type="submit" class="absolute top-7-5- right-15">
+                {% render 'icon-search' %}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

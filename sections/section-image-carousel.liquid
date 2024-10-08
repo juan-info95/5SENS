@@ -1,0 +1,202 @@
+<div class="section-space">
+    <div class="image-carousel--{{section.id}} full-width">
+      <h2 class="{{ section.settings.title_alignment }} mb-50"
+      {% if section.settings.title_custom %}
+      style="font-size: {{section.settings.title_size}}px;
+              color:{{section.settings.title_color}};"{% endif %}>
+              {{ section.settings.title }}</h2>
+    
+        <div class="swiper image--carousel">
+            <div class="swiper-wrapper items-center">
+              {% for block in section.blocks %}  
+              <div class="swiper-slide {{ section.settings.slider_alignment }}">
+                <img src="{{ block.settings.image | img_url: '350x' }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" alt="{{ block.settings.image.alt | escape }}" />
+            </div>
+          {% endfor %}
+            </div>
+            {% if section.settings.show_arrows %}
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            {% endif %}
+            {% if section.settings.show_pagination %}
+            <div class="swiper-pagination"></div>
+            {% endif %}
+          </div>
+    
+    </div>
+    </div>
+    
+    <style>
+      
+        {% if section.settings.show_pagination %}
+        .image-carousel--{{section.id}} .swiper-pagination-bullet-active {
+            background: {{ section.settings.pagination_color }}px;
+        }
+        {% endif %}
+    
+        {% if section.settings.show_arrows %}
+        .image-carousel--{{section.id}} .swiper-button-next, .image-carousel--{{section.id}} .swiper-button-prev {
+        color: {{ section.settings.arrow_color }};
+      }
+    
+      .image-carousel--{{section.id}} .swiper-button-next:after, .image-carousel--{{section.id}} .swiper-button-prev:after {
+        font-size: {{ section.settings.arrow_size_desktop }}px
+      }
+    
+    @media (max-width:768px) {
+      .image-carousel--{{section.id}} .swiper-button-next:after, .image-carousel--{{section.id}} .swiper-button-prev:after {
+      font-size: {{ section.settings.arrow_size_mobile }}px
+    }
+      }
+    
+      {% endif %}
+    
+    {% if section.settings.title_custom %}
+        @media (max-width:768px) {
+          .logo-list-slider--{{section.id}} h2 {
+                font-size: {{section.settings.title_mobile_size}}px!important;
+        }
+      }
+    {% endif %}
+    
+    </style>
+    
+    {% schema %}
+    {
+    "name": "Image Carousel",
+      "settings": [
+          {
+              "id": "title",
+              "type": "text",
+              "label": "Title",
+              "default": "Logo List Carousel"
+          },
+          {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title Alignment",
+            "options": [
+            {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+          },
+          {
+            "type": "header",
+            "content": "Carousel Settings"
+          },
+          {
+            "id": "show_arrows",
+            "type": "checkbox",
+            "label" :"Turn On Arrows",
+            "default": false,
+            "info": "For both Desktop & Mobile"
+          },
+          {
+            "id": "arrow_color",
+            "type": "color",
+            "label": "Arrow Color",
+            "default": "#000"
+          },
+          {
+            "type": "range",
+            "id": "arrow_size_desktop",
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Arrow Size Desktop",
+            "default": 50,
+            "info": "(769px+)"
+          },
+          {
+            "type": "range",
+            "id": "arrow_size_mobile",
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Arrow Size Desktop",
+            "default": 25,
+            "info": "(769px+)"
+          },
+          {
+            "id": "show_pagination",
+            "type": "checkbox",
+            "label" :"Turn On Pagination",
+            "default": false,
+            "info": "For both Desktop & Mobile"
+          },
+          {
+            "id": "pagination_color",
+            "type": "color",
+            "label": "Pagination Active Color",
+            "default": "#000"
+          },
+          {
+            "id": "title_custom",
+            "type": "checkbox",
+            "label" :"Add Custom Title Settings",
+            "default": false,
+            "info": "Override settings applied in main 'Theme Settings' area, change below."
+          },
+          {
+            "id": "title_color",
+            "type": "color",
+            "label" :"Color",
+            "default": "#1c1c1c"
+          },
+          {
+            "type": "range",
+            "id": "title_size",
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Desktop",
+            "default": 42,
+            "info": "(769px+)"
+          },
+          {
+            "type": "range",
+            "id": "title_mobile_size",
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Mobile",
+            "default": 24,
+            "info": "(Max 768px)"
+          }
+    ],
+    "blocks": [
+          {
+              "type": "select",
+              "name": "Logo",
+              "settings": [
+                {
+                  "id": "image",
+                  "type": "image_picker",
+                  "label": "Logo"
+                }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image Carousel",
+        "category": "Custom"
+      }
+    ]
+    }
+    {% endschema %}

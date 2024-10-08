@@ -1,0 +1,1005 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "84e7428f-8908-4ff6-b45d-8401857e9ebc": {
+      "type": "home-mobile-navigation",
+      "blocks": {
+        "eb8954fc-cdd7-4914-b393-8fa683c01e75": {
+          "type": "Item",
+          "settings": {
+            "link": "https://5sens.co/collections",
+            "featured_image": "shopify://shop_images/1-Explore_all.png",
+            "title": "Explore All"
+          }
+        },
+        "item_9HGqXE": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/in-too-deep",
+            "featured_image": "shopify://shop_images/ITDx2_1.png",
+            "title": "In Too Deep"
+          }
+        },
+        "bdb26c26-916a-4543-ac3d-23a3113815e7": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/catch-feelings",
+            "featured_image": "shopify://shop_images/2-Catch_feelings.png",
+            "title": "Catch Feelings"
+          }
+        },
+        "7da2d83d-07bd-4d02-9ea6-9f606cb39381": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/burn-for-you",
+            "featured_image": "shopify://shop_images/4-Burn_for_you.png",
+            "title": "Burn for You"
+          }
+        },
+        "733e4be1-4d6f-4837-b071-8374cc7fac91": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/lit",
+            "featured_image": "shopify://shop_images/Frame_7.png",
+            "title": "Lit"
+          }
+        },
+        "7f220040-23fc-4346-ba0e-dfb170c50812": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/twin-flame",
+            "featured_image": "shopify://shop_images/6-Twin_flame.png",
+            "title": "Twin Flame"
+          }
+        },
+        "47b5ad54-6626-4ba7-8265-2d67158eef11": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/life-of-the-party",
+            "featured_image": "shopify://shop_images/3-Life_of_party.png",
+            "title": "Life of the party"
+          }
+        },
+        "7335e729-8394-4e64-800e-bbbf7a24f3bc": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/discovery-kit",
+            "featured_image": "shopify://shop_images/Untitled_design.png",
+            "title": "Discovery Kit"
+          }
+        },
+        "4eded310-bd10-47fc-beec-29a0da7448ce": {
+          "type": "Item",
+          "settings": {
+            "link": "shopify://products/mood-journal",
+            "featured_image": "shopify://shop_images/moodjournal_m.png",
+            "title": "Mood Journal"
+          }
+        }
+      },
+      "block_order": [
+        "eb8954fc-cdd7-4914-b393-8fa683c01e75",
+        "item_9HGqXE",
+        "bdb26c26-916a-4543-ac3d-23a3113815e7",
+        "7da2d83d-07bd-4d02-9ea6-9f606cb39381",
+        "733e4be1-4d6f-4837-b071-8374cc7fac91",
+        "7f220040-23fc-4346-ba0e-dfb170c50812",
+        "47b5ad54-6626-4ba7-8265-2d67158eef11",
+        "7335e729-8394-4e64-800e-bbbf7a24f3bc",
+        "4eded310-bd10-47fc-beec-29a0da7448ce"
+      ],
+      "settings": {
+        "background_color": "#fff4f0"
+      }
+    },
+    "5ba5e5f1-5085-476b-8d27-feb7c832128f": {
+      "type": "imagen-cta",
+      "settings": {
+        "image": "shopify://shop_images/LOTP_updated.gif",
+        "image_mobile": "shopify://shop_images/LIFEOFTHEPARTY_BANNER_MOBILE_2.gif",
+        "link": "shopify://products/life-of-the-party",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "#ffffff",
+        "color_cta_hover": "#fab0cb",
+        "color_cta_text_normal": "#000000",
+        "color_cta_text_hover": "#ad3450",
+        "button_horizontal": 65.5,
+        "button_vertical": 78,
+        "button_font_size": 18,
+        "button_mobile_vertical": 49,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 17,
+        "class_id": ""
+      }
+    },
+    "40d83e28-4fa2-4858-ab38-e6b835f79600": {
+      "type": "value-props",
+      "blocks": {
+        "5c8bd486-52ee-42eb-b81e-c5e04c5298b6": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/clean_8fcc3480-1175-401d-bcef-5f297ba2ba56.png",
+            "caption": "Clean, Long Lasting Scents"
+          }
+        },
+        "56da6191-da65-4a8c-8bce-7c835cd57150": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/vegan_big.svg",
+            "caption": "Vegan"
+          }
+        },
+        "03abaa7f-9713-44cc-bbca-c76d6415974e": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/cruelty_free._03a9e1c4-1435-4d47-8b08-a393dd44b754.png",
+            "caption": "Cruelty-Free"
+          }
+        },
+        "e3ef25ff-72e6-4f77-be12-c2ad4c1d2220": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/eco_big.svg",
+            "caption": "Eco-Conscious"
+          }
+        },
+        "b0382ab0-7c24-4052-ab6a-e2e0d7031be4": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/Female.png",
+            "caption": "Female + BIPOC Founded"
+          }
+        },
+        "be3e8555-734f-4999-a4db-fed32d22e025": {
+          "type": "value_prop",
+          "settings": {
+            "icon": "shopify://shop_images/purpose.png",
+            "caption": "Purpose Driven"
+          }
+        }
+      },
+      "block_order": [
+        "5c8bd486-52ee-42eb-b81e-c5e04c5298b6",
+        "56da6191-da65-4a8c-8bce-7c835cd57150",
+        "03abaa7f-9713-44cc-bbca-c76d6415974e",
+        "e3ef25ff-72e6-4f77-be12-c2ad4c1d2220",
+        "b0382ab0-7c24-4052-ab6a-e2e0d7031be4",
+        "be3e8555-734f-4999-a4db-fed32d22e025"
+      ],
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "background_color": "#fff3ef",
+        "content_color": "#c8a286"
+      }
+    },
+    "958b6a08-3d6a-4237-9a36-2b6064d74903": {
+      "type": "section-hero-after",
+      "blocks": {
+        "bacabaff-2b11-4451-940b-282bf7557346": {
+          "type": "item",
+          "settings": {
+            "icon": "clean_big.svg",
+            "text": "Clean"
+          }
+        },
+        "0b4cafb0-f043-49d8-9b7c-6652b76a6c4c": {
+          "type": "item",
+          "settings": {
+            "icon": "crueltyfree_big.svg",
+            "text": "Cruelty free"
+          }
+        },
+        "49b91067-1458-4f8b-8abf-c6693fec0252": {
+          "type": "item",
+          "settings": {
+            "icon": "eco_big.svg",
+            "text": "Eco-conscious"
+          }
+        },
+        "d29d6b77-f697-40ef-ba6d-9bd0327b0ea6": {
+          "type": "item",
+          "settings": {
+            "icon": "vegan_big.svg",
+            "text": "Vegan"
+          }
+        }
+      },
+      "block_order": [
+        "bacabaff-2b11-4451-940b-282bf7557346",
+        "0b4cafb0-f043-49d8-9b7c-6652b76a6c4c",
+        "49b91067-1458-4f8b-8abf-c6693fec0252",
+        "d29d6b77-f697-40ef-ba6d-9bd0327b0ea6"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "The essence of 5 SENS"
+      }
+    },
+    "834a7743-eb97-4665-a773-a8c06c006980": {
+      "type": "shopping-gridv2",
+      "settings": {
+        "title": "DYNAMIC, LONG-LASTING FRAGRANCES",
+        "subtitle_card": "Eau de Parfum",
+        "subtitle": "<p>Long-lasting, <strong>clean</strong> fragrance that captures your <em>ever-changing energy.</em></p>",
+        "collection": "home-abtest",
+        "image": "shopify://shop_images/Frame_91_5b3adeac-52f2-4bd5-97cf-67d28a9427a9.png"
+      }
+    },
+    "banner_april_HnTp9g": {
+      "type": "banner-april",
+      "settings": {
+      }
+    },
+    "16609843554b75072c": {
+      "type": "section-custom-collection",
+      "blocks": {
+        "5e1a02ee-ac54-4e5d-88c7-b79278e68e20": {
+          "type": "collection",
+          "settings": {
+            "image_left": "shopify://shop_images/WEBSITEMOOOOD.png",
+            "reverse_image": true,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "frontpage",
+            "anchorLink": "",
+            "second_image_on": false
+          }
+        },
+        "41b57688-06c2-4c08-93b1-cdf3e026f7c3": {
+          "type": "collection",
+          "settings": {
+            "image_left": "shopify://shop_images/collections-05.png",
+            "reverse_image": false,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "homepage-2",
+            "anchorLink": "",
+            "second_image_on": false,
+            "second_image": "shopify://shop_images/ORANGEMOOD.png"
+          }
+        },
+        "55ca107c-febb-4336-a47d-57ec79c40301": {
+          "type": "mobile-collection",
+          "settings": {
+            "collection-mobile": "homepage-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "5e1a02ee-ac54-4e5d-88c7-b79278e68e20",
+        "41b57688-06c2-4c08-93b1-cdf3e026f7c3",
+        "55ca107c-febb-4336-a47d-57ec79c40301"
+      ],
+      "settings": {
+        "custom_section_settings_width": true,
+        "custom_width": 1150,
+        "width_force": 0,
+        "custom_card_settings": false,
+        "card_margins": 10,
+        "columns_per_page": 4
+      }
+    },
+    "1661015420f174ad27": {
+      "type": "section-double-block",
+      "blocks": {
+        "59d3a864-f3fc-41fa-ab51-3b3f7831148b": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "85e0057b-ebfa-4997-8a2d-f07b165aa328": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Copy_of_Asset_7_1.png",
+            "bg_image_mobile": "shopify://shop_images/Copy_of_Asset_7_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "All 5 SENS fragrances are formulated clean",
+            "paragraph": "<p>5 SENS is focused on transparency in formulation and sourcing.</p>",
+            "button_text": "OUR INGREDIENTS",
+            "button_url": "shopify://pages/ingredients-we-never-use",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 24,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "59d3a864-f3fc-41fa-ab51-3b3f7831148b",
+        "85e0057b-ebfa-4997-8a2d-f07b165aa328"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350,
+        "class_id": ""
+      }
+    },
+    "eaa4d2ac-e9df-4a2b-bd98-b25a2379f6f7": {
+      "type": "section-double-block",
+      "blocks": {
+        "e346b6da-ff91-4cd7-9e75-8e83c388b1da": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 42,
+            "inner_padding_mobile": 20,
+            "desktop_height": 500,
+            "mobile_height": 500,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Mask_group.jpg",
+            "bg_image_mobile": "shopify://shop_images/Mask_group.jpg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 500,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "flex-end",
+            "text_alignment": "center",
+            "title": "Ignite Your Senses 10 ML Set",
+            "paragraph": "<p>A curated set of 5 SENS signature scents </p>",
+            "button_text": "SEE MORE",
+            "button_url": "shopify://products/ignite-your-senses-collection",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 22,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 18,
+            "paragraph_size_mobile": 16,
+            "custom_settings_button": true,
+            "button_background_color": "#d8cfb8",
+            "button_border_color": "#d8cfb8",
+            "button_color": "#000000",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 20,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "c5adf154-93de-4e88-92ee-eacbdea2b264": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 42,
+            "inner_padding_mobile": 20,
+            "desktop_height": 500,
+            "mobile_height": 500,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Mask_group2.jpg",
+            "bg_image_mobile": "shopify://shop_images/Mask_group2.jpg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 500,
+            "text_box_width_mobile": 430,
+            "box_h_alignment": "center",
+            "box_v_alignment": "flex-end",
+            "text_alignment": "center",
+            "title": "Discovery 2 ML Set",
+            "paragraph": "<p>A curated set of mini 5 SENS signature scents</p>",
+            "button_text": "SEE MORE",
+            "button_url": "shopify://products/discovery-kit",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 25,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": true,
+            "button_background_color": "#d8cfb8",
+            "button_border_color": "#d8cfb8",
+            "button_color": "#000000",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 20,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "e346b6da-ff91-4cd7-9e75-8e83c388b1da",
+        "c5adf154-93de-4e88-92ee-eacbdea2b264"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350,
+        "class_id": ""
+      }
+    },
+    "9084d411-0591-46bb-9423-aeb47697ecd4": {
+      "type": "imagen-cta",
+      "settings": {
+        "image": "shopify://shop_images/5SENS_collection_web_banner.jpg",
+        "image_mobile": "shopify://shop_images/Banner_V01_-_mobile.png",
+        "link": "shopify://collections/all",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "",
+        "color_cta_hover": "",
+        "color_cta_text_normal": "",
+        "color_cta_text_hover": "",
+        "button_horizontal": 25,
+        "button_vertical": 10,
+        "button_font_size": 10,
+        "button_mobile_vertical": 10,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 10,
+        "class_id": ""
+      }
+    },
+    "d38c2fde-5211-4818-b536-f5167328a98e": {
+      "type": "imagen-cta",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/image.png",
+        "image_mobile": "shopify://shop_images/Discovery_kit_matketing_discovery-03.png",
+        "link": "#",
+        "text_under_button_id": "",
+        "class": "",
+        "show_button": false,
+        "color_cta_normal": "",
+        "color_cta_hover": "",
+        "color_cta_text_normal": "",
+        "color_cta_text_hover": "",
+        "button_horizontal": 25,
+        "button_vertical": 10,
+        "button_font_size": 10,
+        "button_mobile_vertical": 10,
+        "button_mobile_horizontal": 25,
+        "button__mobile_font_size": 10,
+        "class_id": ""
+      }
+    },
+    "1661772915ed8c4c39": {
+      "type": "section-custom-bg-hover",
+      "blocks": {
+        "3189b737-c00f-4fe3-9883-3eaef26a69a4": {
+          "type": "select",
+          "settings": {
+            "image": "shopify://shop_images/4.png",
+            "bg_image": "shopify://shop_images/LOTPMOODY.png",
+            "url": "shopify://products/life-of-the-party"
+          }
+        },
+        "93c4cb20-b5aa-485f-b5d7-eb5dee4adcfb": {
+          "type": "select",
+          "settings": {
+            "image": "shopify://shop_images/2_1e45daa1-6adb-42a5-85b8-f365e54d34a9.png",
+            "bg_image": "shopify://shop_images/CFMOODY.png",
+            "url": "shopify://products/catch-feelings"
+          }
+        },
+        "64670693-7955-4c18-93ef-7f8169d7e571": {
+          "type": "select",
+          "settings": {
+            "image": "shopify://shop_images/1_6a1879f1-c58a-433f-a6f4-a8fa5370d944.png",
+            "bg_image": "shopify://shop_images/BFYMOODY.png",
+            "url": "shopify://products/burn-for-you"
+          }
+        },
+        "3bc06ca8-c427-43e4-868d-6978bc111cc5": {
+          "type": "select",
+          "settings": {
+            "image": "shopify://shop_images/3.png",
+            "bg_image": "shopify://shop_images/LITMOODY.png",
+            "url": "shopify://products/lit"
+          }
+        },
+        "cd6323f6-2445-4742-9c18-c66c0bb1df79": {
+          "type": "select",
+          "settings": {
+            "image": "shopify://shop_images/5.png",
+            "bg_image": "shopify://shop_images/TFMOODY.png",
+            "url": "shopify://products/twin-flame"
+          }
+        }
+      },
+      "block_order": [
+        "3189b737-c00f-4fe3-9883-3eaef26a69a4",
+        "93c4cb20-b5aa-485f-b5d7-eb5dee4adcfb",
+        "64670693-7955-4c18-93ef-7f8169d7e571",
+        "3bc06ca8-c427-43e4-868d-6978bc111cc5",
+        "cd6323f6-2445-4742-9c18-c66c0bb1df79"
+      ],
+      "disabled": true,
+      "settings": {
+        "main_bg_image": "shopify://shop_images/BACKGROUND1.png",
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "button_text": "SHOP NOW",
+        "button_url": "/collections"
+      }
+    },
+    "166108759611f7234b": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "725ef3d5-ac6c-473c-b2e2-3daeba66a687": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Burn For You is perfect for the season - I can't stop wearing it!”</p>",
+            "person": "- Lauren V.",
+            "button": false
+          }
+        },
+        "bf0591e9-2bd4-4d2a-8ad5-b18c8765f2ea": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Twin Flame is crisp, clean, and powerful! It lingers on my skin all day and keeps pulling me in.”</p>",
+            "person": "- Madison H.",
+            "button": false
+          }
+        },
+        "4388dcb3-0d49-4952-ac6b-c2b2de76d67d": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Life of the Party is my confidence in a bottle!”</p>",
+            "person": "- Sherry J.",
+            "button": false
+          }
+        }
+      },
+      "block_order": [
+        "725ef3d5-ac6c-473c-b2e2-3daeba66a687",
+        "bf0591e9-2bd4-4d2a-8ad5-b18c8765f2ea",
+        "4388dcb3-0d49-4952-ac6b-c2b2de76d67d"
+      ],
+      "custom_css": [
+        ".section-space {background-color: #dfc8b9; color: #000;}",
+        ".text-center {color: #000;}"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "SENSational Reviews",
+        "star_color": "#ffffff"
+      }
+    },
+    "37cc7acb-bc02-40c6-a35f-816de629ad9e": {
+      "type": "press",
+      "blocks": {
+        "press_item_trNTJN": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/Image_D.png",
+            "logo": "shopify://shop_images/Logo_Cosmopolitan_D.svg",
+            "title": "16 Best Gourmand Perfumes of 2024, Tested and Reviewed",
+            "richtext": "<p>Damn, you smell delectable”—that’s what everyone says when I’m wearing a gourmand perfume. If you’re unfamiliar</p>",
+            "button_link": "https://www.cosmopolitan.com/style-beauty/beauty/g46682077/best-gourmand-perfumes/?utm_source=google&utm_medium=cpc&utm_campaign=arb_ga_cos_d_bm_comm_org_us_g46682077&gad_source=1&gclid=CjwKCAjw17qvBhBrEiwA1rU9w2hSXXTYhx59qxiCyGJYG7SDB9yp98hkccK500H1MWYoJC64mLC3RhoCfDMQAvD_BwE",
+            "button_label": "Read More"
+          }
+        },
+        "e0d6416f-167f-41d2-a7bc-6423d76610d7": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/image_3.png",
+            "logo": "shopify://shop_images/Group_13.png",
+            "title": "Divya Gugnani Takes Beauty Prowess to Perfume",
+            "richtext": "<p>DIVYA GUGNANI is dipping her toes into fragrance with a new brand. The investor and serial entrepreneur...</p>",
+            "button_link": "https://wwd.com/beauty-industry-news/fragrance/divya-gugnani-takes-beauty-prowess-to-perfume-1235447694/",
+            "button_label": "Read More"
+          }
+        },
+        "e7a311a9-d027-4a2e-8f3e-22d0d98688f3": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/Frame_107.png",
+            "logo": "shopify://shop_images/InStyle_Logo_1_e024b367-2117-4398-aac0-cbb60ee427f7.png",
+            "title": "Best Fruity: 5 Sens Life of the Party",
+            "richtext": "<p>What We Love: 5 SENS is all about using scent to convey different vibes, and while we enjoy every fragrance from the brand (each one has its place!), this is the one we find ourselves reaching for the most.</p>",
+            "button_link": "https://www.instyle.com/best-natural-perfumes-7113054#toc-best-fruity-5-sens-life-of-the-party",
+            "button_label": "Read More"
+          }
+        },
+        "7e89694e-70d6-4b34-b3d0-654ccc3a1c2c": {
+          "type": "press_item",
+          "disabled": true,
+          "settings": {
+            "featured_image": "shopify://shop_images/divya5sens-56c6344d59b34b0b87fc658c25d8f837_1.png",
+            "logo": "shopify://shop_images/byrdie-logo_1.png",
+            "title": "Divya Gugnani Wants to Reimagine the World of Luxury Fragrance",
+            "richtext": "<p><a href=\"https://www.instagram.com/dgugnani/\" target=\"_blank\" title=\"https://www.instagram.com/dgugnani/\">Givya Gugnani</a> is no stranger to the beauty industry. She co-founded the wildly popular makeup and skincare brand <a href=\"https://www.wanderbeauty.com/\" target=\"_blank\" title=\"https://www.wanderbeauty.com/\">Wander Beauty</a>.</p>",
+            "button_link": "https://www.byrdie.com/divya-gugnani-5-sens-interview-6951530",
+            "button_label": "Read More"
+          }
+        },
+        "d4a1c59b-4eb0-4dbd-9e68-b664cf715ccc": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/Frame_108.png",
+            "logo": "shopify://shop_images/Entertainment-Tonight-Horizontal-Original_2048x2048_1_1.png",
+            "title": "5 SENS Burn For You Eau de Parfum",
+            "richtext": "<p>Warm and smokey like a beachside bonfire, new fragrance brand 5 SENS captures the sultriness of summer nights with cedar, vanilla, amber, clove and cashmere musk.</p>",
+            "button_link": "https://www.etonline.com/transport-your-senses-with-these-13-summer-perfumes-shop-sol-de-janeiro-skylar-and-more-135295",
+            "button_label": "Read More"
+          }
+        },
+        "76096162-bf16-4ce9-bb65-c27c7c3e8199": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/Frame_103_d5da2d1f-a881-4c03-acc4-3884f6cfb718.png",
+            "logo": "shopify://shop_images/Group_1.png",
+            "title": "Best Fruity-Floral Fragrance",
+            "richtext": "<p>Whenever I wear 5 Sens's Life of the Party Eau de Parfum, someone points out how good I smell, and because of that, it's now my go-to for the spring and summer. It's got this fruity and floral vibe...</p>",
+            "button_link": "https://www.popsugar.com/beauty/june-beauty-launches-48844108#photo-49190874",
+            "button_label": "Read More"
+          }
+        },
+        "fb950d35-8339-4e6e-84e9-ffa8ea546368": {
+          "type": "press_item",
+          "settings": {
+            "featured_image": "shopify://shop_images/Frame_103.png",
+            "logo": "shopify://shop_images/InStyle_Logo_1.png",
+            "title": "Best for Everyday: 5 S E N S Burn For You Eau de Parfum",
+            "richtext": "<p>What We Love: This clean brand’s philosophy is rooted in the concept that scents and moods are intertwined; Burn For You smells like pure comfort...</p>",
+            "button_link": "https://www.instyle.com/best-spicy-perfumes-7095887",
+            "button_label": "Read More"
+          }
+        }
+      },
+      "block_order": [
+        "press_item_trNTJN",
+        "e0d6416f-167f-41d2-a7bc-6423d76610d7",
+        "e7a311a9-d027-4a2e-8f3e-22d0d98688f3",
+        "7e89694e-70d6-4b34-b3d0-654ccc3a1c2c",
+        "d4a1c59b-4eb0-4dbd-9e68-b664cf715ccc",
+        "76096162-bf16-4ce9-bb65-c27c7c3e8199",
+        "fb950d35-8339-4e6e-84e9-ffa8ea546368"
+      ],
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "background_color": "#ffffff",
+        "title": "PEOPLE ARE TALKING ABOUT US...",
+        "is_slider": true,
+        "is_slider_home": false
+      }
+    },
+    "166098076163d25532": {
+      "type": "section-hero",
+      "blocks": {
+        "3b3bebc9-810b-4a76-8bb5-e07b1e30471f": {
+          "type": "select",
+          "disabled": true,
+          "settings": {
+            "title": "CLEAN + VEGAN<br>\nFRAGRANCES"
+          }
+        },
+        "8ef91a20-edc9-441d-8f1f-00e43e67e67c": {
+          "type": "select",
+          "disabled": true,
+          "settings": {
+            "title": "FEMALE + BIPOC<br>\nFOUNDED"
+          }
+        },
+        "907f606d-4415-4cc1-9a88-7b219e45d39d": {
+          "type": "select",
+          "disabled": true,
+          "settings": {
+            "title": "CRUELTY<br>\nFREE"
+          }
+        },
+        "7a449875-0e59-433e-a561-937c6792a717": {
+          "type": "select",
+          "disabled": true,
+          "settings": {
+            "title": "PURPOSE<br>\nDRIVEN"
+          }
+        },
+        "96cca37f-c14c-41c8-a952-8c0d8dfd5e98": {
+          "type": "select",
+          "disabled": true,
+          "settings": {
+            "title": "ECO-<br>\nCONSCIOUS"
+          }
+        }
+      },
+      "block_order": [
+        "3b3bebc9-810b-4a76-8bb5-e07b1e30471f",
+        "8ef91a20-edc9-441d-8f1f-00e43e67e67c",
+        "907f606d-4415-4cc1-9a88-7b219e45d39d",
+        "7a449875-0e59-433e-a561-937c6792a717",
+        "96cca37f-c14c-41c8-a952-8c0d8dfd5e98"
+      ],
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1920,
+        "inner_padding": 68,
+        "inner_padding_mobile": 10,
+        "desktop_height": 600,
+        "mobile_height": 640,
+        "bg_video": "https://cdn.shopify.com/videos/c/o/v/750951678c9f4eed9ede38e98257f9d6.mp4",
+        "bg_video_mobile": "",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 2000,
+        "text_box_width_mobile": 600,
+        "box_h_alignment": "center",
+        "box_v_alignment": "flex-end",
+        "text_alignment": "center",
+        "title": "<span class=\"one\">YOUR MOOD, </span> <span class=\"two\"><i>BOTTLED</i></span>",
+        "paragraph": "",
+        "button_text": "SHOP FRAGRANCES",
+        "button_url": "/collections/",
+        "custom_settings_title": true,
+        "title_color": "#dfc8b7",
+        "title_size": 45,
+        "title_size_mobile": 24,
+        "custom_settings_paragraph": true,
+        "paragraph_color": "#dfc8b7",
+        "paragraph_size": 25,
+        "paragraph_size_mobile": 20,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "b210d151-4045-487a-89e2-91de6c7bea8e": {
+      "type": "social-media-feed",
+      "blocks": {
+        "70e9fac1-5945-4166-b184-867ec75265ea": {
+          "type": "tag",
+          "settings": {
+            "tag_link": "https://www.instagram.com/5sensco/",
+            "tag_text": "@5SENSCO"
+          }
+        },
+        "6387de97-0e75-4fbe-a210-f126bad6e418": {
+          "type": "tag",
+          "settings": {
+            "tag_link": "",
+            "tag_text": "#OWNYOURENERGY"
+          }
+        },
+        "e0271273-8a1b-4da6-9d6f-5055e103852e": {
+          "type": "tag",
+          "settings": {
+            "tag_link": "https://www.tiktok.com/@5sensco?_t=8blvgAEcGHu&_r=1",
+            "tag_text": "@5SENSCO"
+          }
+        },
+        "8cb3cb68-cf58-4e47-a11c-cc803d7fd82a": {
+          "type": "feed_post",
+          "settings": {
+            "feed_post_link": "",
+            "feed_post_image": "shopify://shop_images/Captura_de_Pantalla_2023-02-07_a_la_s_10.07.02_a.m_1.png"
+          }
+        },
+        "89cc3e69-dd28-4bf3-bbcd-ce7d33fca3c1": {
+          "type": "feed_post",
+          "settings": {
+            "feed_post_link": "",
+            "feed_post_image": "shopify://shop_images/Frame_113.png"
+          }
+        },
+        "3b4dafa8-bd9e-4993-9292-f43a8b011190": {
+          "type": "social_button",
+          "settings": {
+            "button_icon": "<svg width=\"30\" height=\"30\" viewbox=\"0 0 30 30\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"1\" y=\"1\" width=\"28\" height=\"28\" rx=\"1\" stroke=\"black\" stroke-width=\"2\"></rect>\n<path d=\"M23.9044 13.0853C23.7425 13.0963 23.5806 13.1072 23.4186 13.1072C21.6375 13.1072 19.9752 12.2003 19.0036 10.6925V18.909C19.0036 22.2633 16.3158 24.9839 13.0018 24.9839C9.68786 24.9839 7 22.2633 7 18.909C7 15.5547 9.68786 12.834 13.0018 12.834C13.1314 12.834 13.2501 12.845 13.3688 12.8559V15.8497C13.2501 15.8387 13.1206 15.8169 13.0018 15.8169C11.3071 15.8169 9.93614 17.2045 9.93614 18.9199C9.93614 20.6353 11.3071 22.0229 13.0018 22.0229C14.6966 22.0229 16.1862 20.6681 16.1862 18.9636L16.2186 5H19.0468C19.3167 7.56764 21.3569 9.57805 23.9044 9.7638V13.0963\" fill=\"black\"></path>\n</svg>",
+            "button_link": "https://www.tiktok.com/@5sensco",
+            "button_label": "Follow our Tiktok"
+          }
+        },
+        "1b6dab8d-ba7b-4f97-ad7d-4ba36ae06136": {
+          "type": "social_button",
+          "settings": {
+            "button_icon": "<svg width=\"26\" height=\"26\" viewbox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_2106_6924)\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 0C9.46942 0 9.02672 0.0149638 7.64013 0.0782299C6.25643 0.141341 5.3114 0.361118 4.4845 0.682505C3.62964 1.01468 2.90467 1.45919 2.18191 2.1819C1.4592 2.90466 1.01468 3.62964 0.682505 4.4845C0.361118 5.3114 0.141349 6.25642 0.0782382 7.64012C0.014972 9.0267 0 9.46941 0 13C0 16.5306 0.014972 16.9733 0.0782382 18.3599C0.141349 19.7436 0.361118 20.6886 0.682505 21.5155C1.01468 22.3704 1.4592 23.0953 2.18191 23.8181C2.90467 24.5408 3.62964 24.9853 4.4845 25.3175C5.3114 25.6389 6.25643 25.8587 7.64013 25.9218C9.02672 25.985 9.46942 26 13 26C16.5306 26 16.9733 25.985 18.3599 25.9218C19.7436 25.8587 20.6886 25.6389 21.5155 25.3175C22.3703 24.9853 23.0953 24.5408 23.8181 23.8181C24.5408 23.0953 24.9853 22.3704 25.3175 21.5155C25.6389 20.6886 25.8587 19.7436 25.9218 18.3599C25.985 16.9733 26 16.5306 26 13C26 9.46941 25.985 9.0267 25.9218 7.64012C25.8587 6.25642 25.6389 5.3114 25.3175 4.4845C24.9853 3.62964 24.5408 2.90466 23.8181 2.1819C23.0953 1.45919 22.3703 1.01468 21.5155 0.682505C20.6886 0.361118 19.7436 0.141341 18.3599 0.0782299C16.9733 0.0149638 16.5306 0 13 0ZM13 2.34233C16.4711 2.34233 16.8823 2.3556 18.2531 2.41814C19.5206 2.47594 20.209 2.68772 20.667 2.86575C21.2738 3.10158 21.7069 3.38329 22.1618 3.83822C22.6167 4.29311 22.8984 4.72617 23.1342 5.33297C23.3123 5.79106 23.524 6.4794 23.5818 7.74688C23.6444 9.11768 23.6576 9.52886 23.6576 13C23.6576 16.4711 23.6444 16.8823 23.5818 18.2531C23.524 19.5206 23.3123 20.2089 23.1342 20.667C22.8984 21.2738 22.6167 21.7069 22.1618 22.1618C21.7069 22.6167 21.2738 22.8984 20.667 23.1342C20.209 23.3123 19.5206 23.5241 18.2531 23.5819C16.8825 23.6444 16.4714 23.6577 13 23.6577C9.52861 23.6577 9.11753 23.6444 7.74688 23.5819C6.4794 23.5241 5.79106 23.3123 5.33297 23.1342C4.72617 22.8984 4.2931 22.6167 3.83822 22.1618C3.38333 21.7069 3.10158 21.2738 2.86575 20.667C2.68772 20.2089 2.47594 19.5206 2.41814 18.2531C2.3556 16.8823 2.34233 16.4711 2.34233 13C2.34233 9.52886 2.3556 9.11768 2.41814 7.74688C2.47594 6.4794 2.68772 5.79106 2.86575 5.33297C3.10158 4.72617 3.38328 4.29311 3.83822 3.83822C4.2931 3.38329 4.72617 3.10158 5.33297 2.86575C5.79106 2.68772 6.4794 2.47594 7.74688 2.41814C9.11768 2.3556 9.52887 2.34233 13 2.34233ZM13 6.32433C9.31311 6.32433 6.32433 9.3131 6.32433 13C6.32433 16.6869 9.31311 19.6757 13 19.6757C16.6869 19.6757 19.6757 16.6869 19.6757 13C19.6757 9.3131 16.6869 6.32433 13 6.32433ZM13 17.3333C10.6068 17.3333 8.66667 15.3932 8.66667 13C8.66667 10.6068 10.6068 8.66667 13 8.66667C15.3933 8.66667 17.3333 10.6068 17.3333 13C17.3333 15.3932 15.3933 17.3333 13 17.3333ZM21.4994 6.06058C21.4994 6.92216 20.801 7.62056 19.9394 7.62056C19.0779 7.62056 18.3794 6.92216 18.3794 6.06058C18.3794 5.19901 19.0779 4.50055 19.9394 4.50055C20.801 4.50055 21.4994 5.19901 21.4994 6.06058Z\" fill=\"black\"></path>\n</g>\n<defs>\n<clippath id=\"clip0_2106_6924\">\n<rect width=\"26\" height=\"26\" fill=\"white\"></rect>\n</clippath>\n</defs>\n</svg>",
+            "button_link": "https://www.instagram.com/5sensco/",
+            "button_label": "Follow our Instagram"
+          }
+        }
+      },
+      "block_order": [
+        "70e9fac1-5945-4166-b184-867ec75265ea",
+        "6387de97-0e75-4fbe-a210-f126bad6e418",
+        "e0271273-8a1b-4da6-9d6f-5055e103852e",
+        "8cb3cb68-cf58-4e47-a11c-cc803d7fd82a",
+        "89cc3e69-dd28-4bf3-bbcd-ce7d33fca3c1",
+        "3b4dafa8-bd9e-4993-9292-f43a8b011190",
+        "1b6dab8d-ba7b-4f97-ad7d-4ba36ae06136"
+      ],
+      "settings": {
+        "padding_top": 80,
+        "padding_bottom": 88,
+        "background_color": "#ffffff",
+        "title": "<i>Meet Our</i> <b>Community</b>",
+        "featured_video": "https://cdn.shopify.com/videos/c/o/v/a58f62f2a89c43eaabebf2febc16cf41.mp4"
+      }
+    },
+    "16610840757427d1e7": {
+      "type": "section-instagram-feed",
+      "blocks": {
+        "160dc15e-b95b-4648-8dcd-797ea1709dad": {
+          "type": "select",
+          "settings": {
+            "img": "shopify://shop_images/Pro_Planet.jpg",
+            "url": "https://www.instagram.com/p/ClJ1O1fLKCk/"
+          }
+        },
+        "7a18d6ee-d208-4fa2-86ae-04afa07a80e4": {
+          "type": "select",
+          "settings": {
+            "img": "shopify://shop_images/Be_Unforgettable.jpg",
+            "url": "https://www.instagram.com/p/Ck0sDcNN2W5/"
+          }
+        },
+        "189ecd29-cf53-4bb6-be74-12f2e1c7b6f8": {
+          "type": "select",
+          "settings": {
+            "img": "shopify://shop_images/Pro_People.jpg",
+            "url": "https://www.instagram.com/p/ClfCfZZtGju/"
+          }
+        },
+        "9f6d0637-47e3-4ce5-8432-5e94d51eb984": {
+          "type": "select",
+          "settings": {
+            "img": "shopify://shop_images/Live_in_the_moment.jpg",
+            "url": "https://www.instagram.com/p/Ck1Hj9MuMD5/"
+          }
+        }
+      },
+      "block_order": [
+        "160dc15e-b95b-4648-8dcd-797ea1709dad",
+        "7a18d6ee-d208-4fa2-86ae-04afa07a80e4",
+        "189ecd29-cf53-4bb6-be74-12f2e1c7b6f8",
+        "9f6d0637-47e3-4ce5-8432-5e94d51eb984"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "#OWNYOURENERGY<br><a href=\"https://www.instagram.com/5sensco/\" target=\"_blank\">@5SENSCO</a>"
+      }
+    },
+    "90950a1a-32fa-4d30-aea1-38e124bb00b7": {
+      "type": "popup",
+      "settings": {
+        "variant": "variant-a",
+        "title": "<thin italic=\"true\">Welcome to fine fragance</thin> <br><big><thin italic=\"true\">as <strong>dynamic</strong> as you are.</thin></big>",
+        "color": "#ffffff",
+        "subtitle": "<strong>Sign up</strong> for email to unlock exclusive access to new drops, offers, and more. <br>Get <strong>15% off</strong> your first purchase.",
+        "background": "shopify://shop_images/popup1.png",
+        "logo": "shopify://shop_images/Copy_of_LOGO_MASTER-01_1.png",
+        "html": "<div class=\"klaviyo-form-UGrjmN\"></div>",
+        "klaviyo_form": "UGrjmN"
+      }
+    },
+    "bb6a0977-05c1-4d87-8312-e828c1989d84": {
+      "type": "popup",
+      "settings": {
+        "variant": "variant-b",
+        "title": "<thin italic=\"true\">Welcome to fine fragance</thin> <br><big><thin italic=\"true\">as <strong>dynamic</strong> as you are.</thin></big>",
+        "color": "#ffffff",
+        "subtitle": "",
+        "background": "shopify://shop_images/popup1.png",
+        "logo": "shopify://shop_images/Copy_of_LOGO_MASTER-01_1.png",
+        "html": "<div class=\"klaviyo-form-Xx2xdS\"></div>",
+        "klaviyo_form": "Xx2xdS"
+      }
+    }
+  },
+  "order": [
+    "84e7428f-8908-4ff6-b45d-8401857e9ebc",
+    "5ba5e5f1-5085-476b-8d27-feb7c832128f",
+    "40d83e28-4fa2-4858-ab38-e6b835f79600",
+    "958b6a08-3d6a-4237-9a36-2b6064d74903",
+    "834a7743-eb97-4665-a773-a8c06c006980",
+    "banner_april_HnTp9g",
+    "16609843554b75072c",
+    "1661015420f174ad27",
+    "eaa4d2ac-e9df-4a2b-bd98-b25a2379f6f7",
+    "9084d411-0591-46bb-9423-aeb47697ecd4",
+    "d38c2fde-5211-4818-b536-f5167328a98e",
+    "1661772915ed8c4c39",
+    "166108759611f7234b",
+    "37cc7acb-bc02-40c6-a35f-816de629ad9e",
+    "166098076163d25532",
+    "b210d151-4045-487a-89e2-91de6c7bea8e",
+    "16610840757427d1e7",
+    "90950a1a-32fa-4d30-aea1-38e124bb00b7",
+    "bb6a0977-05c1-4d87-8312-e828c1989d84"
+  ]
+}

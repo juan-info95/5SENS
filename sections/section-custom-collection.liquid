@@ -1,0 +1,455 @@
+{{ 'collection-list.min.css' | asset_url | stylesheet_tag }}
+<noscript>{{ 'collection-list.min.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="section-space custom--collection-wrapper" id="collection__shop-all">
+  <div class="featured-collections-list--{{ section.id }} page-width w- page-width-collection">
+    <!-- Product Loop -->
+    {% assign amount = 0 %}
+    {% for block in section.blocks %}
+      {% assign amount = amount | plus: 1 %}
+      {% case block.type %}
+        {% when 'collection' %}
+          {% assign collection = block.settings.collection %}
+          {% if block.settings.anchorLink != blank %}
+            <div class="anchorLink" id="{{block.settings.anchorLink}}"></div>
+          {% endif %}
+          <div class="flex justify-between featured-list-inner relative">
+            {% if block.settings.reverse_image %}
+
+            {% else %}
+              {% unless block.settings.image_left == blank %}
+                <div class="image-left-list">
+                  <img class="w-full" src="{{ block.settings.image_left | img_url: 'original' }}" />
+                </div>
+              {% endunless %}
+            {% endif %}
+
+         {% if collections[collection].products.size == 2 %}
+					<div class="featured-collection__two-components">
+						{% else %}
+            <div class="featured-collectionsWrap relative flex justify-between collectionSliderDesktop c-wrap-{{ amount }}">
+              {% endif %}
+              {% for product in collections[collection].products %}
+                <div class="product__{{ product.id }} productCardWrap {% if block.settings.image_left != blank %}productCardWrapLeft{% endif %}{% if block.settings.columns_per_page == 4 %}col-25 {% elsif block.settings.columns_per_page == 3 %}col-30{% else %}col-45{% endif %}">
+                  {% render 'product-card'
+                    , product: product %}
+                </div>
+              {% endfor %}
+            </div>
+
+            {% if block.settings.reverse_image %}
+              <div class="image-right-list">
+                <img class="w-full" src="{{ block.settings.image_left | img_url: 'original' }}">
+              </div>
+            {% endif %}
+
+            {% if block.settings.second_image_on %}
+              <div class="image-right-list">
+                <img class="w-full" src="{{ block.settings.second_image | img_url: 'original' }}">
+              </div>
+            {% endif %}
+          </div>
+        {% when 'mobile-collection' %}
+          {% assign collection-mobile = block.settings.collection-mobile %}
+          <div class="custom-collection-mobile page-width">
+            <div class="relative flex flex-wrap justify-center">
+              {% for product in collections[collection-mobile].products %}
+                {% comment %} product-card-custom-mobile grid-list {% endcomment %}
+                <div class="product-card-custom-mobile">
+                  {% render 'product-card-grid-list'
+                    , product: product
+                    , isMobile: true %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('.atc-plp__button--single').forEach(function(element) {
+        element.addEventListener('click', function() {
+          var variantId = element.dataset.variantId;
+          let formData = {
+            'items': [{
+              'id': variantId,
+              'quantity': 1
+            }]
+          };
+          fetch(window.Shopify.routes.root + 'cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+          }).then(response => {
+            const event = new CustomEvent('onChangeCartDrawer', {
+              bubbles: true,
+              detail: {}
+            });
+            document.dispatchEvent(event);
+          }).catch((error) => {
+            console.error('Error:', error);
+          });
+        });
+      });
+    });
+</script>
+
+<style>
+
+  .product-card-custom-mobile {
+    padding-left: 10px;
+    padding-right: 10px;
+    width: 50%;
+  }
+
+  .custom-collection-mobile {
+    margin: auto;
+    max-width: 600px;
+    display: none;
+  }
+
+  .anchorLink {
+    position: absolute;
+    margin-top: -100px;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .productCardWrap {
+    width: 33%;
+    max-width: 250px;
+  }
+
+
+  .featured-collectionsWrap {
+    width: 100%;
+  }
+
+  .featured-list-inner {
+    margin-bottom: 50px;
+  }
+
+  .c-wrap-2 .productCardWrap {
+    width: 50%;
+    max-width: 250px;
+  }
+
+  .featured-collection__two-components {
+    width: 100%;
+    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+  }
+
+  .featured-collection__two-components > .productCardWrap {
+    width: 100% !important;
+  }
+
+  .page-width-collection {
+    max-width: 1150px !important;
+  }
+
+	.product__6915462594673 img {
+		min-height: 300px;
+    width: 100%;
+    object-fit: cover;
+	}
+  @media (max-width: 600px) {
+
+  .page-width-collection {
+	display: flex;
+    flex-direction: column-reverse;
+	}
+	.featured-collection__two-components {
+    width: 100%;
+    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+		.product__6915462594673 img {
+		min-height: 230px;
+    width: 100%;
+    object-fit: cover;
+	}
+}
+
+
+
+  {% if section.settings.custom_card_settings %}
+
+    .featured-collections-list--{{ section.id }}
+    .page-width {
+      max-width: {{ settings.content_width }}px;
+    }
+
+    .featured-collections-list--{{ section.id }}
+    .loopTitle {
+      padding-left: {{ section.settings.card_margins }}px;
+    }
+
+    @media (max-width: 600px) {
+      .featured-collections-list--{{ section.id }} .loopTitle {
+        padding-left: 0;
+      }
+    }
+
+  {% endif %}
+
+  {% if section.settings.custom_section_settings_width %}
+
+    {% if section.settings.width_force == 0 %}
+
+      .featured-collections-list--{{ section.id }}
+      .page-width {
+        max-width: {{ section.settings.custom_width }}
+        px !important;
+      }
+
+    {% else %}
+    .featured-collections-list--{{ section.id }}
+    .page-width {
+      max-width: {{ section.settings.width_force }}
+      px !important;
+    }
+  {% endif %}
+
+{% endif %}
+
+
+.featuredCollectionSliderMobile {
+  display: none;
+}
+
+.featured-collections-list--{{ section.id }}
+.loopTitleMobile {
+  position: absolute;
+  left: 28px;
+}
+
+.featured-collections-list--{{ section.id }}
+.loopTitleMobile h2 {
+  font-family: 'nickson';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 30px;
+  letter-spacing: 0.12em;
+  color: #F8C9D5;
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .section-space.custom--collection-wrapper {
+    padding-top: 100px;
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .custom-collection-mobile {
+    display: block;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .productCardWrap {
+    width: revert;
+    max-width: revert;
+    padding-right: 0;
+    margin-bottom: 0;
+  }
+
+  .featured-list-inner {
+    margin-bottom: 0;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .page-width {
+    padding: 0 !important;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .loopTitleMobile h2 {
+    display: block;
+  }
+
+  .featuredCollectionSliderMobile .slick-list {
+    padding-right: 15% !important;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .collectionSliderDesktop {
+    display: none;
+  }
+
+  .featured-collections-list--{{ section.id }}
+  .featuredCollectionSliderMobile {
+    display: flex;
+  }
+}
+#collection__shop-all .product-card--plp .card-price {
+  position: initial;
+}
+</style>
+
+
+{% schema %}
+  {
+    "name": "Custom Collection List",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Override Global Page Settings",
+        "info": "Custom Settings for this section only"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_section_settings_width",
+        "label": "Custom Width",
+        "info": "Turn On",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "custom_width",
+        "min": 960,
+        "max": 1920,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom Width",
+        "default": 1110
+      },
+      {
+        "type": "number",
+        "id": "width_force",
+        "label": "Width limit",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_card_settings",
+        "label": "Custom Settings for these cards in this section",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "card_margins",
+        "step": 1,
+        "min": 1,
+        "max": 100,
+        "label": "Margin on left and right of product cards",
+        "default": 13
+      },
+      {
+        "type": "header",
+        "content": "Card Grid"
+      },
+      {
+        "type": "range",
+        "id": "columns_per_page",
+        "step": 1,
+        "min": 2,
+        "max": 4,
+        "label": "Number of Columns",
+        "default": 4
+      }
+    ],
+    "blocks": [
+      {
+        "type": "collection",
+        "name": "Collection",
+        "settings": [
+          {
+            "id": "image_left",
+            "type": "image_picker",
+            "label": "Image",
+            "info": "If no image is here, nothing will show and work as normal"
+          },
+          {
+            "type": "checkbox",
+            "id": "reverse_image",
+            "label": "Reverse Image",
+            "default": false
+          },
+          {
+            "id": "image_left_mobile",
+            "type": "image_picker",
+            "label": "Image Mobile",
+            "info": "If no image is here, nothing will show and work as normal"
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title Alignment",
+            "options": [
+              {
+                "value": "text-left",
+                "label": "Left"
+              },
+              {
+                "value": "text-center",
+                "label": "Center"
+              },
+              {
+                "value": "text-right",
+                "label": "Right"
+              }
+            ],
+            "default": "text-center"
+          },
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          },
+          {
+            "id": "anchorLink",
+            "type": "text",
+            "label": "Anchor Link",
+            "info": "Here you can add the anchor link and style your links with https://sitename.com/collections/#anchor_link - and your page will jump to this collection"
+          },
+          {
+            "type": "checkbox",
+            "id": "second_image_on",
+            "label": "Second Image",
+            "default": false
+          },
+          {
+            "id": "second_image",
+            "type": "image_picker",
+            "label": "Second Image",
+            "info": "Tacks on to the right, make sure you have reverse checked off. Or it will not work."
+          }
+        ]
+      },
+      {
+        "type": "mobile-collection",
+        "name": "Mobile Collection",
+        "limit": 2,
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection-mobile",
+            "label": "Collection"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom Collection List"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,433 @@
+<div class="section-space">
+  <div class="accordion--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+
+      <div class="flex space-between">
+
+          <div class="faq_side_bar">
+            <h3>{{ section.settings.quick_links_title}}</h3>
+       
+            {% if section.settings.quick_link_1 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_1_anchor }}').scrollIntoView();">{{ section.settings.quick_link_1 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_2 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_2_anchor }}').scrollIntoView();">{{ section.settings.quick_link_2 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_3 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_3_anchor }}').scrollIntoView();">{{ section.settings.quick_link_3 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_4 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_4_anchor }}').scrollIntoView();">{{ section.settings.quick_link_4 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_5 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_5_anchor }}').scrollIntoView();">{{ section.settings.quick_link_5 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_6 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_6_anchor }}').scrollIntoView();">{{ section.settings.quick_link_6 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_7 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_7_anchor }}').scrollIntoView();">{{ section.settings.quick_link_7 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_8 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_8_anchor }}').scrollIntoView();">{{ section.settings.quick_link_8 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_9 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_9_anchor }}').scrollIntoView();">{{ section.settings.quick_link_9 }}</p>
+            {% endif %}
+
+            {% if section.settings.quick_link_10 !=blank %}
+              <p onclick="document.querySelector('#{{ section.settings.quick_link_10_anchor }}').scrollIntoView();">{{ section.settings.quick_link_10 }}</p>
+            {% endif %}
+            
+          </div>
+
+
+          <div class="accordion-wrapper relative">  
+            
+
+            <div class="accordion--main relative" >
+
+           
+
+              <div x-data="{ selected:0 }">
+
+                {% assign amount = 0 %}
+                {% for block in section.blocks %}
+                {% assign amount = amount | plus:1 %}
+                <div id="{{block.settings.anchor}}" class="block-id-wrapper"></div>
+              <h3>{{ block.settings.title-top}}</h3>
+             
+
+                <ul x-data="{
+                  id: {{ amount }},
+                  get content() {
+                  return this.selected === this.id
+                  },
+                  set content(value) {
+                  this.selected = value ? this.id : null
+                  }
+                  }" role="region" class="list-unstyled">
+                  
+                  <li class="relative border-bottom-only-1">
+            
+                  <button id="click" type="button" class="w-full text-left" @click="selected !== {{ amount }} ? selected = {{ amount }} : selected = null">
+                    <div class="accordion-title flex items-center justify-between">
+                      <span>{{ block.settings.title }}</span>
+                      <span x-show="content" aria-hidden="true" class="ml-4" style="display: none;">−</span>
+                      <span x-show="!content" aria-hidden="true" class="ml-4">+</span>
+                    </div>
+                  </button>
+            
+                  <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container{{ amount }}" x-bind:style="selected == {{ amount }} ? 'max-height: ' + $refs.container{{ amount }}.scrollHeight + 'px' : ''">
+                    <div class="accordion-inner">
+                      {% if block.settings.answer != blank %}
+                      {{ block.settings.answer }}
+                      {% endif %}
+                      {{ block.settings.answer_html }}
+                    </div>
+                  </div>
+            
+                  </li>
+                  
+                </ul>
+                {% endfor %}
+
+        </div>
+      
+    </div>
+
+            </div>
+
+            
+          </div>
+          <button onclick="topFunction()" id="myBtn" title="Go to top">^</button>
+        </div>
+
+        </div>
+        
+        
+        <style>
+
+      #myBtn {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 30px;
+        z-index: 99;
+        font-size: 18px;
+        border: none;
+        outline: none;
+        background-color: #000;
+        color: #DFC8B7;
+        cursor: pointer;
+        padding: 15px;
+        padding-bottom:7px;
+        border-radius: 4px;
+      }
+
+      #myBtn:hover {
+        background-color: #555;
+      }
+        
+        .accordion--{{ section.id }} h2 {
+        margin:0;
+        margin-bottom:25px;
+        font-size: 35px;
+        }
+        
+        .block-id-wrapper {
+          position:absolute;
+          top:-50px;
+        }
+        
+        .faq_side_bar {
+        width:100%;
+        max-width: 250px;
+        }
+        
+        .faq_block_title {
+        font-weight: 450;
+        font-size: 25px;
+        line-height: 35px;
+        letter-spacing: 0.03em;
+        color: #000000;
+        }
+        
+        .faq_side_bar h3 {
+        font-weight: 400;
+        font-size: 25px;
+        line-height: 35px;
+        letter-spacing: 0.03em;
+        color: #000000;
+        margin-top:0;
+        margin-bottom:25px;
+        }
+        
+        .faq_side_bar p {
+        letter-spacing: 0.03em;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 15px;
+        color: #000000;
+        text-decoration: underline;
+        text-transform: uppercase;
+        margin-top:0;
+        margin-bottom:25px;
+        }
+        
+        .accordion-title {
+        letter-spacing: 0.03em;
+        font-weight: 700;
+        font-size: 25px;
+        line-height: 35px;
+        color: #000000;
+        }
+        
+        {% if section.settings.custom_section_settings_width %}
+        .accordion--{{ section.id }}.page-width {
+          max-width: {{ section.settings.custom_width }}px;
+          margin:auto;
+        }
+        {% endif %}
+        
+
+      .faq_side_bar p {
+        cursor: pointer;
+      }
+        
+      </style>
+  
+
+        <script>
+          window.onload = function () {
+          document.getElementById("click").click(); };
+
+  // Get the button
+  let mybutton = document.getElementById("myBtn");
+  
+  // When the user scrolls down 20px from the top of the document, show the button
+  window.onscroll = function() {scrollFunction()};
+  
+  function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+      mybutton.style.display = "block";
+    } else {
+      mybutton.style.display = "none";
+    }
+  }
+  
+  // When the user clicks on the button, scroll to the top of the document
+  function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+  </script>
+        
+           
+        {% schema %}
+        {
+          "name": "Template FAQ ",
+          "settings": [
+          {
+            "type": "header",
+            "content": "Quick Link Main Title"
+          },
+          {
+            "type": "text",
+            "id": "quick_links_title",
+            "label": "Quick Links Title"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 1"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_1",
+            "label": "Quick Link 1"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_1_anchor",
+            "label": "Quick Link 1 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 2"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_2",
+            "label": "Quick Link 2"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_2_anchor",
+            "label": "Quick Link 2 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 3"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_3",
+            "label": "Quick Link 3"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_3_anchor",
+            "label": "Quick Link 3 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 4"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_4",
+            "label": "Quick Link 4"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_4_anchor",
+            "label": "Quick Link 4 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 5"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_5",
+            "label": "Quick Link 5"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_5_anchor",
+            "label": "Quick Link 5 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 6"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_6",
+            "label": "Quick Link 6"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_6_anchor",
+            "label": "Quick Link 6 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 7"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_7",
+            "label": "Quick Link 7"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_7_anchor",
+            "label": "Quick Link 7 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 8"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_8",
+            "label": "Quick Link 8"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_8_anchor",
+            "label": "Quick Link 8 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 9"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_9",
+            "label": "Quick Link 9"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_9_anchor",
+            "label": "Quick Link 9 Anchor"
+          },
+          {
+            "type": "header",
+            "content": "Quick Link 10"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_10",
+            "label": "Quick Link 10"
+          },
+          {
+            "type": "text",
+            "id": "quick_link_10_anchor",
+            "label": "Quick Link 10 Anchor"
+          }
+
+          ],
+          "presets": [
+            {
+              "category": "Custom",
+              "name": "Template FAQ",
+              "settings": {}
+            }
+          ],
+          "blocks": [
+            {
+              "type": "select",
+              "name": "Faq Section",
+              "settings": [
+                {
+                  "type": "text",
+                  "id": "title-top",
+                  "label": "Title"
+                },
+                {
+                  "type": "text",
+                  "id": "anchor",
+                  "label": "Anchor Link",
+                  "info": "Has to match quick link anchor text to work"
+                },
+                {
+                  "type": "text",
+                  "id": "title",
+                  "label": "Question",
+                  "default": "Question"
+                },
+                {
+                  "type": "richtext",
+                  "id": "answer",
+                  "label": "Answer"
+                },
+                {
+                  "type": "textarea",
+                  "id": "answer_html",
+                  "label": "Answer HTML",
+                  "info": "Answer using html"
+                }
+              ]
+            }
+          ]
+        }
+        {% endschema %}

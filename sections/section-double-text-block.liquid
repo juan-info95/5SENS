@@ -1,0 +1,232 @@
+<div class="section-space text-center">
+    <div class="douvle-text-block{{ section.id }} page-width">
+        <div class="flex justify-between relative">
+            {% for block in section.blocks %}
+            {% case block.type %}
+            {% when 'slider-left' %}
+                <div class="double-text-image-wrap--{{ block.id }} relative col-50-stacked double-text-bg">
+                    <div class="double-text-image-inner-wrap text">
+                    <div class="double-text-image-inner text-center">
+                        {% if block.settings.url != blank %}<a target="_blank" href="{{ block.settings.url }}">{% endif %}
+                        <img class="m-auto" src="{{block.settings.image_left | img_url: 'original' }}">
+                        {% if block.settings.url != blank %}</a>{% endif %}
+                        <h3 class="m-0 mb-25 mt-50">{{ block.settings.title }}</h3>
+                        <p>{{ block.settings.paragraph }}</p>
+                    </div>
+                </div>
+                </div>
+
+                {% when 'slider-right' %}
+                <div class="double-text-image-wrap--{{ block.id }} relative col-50-stacked double-text-bg right">
+                    <div class="double-text-image-inner-wrap">
+                    <div class="double-text-image-inner text-center">
+                        {% if block.settings.url != blank %}<a target="_blank" href="{{ block.settings.url }}">{% endif %}
+                        <img class="m-auto" src="{{block.settings.image_right | img_url: 'original' }}">
+                        {% if block.settings.url != blank %}</a>{% endif %}
+                        <h3 class="m-0 mb-25 mt-50">{{ block.settings.title }}</h3>
+                        <p>{{ block.settings.paragraph }}</p>
+                    </div>
+                    </div>
+                </div>
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+    
+    <style>
+
+              /* Sustainability Page CHeat*/
+
+              .giving-back.content-pt-pb {
+            padding:0!important;
+        }
+
+        .right {
+            margin-left:5px;
+        }
+
+        .double-text-bg {
+            background: #DFC8B7;
+        }
+
+        .douvle-text-block{{ section.id }} .col-50-stacked {
+            max-width:554px;
+        }
+
+    {% if section.settings.custom_section_settings_width %}
+      
+      .douvle-text-block{{ section.id }}.page-width {
+        max-width: {{section.settings.custom_width}}px!important;
+      }
+      
+      {% endif %}
+
+      @media (max-width:768px) {
+        .douvle-text-block{{ section.id }} .flex {
+            flex-wrap:wrap;
+            justify-content:center;
+        }
+        
+        .right {
+            margin-left:0px;
+            margin-top:50px;
+        }
+      }
+
+
+@media (max-width:600px) {
+        .double-text-image-inner-wrap {
+        padding-left: 20px!important;
+        padding-right: 20px!important;
+    }
+
+}
+
+    
+    @media (max-width:400px) {
+      .douvle-text-block{{ section.id }}.page-width {
+        padding-left:15px;
+        padding-right:15px;
+      }
+    
+      .douvle-text-block{{ section.id }} img {
+        object-fit: cover;
+    }
+    }
+
+    .double-text-image-inner-wrap {
+        padding: 58px 10px;
+        align-self: center;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        max-width: 530px;
+        margin:auto;
+        height:100%;
+    }
+
+    .double-text-image-inner-wrap.text {
+        max-width:480px;
+    }
+
+    .double-text-image-inner h3 {
+        font-size: 25px;
+        line-height: 35px;
+        letter-spacing: 0.03em;
+        color: #000000;
+    }
+
+    .double-text-image-inner p {
+        font-family: source-sans-3,sans-serif!important;
+        color: #000000;
+        letter-spacing: 0.03em;
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+
+    
+    </style>
+    
+    {% schema %}
+            {
+            "name": "Double Text Block",
+            "max_blocks": 2,
+            "settings": [
+            {
+                "type": "checkbox",
+                "id": "full_width",
+                "label": "Full Width?",
+                "info": "Choose if section is full width or confined within the page width settings.",
+                "default": false
+              },
+              {
+                "type": "header",
+                "content": "Override Global Page Width Settings",
+                "info": "Custom Settings for this section only"
+              },
+              {
+                "type": "checkbox",
+                "id": "custom_section_settings_width",
+                "label": "Custom Width",
+                "info": "Turn On",
+                "default": true
+              },
+              {
+                "type": "range",
+                "id": "custom_width",
+                "min": 960,
+                "max": 1920,
+                "step": 10,
+                "unit": "px",
+                "label": "Custom Width",
+                "default": 1310
+              }
+       ],
+        "blocks": [
+              {
+                  "type": "slider-left",
+                  "name": "Left Block",
+                  "settings": [
+                  {
+                    "id": "title",
+                    "type": "text",
+                    "label" :"Title",
+                    "default": "For Our Community"
+                },
+                {
+                    "id": "paragraph",
+                    "type": "textarea",
+                    "label" :"Paragraph",
+                    "default": "We know that every day is not a good day filled with a good mood and only good moments. That’s why we partnered with Bring Change to Mind to end the stigma and discrimination surrounding mental illness. We believe communication can end the stigma around mental health and save lives. These conversations should start early. That’s why we are supporting Bring Change to Mind’s High School Program which gives teens a platform to share their voices and raise awareness around mental health. Our goal is to empower students to educate one another, and their communities, and to create a culture of peer support within their schools. Together, we’ll fight the stigma around mental illness."
+                },
+                {
+                    "id": "image_left",
+                    "type": "image_picker",
+                    "label" :"Image"
+                },
+                {
+                    "id": "url",
+                    "type": "url",
+                    "label" :"URL for image"
+                }
+            ]
+          },
+          {
+            "type": "slider-right",
+            "name": "Right Block",
+            "limit": 1,
+            "settings": [
+            {
+                "id": "title",
+                "type": "text",
+                "label" :"Title",
+                "default": "For Our Planet"
+            },
+            {
+                "id": "paragraph",
+                "type": "textarea",
+                "label" :"Paragraph",
+                "default": "We are also proud to support Oceanic Society and their efforts for global ocean cleanup. Plastic pollution is a grave threat to ocean health worldwide. Plastic production is skyrocketing coupled with global ineffective recycling and poor waste management and the impact is between 4 and 12 million metric tons of plastic enter the ocean each year - enough to cover every foot of coastline on the planet! Plastic pollution impacts sea turtles, whales, seabirds, fish, coral reefs, and countless other marine species and habitats in the ocean. It is estimated that more than half of the world’s sea turtles and nearly every seabird on Earth have eaten plastic in their lifetimes. Also, plastic pollution also mars otherwise beautiful beaches, coastlines and snorkels and dive sites worldwide. We believe that everyone has a role to play in solving the ocean plastic pollution crisis. We are working with Oceanic Society to engage people worldwide in taking concrete steps to reduce ocean plastic pollution."
+            },
+            {
+                "id": "image_right",
+                "type": "image_picker",
+                "label" :"Image"
+            },
+            {
+                "id": "url",
+                "type": "url",
+                "label" :"URL for image"
+            }
+             ]
+        }
+        ],
+        "presets": [
+            {
+               "name": "Double Text Block"
+            }
+        ]
+    }
+    {% endschema %}

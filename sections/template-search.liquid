@@ -1,0 +1,274 @@
+{% paginate search.results by 12 %}
+<div class="page-width search--template--wraper">
+    <h1 class="text-center">Search Results</h1>
+
+    <div class="flex justify-center items center w-full">
+        <form action="{{ routes.search_url }}" method="get" class="m-auto mw-768 border-1">
+            <div class="relative">
+            <input type="search" name="q" placeholder="Search again.." value="{{ seatch.terms | escape }}" class="p-10 w-full">
+
+            <button type="submit" class="absolute top-7-5- right-5">
+                {% render 'icon-search' %}
+              </button>
+            </div>
+        </form>
+    </div>
+    {% if search.performed %}
+            {% if search.results.size > 0 %}
+            <p class="text-center">{{ search.results.size }} results for the search term "{{ search.terms | escape }}".</p>
+            <div class="flex flex-wrap {{ section.settings.justify_content }} items-center">
+            {% for item in search.results %}
+                {% case item.object_type %}
+                {% when 'product' %}
+                <div class="mt-50 {{ section.settings.card_width }} product_card {% if section.settings.card_m_auto %}m-auto-important{% endif %}"
+                style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                    {% render 'product-card', product: item %}
+                    </div>
+                {% else %}
+                    
+            {% endcase %}
+            {% endfor %}
+        </div>
+
+            {% else %}
+                <div class="text-center">
+                    <p>No results found the search term: {{ search.terms | escape }}. Try to use a different keyword </p>
+                </div>
+        {% endif %}
+    {% endif %}
+
+        <div class="pagination">
+            {% render 'pagination', pagination: paginate %}
+        </div>
+    {% endpaginate %}
+</div>
+
+<style>
+
+@media (max-width:768px) {
+
+{% if section.settings.title_custom %}
+  
+.search--template--wraper h1 {
+      font-size: {{section.settings.title_mobile_size}}px!important;
+    }
+
+{% endif %}
+
+.search--template--wraper .product_card_wrapper {
+  justify-content:{{ section.settings.justify_content_mobile }};
+  {% if section.settings.card_width_mobile %}
+  width:100%;
+  {% endif %}
+}
+
+.search--template--wraper .product_card {
+    padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+    padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+    {% if section.settings.card_width_mobile %}
+    width:100%;
+    {% endif %}
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+    "name": "Search Template",
+   "settings": [
+       {
+        "type": "select",
+        "id": "justify_content",
+        "label": "Justify Cards Desktop",
+        "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+        "options": [
+        {
+            "value": "justify-start",
+            "label": "Start"
+        },
+        {
+            "value": "justify-center",
+            "label": "Center"
+        },
+        {
+            "value": "justify-between",
+            "label": "Spaced Between"
+        },
+        {
+            "value": "justify-end",
+            "label": "End"
+        }
+        ],
+        "default": "justify-center"
+      },
+      {
+        "id": "card_m_auto",
+        "type": "checkbox",
+        "label" :"Turn on margin:auto",
+        "default": true,
+        "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes. Will override any margins set in the global theme settings for product cards."
+      },
+      {
+        "type": "select",
+        "id": "justify_content_mobile",
+        "label": "Justify Cards Mobile",
+        "info": "(Max 768px)",
+        "options": [
+        {
+            "value": "flex-start",
+            "label": "Start"
+        },
+        {
+            "value": "center",
+            "label": "Center"
+        },
+        {
+            "value": "space-between",
+            "label": "Spaced Between"
+        },
+        {
+            "value": "flex-end",
+            "label": "End"
+        }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "select",
+        "id": "card_width",
+        "label": "Card Width Desktop",
+        "info": "(769px+)",
+        "options": [
+        {
+            "value": "col-20",
+            "label": "20%"
+        },
+        {
+            "value": "col-25",
+            "label": "25%"
+        },
+        {
+            "value": "col-30",
+            "label": "30%"
+        },
+        {
+            "value": "col-50",
+            "label": "50%"
+        }
+        ],
+        "default": "col-30"
+      },
+      {
+        "type": "header",
+        "content": "Card Padding Desktop"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_left",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Padding",
+        "default": 5,
+        "info": "(769px+)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_right",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Padding",
+        "default": 5,
+        "info": "(769px+)"
+      },
+      {
+        "type": "header",
+        "content": "Card Padding Mobile"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_left_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Left Padding",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "type": "range",
+        "id": "card_padding_right_mobile",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Right Padding",
+        "default": 0,
+        "info": "(Max 768px)"
+      },
+      {
+        "id": "card_width_mobile",
+        "type": "checkbox",
+        "label" :"Full Width Card for Mobile",
+        "default": false,
+        "info": "Override default theme settings of 50%. (Max 768px)."
+      },
+      {
+        "type": "header",
+        "content": "Title"
+      },
+      {
+        "id": "title_custom",
+        "type": "checkbox",
+        "label" :"Add Custom Settings",
+        "default": false,
+        "info": "Override settings applied in main 'Theme Settings' area, change below."
+      },
+      {
+        "id": "title_color",
+        "type": "color",
+        "label" :"Color",
+        "default": "#1c1c1c"
+      },
+      {
+        "type": "range",
+        "id": "title_size",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size Desktop",
+        "default": 42,
+        "info": "(1025px+)"
+      },
+      {
+        "type": "range",
+        "id": "title_mobile_size",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "label": "Font Size Mobile",
+        "default": 24,
+        "info": "(Max 600px)"
+      },
+      {
+        "type": "range",
+        "id": "title_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "unit": "px",
+        "label": "Font Weight",
+        "default": 300,
+        "info": "Universal on all devices"
+      }
+   ]
+}
+{% endschema %}

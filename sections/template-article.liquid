@@ -1,0 +1,240 @@
+<article class="page-width">
+    <div class="w-full {{ section.settings.breadcrumbs_alignment }}">
+        <a href="{{ blog.url }}">< Back to {{ blog.title }}</a>
+    </div>
+    {% for block in section.blocks %}
+    {% case block.type %}
+        {% when 'article_title' %}
+        <div class="flex items-center flex-wrap direction-column">
+            <h1 class="w-full {{ block.settings.title_alignment }}">{{ article.title }}</h1> 
+        </div>
+            
+        {% when 'article_author' %}
+        <div class="flex items-center flex-wrap direction-column">
+                <p class="w-full m-0 {{ block.settings.author_alignment }}">By {{ article.author }}</p>   
+        </div>
+            
+        {% when 'article_published_date' %}
+        <div class="flex items-center flex-wrap direction-column">
+                <time class="w-full {{ block.settings.date_alignment }}" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>
+        </div>
+
+        {% when 'featured_image' %}
+        <div class="w-full m-y-20 flex {{ block.settings.image_alignment }}">
+            {% if article.image != blank %}
+            <img class="{{ block.settings.image_width }}" src="{{ article.image | img_url: 'large' }}" loading="lazy" alt="{{ article.image.alt }}" width="{{ article.image.width }}" height="{{ article.image.height }}"{% if lazy_loading %}loading="lazy"{% endif %}>
+            {% else %}
+                {% assign placeholder_image = 'lifestyle-2' %}
+                {{ placeholder_image | placeholder_svg_tag: 'w-full'}}
+            {% endif %}
+        </div>
+            
+        {% when 'article_content' %}
+            <div class="articleContent {{ block.settings.content_alignment }}">{{ article.content }}</div>
+            
+    {% endcase %}
+{% endfor %}
+
+
+</article>
+
+
+{% schema %}
+{
+    "name": "Article Template",
+    "settings": [
+        {
+        "type": "header",
+        "content": "Lazy Loading"
+      },
+      {
+        "id": "lazy_loading",
+        "type": "checkbox",
+        "label" :"Turn On",
+        "default": false,
+        "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+      },
+      {
+         "type": "select",
+         "id": "breadcrumbs_alignment",
+         "label": "Back To Blog Alignment",
+         "options": [
+         {
+             "value": "text-left",
+             "label": "Left"
+         },
+         {
+             "value": "text-center",
+             "label": "Center"
+         },
+         {
+             "value": "text-right",
+             "label": "Right"
+         }
+         ],
+         "default": "text-center"
+         }
+    ],
+    "blocks": [
+        {
+           "type": "article_title",
+           "name": "Title",
+           "limit": 1,
+          "settings": [
+          {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title Alignment",
+            "options": [
+            {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+      }
+          ]
+        },
+        {
+            "type": "article_author",
+            "name": "Author",
+            "limit": 1,
+            "settings": [
+            {
+              "type": "select",
+              "id": "author_alignment",
+              "label": "Author Alignment",
+              "options": [
+              {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+      }
+            ]
+        },
+        {
+            "type": "article_published_date",
+            "name": "Published Date",
+            "limit": 1,
+            "settings": [
+            {
+              "type": "select",
+              "id": "date_alignment",
+              "label": "Date Alignment",
+              "options": [
+              {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+      }
+            ]
+        },
+        {
+            "type": "featured_image",
+            "name": "Featured Image",
+            "limit": 1,
+            "settings": [
+            {
+              "type": "select",
+              "id": "image_alignment",
+              "label": "Image Alignment",
+              "options": [
+              {
+                "value": "justify-start",
+                "label": "Left"
+            },
+            {
+                "value": "justify-center",
+                "label": "Center"
+            },
+            {
+                "value": "justify-end",
+                "label": "Right"
+            }
+            ],
+            "default": "justify-center"
+      },
+        {
+            "type": "select",
+            "id": "image_width",
+            "label": "Image Width",
+            "options": [
+            {
+                "value": "w-25",
+                "label": "25%"
+            },
+            {
+                "value": "w-50",
+                "label": "50%"
+            },
+            {
+                "value": "w-75",
+                "label": "75%"
+            },
+            {
+                "value": "w-full",
+                "label": "100%"
+            }
+            ],
+            "default": "w-full"
+      }
+            ]
+        },
+        {
+            "type": "article_content",
+            "name": "Article Content",
+            "limit": 1,
+            "settings": [
+            {
+              "type": "select",
+              "id": "content_alignment",
+              "label": "Content Alignment",
+              "options": [
+              {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-left"
+      }
+            ]
+        }
+    ]
+}
+{% endschema %}

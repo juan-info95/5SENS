@@ -1,0 +1,335 @@
+{% assign count = 0 %}
+<div class="section-space sustainability-wrapper">
+  <div class="loopTitle w-full text-center"> 
+    <h2 class="{{ section.settings.title_alignment_main }}">{{ section.settings.title }}</h2>
+    <p>To us, talking sustainability and doing sustainability are very different.</p>
+    <small>That's why we're making sure to outline our practices from the get-go, with a clear emphasis on specific steps towards our cleaner, greener, better smelling future. No: wishy-washy greenwashing. Yes: full accountability, always.</small>
+
+    </div>
+    <div class="buildingBlocksInner">
+
+        <img src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/bottle.png?v=1661772933">
+        
+        {% for block in section.blocks %} 
+        {% assign count = count | plus: 1 %}
+        <div class="text-left block block-{{ count }}">
+        <h4 class="text-left m-0 block-title">{{ block.settings.title }}</h4>
+        {{ block.settings.paragraph }}
+        </div>
+        {% endfor %}
+        
+    </div>
+
+
+    <div class="buildingBlocksMobile">
+
+        <img src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/bottle.png?v=1661772933">
+        
+        {% for block in section.blocks %} 
+        {% assign count = count | plus: 1 %}
+        <div class="text-left">
+        <h4 class="text-left m-0 block-title">{{ block.settings.title }}</h4>
+        {{ block.settings.paragraph }}
+        </div>
+        {% endfor %}
+        
+    </div>
+</div>
+
+<style>
+
+.content-pt-pb {
+  padding:0!important;
+}
+
+.sustainability-wrapper {
+        background-image: url(https://cdn.shopify.com/s/files/1/0551/4025/3809/files/sustain_bg.jpg?v=1662027087);
+        background-position:center;
+        background-size:cover;
+        background-repeat:no-repeat;
+    }
+
+    .loopTitle h2 {
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #DFC8B7;
+        font-weight: 450;
+        font-size: 45px;
+        line-height: 55px;
+        margin:0;
+        margin-bottom:25px;
+    }
+
+    .loopTitle p {
+        font-weight: 400;
+        font-size: 25px;
+        line-height: 30px;
+        letter-spacing: 0.03em;
+        color: #DFC8B7;
+        margin:0;
+        margin-bottom:15px;
+    }
+
+    .loopTitle small {
+        margin:0;
+        font-family: source-sans-3, sans-serif!important;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 15px;
+        letter-spacing: 0.03em;
+        color: #DFC8B7;
+    }
+
+    .sustainability-wrapper .loopTitle {
+        max-width:565px;
+        margin:auto;
+        margin-bottom:65px;
+    }
+
+  
+  .buildingBlocksInner {
+    position:relative;
+    max-width: 1040px;
+    height:650px;
+    margin:auto;
+    display:flex;
+    align-items:flex-start;
+    justify-content: center;
+  }
+
+  .buildingBlocksInner img {
+    width: 240px;
+    z-index: 9;
+  }
+  
+  .block {
+    position:absolute;
+  }
+
+  .block-title {
+    letter-spacing: 0.03em;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 30px;
+    color: #DFC8B7;
+    padding-bottom:15px;
+    border-bottom: 1px solid #DFC8B7;
+    margin-bottom:25px;
+  }
+
+  .block p, .block li {
+    font-family: source-sans-3, sans-serif!important;
+    letter-spacing: 0.03em;
+    font-weight: 400!important;
+    font-size: 14px;
+    line-height: 18px;
+    color: #DFC8B7;
+    margin-bottom:15px;
+  }
+
+  .block ul {
+    padding-left:15px;
+  }
+  
+  .block-1 {
+    left:90px;
+    top:0px;
+    width:100%;
+    max-width:388px;
+  }
+
+  .block-1 p, .block-1 li {
+    width:247px;
+  }
+  
+  .block-2 {
+    right: -60px;
+    top: 0px;
+    width:100%;
+    max-width:466px;
+    text-align:right!important;
+  }
+
+  .block-2 h4 {
+    text-align:right!important;
+  }
+
+  .block-2 p {
+    width: 340px;
+    margin-left:auto;
+  }
+
+  .block-2 ul {
+    width: 340px;
+    margin-left:auto;
+    direction: rtl;
+    padding-right: 15px;
+    padding-left: 0;
+  }
+  
+  .block-3 {
+    bottom: -60px;
+    left: 5px;
+    width:100%;
+    max-width:540px;
+  }
+
+  .block-3 p {
+    width:340px;
+  }
+
+  .block-4 {
+    right: -60px;
+    bottom: 100px;
+    width:100%;
+    max-width:466px;
+    text-align:right!important;
+  }
+
+  
+  .block-4 h4 {
+    text-align:right!important;
+  }
+
+  .block-4 ul {
+    width: 340px;
+    margin-left:auto;
+    direction: rtl;
+    padding-right: 15px;
+    padding-left: 0;
+  }
+
+  .block-full {
+    width:100%!important;
+  }
+
+
+  .buildingBlocksMobile {
+        display:none;
+        }
+
+        
+.buildingBlocksMobile p, .buildingBlocksMobile li {
+    letter-spacing: 0.03em;
+    font-style: normal;
+    font-weight: 400!important;
+    font-size: 12px;
+    line-height: 15px;
+    color: #DFC8B7;
+    font-family: source-sans-3, sans-serif!important;
+  }
+  
+    @media (max-width: 768px) {
+
+        .sustainability-wrapper {
+        background-image: url(https://cdn.shopify.com/s/files/1/0551/4025/3809/files/mobiel_sustain.jpg?v=1662027215);
+        background-position: top center;
+    }
+
+        .loopTitle h2 {
+            font-size: 30px;
+            line-height: 35px;
+        }
+
+        .loopTitle p {
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+
+        .loopTitle small {
+            font-size: 12px;
+            line-height: 15px;
+        }
+
+
+        .block-title {
+            font-size: 18px;
+            line-height: 22px;
+            padding-bottom:10px;
+        }
+        
+      
+       .buildingBlocksInner {
+        display:none;
+        }
+
+        .buildingBlocksMobile {
+        display:block;
+        padding-left:40px;
+        padding-right:40px;
+        }
+
+        .buildingBlocksMobile img {
+        margin:auto;
+        margin-bottom:35px;
+        }
+      
+      
+    }
+  
+
+  
+</style>     
+
+{% schema %}
+{
+    "name": "Sustainability",
+    "settings": [
+        {
+        "type": "text",
+        "id": "title",
+        "default": "TItle",
+        "label": "Key Ingreidents"
+        },
+          {
+            "type": "select",
+            "id": "title_alignment_main",
+            "label": "Title Alignment",
+            "options": [
+            {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+            },
+			{
+              "type": "header",
+              "content": "Override Global Page Settings",
+              "info": "Custom Settings for this section only"
+            }
+    ],
+    "blocks": [
+      {
+        "type": "select",
+        "name": "Block",
+        "settings": [
+			{
+            "id": "title",
+            "type": "text",
+            "label": "Title"
+          },
+			{
+            "id": "paragraph",
+            "type": "textarea",
+            "label": "Paragraph"
+          }
+        ]
+      }
+    ],
+    "presets": [
+        {
+           "name": "Sustainability"
+        }
+    ]
+}
+{% endschema %}

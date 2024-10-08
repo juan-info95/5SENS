@@ -1,0 +1,47 @@
+{{ 'cart-notification.min.css' | asset_url | stylesheet_tag }}
+<noscript>{{ 'cart-notification.min.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="cart-notification hidden">
+    <div class="cart-notification__wrapper">
+        <div class="cart-notification__overlay"></div>
+        <div class="cart-notification__body">
+            <button class="cart-notification__close" role="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.6 20L4 18.4L10.4 12L4 5.6L5.6 4L12 10.4L18.4 4L20 5.6L13.6 12L20 18.4L18.4 20L12 13.6L5.6 20Z" fill="black"/>
+                </svg>                   
+            </button>
+            <div class="cart-notification__body--container">
+                <div class="cart-notification__heading">
+                    <h2 class="cart-notification__title">Added to Cart</h2>
+                    <div class="cart-notification__subtitle">
+                        <h3 class="cart-notification__product-title">Product Title</h3>
+                        <span>has been added to your cart!</span>
+                    </div>
+                </div>
+                <div class="cart-notification__variants">
+                    <span>Variant</span>
+                </div>
+                <div class="cart-notification__actions">
+                    <button class="cart-notification__keep-shopping" role="button">Keep Shopping</button>
+                    <button class="cart-notification__view-cart" role="button">View Cart</button>
+                </div>
+                <div class="cart-notification__recommendations">
+                    <h4 class="cart-notification__recommendations--title">Fragances for every mood</h4>
+                    <ul class="cart-notification__recommendations--list" role="list">
+                        {% assign collection = collections['cart-notification'] %}
+                        {% for product in collection.products %}
+                            <li 
+                                class="cart-notification__recommendations--item"
+                                id="recommendation-item__{{ product.id }}"
+                            >
+                                {% render 'recommendation-product-card', product: product %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ 'cart-notification.min.js' | asset_url | script_tag }}

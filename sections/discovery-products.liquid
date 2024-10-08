@@ -1,0 +1,202 @@
+<style>
+  @import url("{{ 'giveway.min.css' | asset_url }}");
+  #content--wrapper {
+    margin-top: 55px;
+    margin-bottom: 0;
+  }
+
+  #discovery-products-{{ section.id }} {
+    {% unless section.settings.background == blank %}
+      background-image: url("{{ section.settings.background | image_url }}");
+      background-repeat: no-repeat;
+      background-size: cover;
+    {% endunless %}
+  }
+</style>
+
+<div id="discovery-products-{{ section.id }}" class="discovery-products">
+  <div class="discovery-products__wrapper">
+    {% unless section.settings.logo == blank %}
+      <div class="discovery-products__logo">
+        <img
+          src="{{ section.settings.logo | image_url }}"
+          width="{{ section.settings.logo.width }}"
+          height="{{ section.settings.logo.height }}"
+          loading="lazy" />
+      </div>
+    {% endunless %}
+
+    <div class="discovery-products__head">
+      {% unless section.settings.title == blank %}
+        <h2 class="discovery-products__head-title">{{ section.settings.title }}</h2>
+      {% endunless %}
+      {% unless section.settings.subtitle == blank %}
+        <h2 class="discovery-products__head-subtitle">{{ section.settings.subtitle }}</h2>
+      {% endunless %}
+    </div>
+
+    <div class="discovery-products__row">
+      
+      <div class="discovery-products__content">
+        {% unless section.settings.subhead == blank %}
+          <h2  class="discovery-products__subheading">
+            {{ section.settings.subhead }}
+          </h2>
+        {% endunless %}
+        {% unless section.settings.head == blank %}
+          <h1 class="discovery-products__heading">
+            {{ section.settings.head }}
+          </h1>
+        {% endunless %}
+        {% unless section.settings.description == blank %}
+          <div class="discovery-products__description">
+            {{ section.settings.description }}
+          </div>
+        {% endunless %}
+      </div>
+
+      <div class="discovery-products__blocks">
+        {% for block in section.blocks %}
+          {% render "product-cart-inline", block: block, index: forloop.index %}
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Discovery products",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background",
+      "label": "Background page"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo site"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title",
+      "default": "A SENSational $650 giveaway!"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "subtitle",
+      "default": "10 winners get lucky"
+    },
+    {
+      "type": "text",
+      "id": "subhead",
+      "label": "Subhead",
+      "default": "Fragrance AS"
+    },
+    {
+      "type": "text",
+      "id": "head",
+      "label": "Head",
+      "default": "Dynamic AS You are"
+    }, 
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Enter to win your pick of a long-lasting, clean fragrance that captures your ever-changing energy."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "number",
+          "id": "order",
+          "label": "Order",
+          "default": 0
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Short Description"
+        },
+        {
+          "type": "radio",
+          "id": "flip-arrow",
+          "label": "Flip arrow indicator",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "revert",
+              "label": "Revert"
+            },
+            {
+              "value": "distinct",
+              "label": "Distinct"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "id": "position-image",
+          "label": "Position image",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "id": "position-image-mobile",
+          "label": "Position image mobile",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "id": "position_horizontal",
+          "label": "Position horizontal",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "position_vertical",
+          "label": "Position vertical",
+          "default": 0
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

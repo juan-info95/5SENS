@@ -1,0 +1,77 @@
+<div class="page-width" >
+
+    <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'login' }" id="tab_wrapper">
+        <!-- The tabs navigation -->
+        <nav class="loginNav w-full customerForms flex justify-between align-center border-bottom-only-1">
+          <a :class="{ 'active border-top-only-1 border-right-only-1 border-left-only-1 p-15 mb-neg-1': tab === 'login' }" @click.prevent="tab = 'login'; window.location.hash = 'login'" href="#">Login</a>
+          <a :class="{ 'active border-top-only-1 border-right-only-1 border-left-only-1 p-15 mb-neg-1': tab === 'register' }" @click.prevent="tab = 'register'; window.location.hash = 'register'" href="#">Register</a>
+        </nav>
+      
+        <div class="customerForms mt25 bg-white p-25-50 bg-white border-right-only-1 border-left-only-1 shadow-lg">
+        <!-- The tabs content -->
+        <div x-show="tab === 'login'">
+            
+            
+            <div x-data="{ isPassword: false, isLogin: true }">
+                <div x-show="isLogin">    
+                    <h1 class="text-center w-full mt-0">Sign in</h1>
+                {% render 'login-form' %}
+                    <p @click="isPassword = !isPassword, isLogin =!isLogin" class="pointer">Forgot your password?</p> 
+                    
+                    {% if shop.checkout.guest_login %}
+                    <hr class="mt-50">
+                        <p class="text-center">Or</p>
+                        
+                        {% form 'guest_login' %}
+
+                        <button type="submit" class="button relative w-full mt-20">Continue as Guest</button>
+                        {% endform %}
+                    {% endif %}
+                </div>
+                
+                <div x-show="isPassword">
+                    {% render 'forgot-password' %}
+                    <p class="pointer" @click="isPassword = !isPassword, isLogin =!isLogin">Back</p>
+                    </div>  
+                </div>
+            </div>
+        
+        <div x-show="tab === 'register'">
+           
+            <h1 class="text-center w-full mt-0">Create your account</h1>
+            {% render 'register-form' %}
+
+         </div>
+
+        </div>
+
+      </div>
+
+</div>
+
+<style>
+.customerForms {
+    width: 100%;
+    max-width: 768px;
+    margin:auto;
+}
+
+.loginNav a {
+    width:50%;
+    padding:15px;
+    background:#fff;
+    text-align:center;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+
+    .customerForms {
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+

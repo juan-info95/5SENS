@@ -1,0 +1,101 @@
+{% if cart.item_count > 0 %}
+<div class="page-width">
+  
+    <div class="flex direction column m-10-auto items-end justify-between">
+        <h1 class="m-0">Your Cart</h1>
+        {% comment %}
+        <a href="{{ routes.all_products_collection_url }}" class="link-text">Continue Shopping</a>
+        {% endcomment %}
+    </div>
+
+    <form action="{{ routes.cart_url }}" method="post" >
+        <div class="my-cart relative" data-ajax-cart-section>          
+          <div class="flex direction-column items-between-y">
+          {% for item in cart.items %}
+            <div class="my-cart__item mt-20 border-bottom-only-1 pb-20">
+              <div class="slideCartRemove flex align-center justify-between">
+                <a href="{{ item.url }}"><p class="mt-0 pr-15">{{ item.title }}</p></a>
+                <a data-ajax-cart-request-button href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0">Remove</a>
+              </div>
+              
+              <div class="flex justify-between">
+      
+                <div class="slide-cart-image">
+                  <img src="{{ item.image | img_url: '150x' }}" width="150px" height="auto" alt="{{ item.title.alt | escape }}" loading="lazy">
+                  <div>Price: {{ item.final_price | money }}</div>
+                </div> 
+                <div class="cart-info flex direction-column items-between-y items-end">
+      
+                  <div class="qty-button-wrap-slide w-full border-1 flex items-center justify-between">
+                    <a data-ajax-cart-request-button class="minus underline-0 flex justify-center items-end"
+                      href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}">
+                      -
+                    </a>
+                    <input data-ajax-cart-quantity-input="{{ forloop.index }}" value="{{ item.quantity }}" name="updates[]" id="updates_{{ forloop.index }}"/>
+                    <a data-ajax-cart-request-button class="plus underline-0 flex justify-center items-end"
+                      href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}">
+                      +
+                    </a>
+                  </div>
+      
+                  <div class="slideCartTotal">
+                    <div>Total: <strong>{{ item.final_line_price | money }}</strong></div>
+                  </div>
+
+                  </div>
+                </div>
+                <div data-ajax-cart-messages="{{ item.key }}"></div>
+              </div>
+          {% endfor %}
+        </div>
+        
+        <div class="flex direction flex-wrap column items-end justify-between mt-50">
+            <div class="w-full col-47">
+              {% if section.settings.cart_notes %}
+                <div class="flex direction-column items-start">
+                    <label for="cart_notes">Cart Notes</label>
+                    <textarea name="note" id="cart_notes" cols="10" rows="10" class="w-full border-1"></textarea>
+                </div>
+                {% endif %}
+            </div>
+            <div class="w-full col-47 mt-25">
+                    <button class="button w-full text-center" type="submit" name="checkout">Checkout — {{ cart.total_price | money_with_currency }}</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+</div>
+
+{% else %}
+
+<div class="page-width flex justify-center items center">
+    <div class="text-center">
+        <h1>Your Cart</h1>
+        <p>There are no items here</p>
+        <a href="{{ routes.all_products_collection_url }}"><button class="button">{{section.settings.title}}</button></a>
+    </div>
+</div>
+
+{% endif %}
+
+{% schema %}
+{
+    "name": "Cart Template",
+    "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Empty Cart Button Text",
+          "default": "Continue Shopping",
+          "info": "Returns the user back to the collections/all page"
+        },
+        {
+          "id": "cart_notes",
+          "type": "checkbox",
+          "label" :"Turn on Cart Notes",
+          "default": false
+        }
+    ]
+}
+{% endschema %}

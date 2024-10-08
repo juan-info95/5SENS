@@ -1,0 +1,126 @@
+<div class="template-page--{{section.id}} template-page {% if section.settings.full_width == true %}w-full-padding{% else %}page-width{% endif %}">
+  {% if section.settings.turn_on_title %}
+      <h1 class="{{ section.settings.title_alignment }}">{{ page.title }}</h1>
+  {% endif %}
+{% if section.settings.turn_on_page_content %}
+  {{ page.content}}
+{% endif %}
+</div>
+
+{% if section.settings.turn_off_padding_top or section.settings.turn_off_padding_bottom  %}
+<style>
+
+{% if section.settings.turn_off_padding_top or section.settings.turn_off_padding_bottom  %}
+.content-pt-pb {
+  {% if section.settings.turn_off_padding_top %}padding-top: 0px!important;{% endif %}
+  {% if section.settings.turn_off_padding_bottom %}padding-bottom: 0px!important;{% endif %}
+}
+{% endif %}
+
+</style>
+{% endif %}
+
+{% if section.settings.custom_section_settings_width %}
+<style>
+.template-page--{{section.id}}.page-width {
+   max-width: {{section.settings.custom_width}}px!important;
+   margin:auto;
+ }
+ 
+ .template-page h1, .template-page h2, .template-page h3, .template-page h4, .template-page h5, .template-page h6 {
+  font-family: minerva-modern,sans-serif!important;
+ }
+
+ .template-page p, .template-page span, .template-page li {
+  font-family: source-sans-3, sans-serif!important;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+ }
+
+ .template-page li {
+  margin-bottom:15px;
+ }
+
+</style>
+ {% endif %}
+
+{% schema %}
+  {
+    "name": "Page",
+    "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width?",
+      "info": "Choose if section is full width or confined within the global Page Width settings.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_section_settings_width",
+      "label": "Custom Inner Width",
+      "info": "Override default global page width.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "min": 600,
+      "max": 1600,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom Width",
+      "default": 1240
+    },
+    {
+      "type": "checkbox",
+      "id": "turn_on_title",
+      "label": "Show Title",
+      "info": "Show Page Title",
+      "default": true
+      },
+      {
+        "type": "select",
+        "id": "title_alignment",
+        "label": "Title Alignment",
+        "options": [
+        {
+            "value": "text-left",
+            "label": "Left"
+        },
+        {
+            "value": "text-center",
+            "label": "Center"
+        },
+        {
+            "value": "text-right",
+            "label": "Right"
+        }
+        ],
+        "default": "text-center"
+        },
+      {
+      "type": "checkbox",
+      "id": "turn_on_page_content",
+      "label": "Show Page Content",
+      "info": "Show content formatted like it is in the Page admin Settings. Feel free to add in your own sections though.",
+      "default": true
+      },
+    {
+      "type": "checkbox",
+      "id": "turn_off_padding_top",
+      "label": "Turn Off Top padding",
+      "info": "If using something like a hero, you can turn off the page padding at the top to make it flush against the header.",
+      "default": false
+      },
+    {
+      "type": "checkbox",
+      "id": "turn_off_padding_bottom",
+      "label": "Turn Off Bottom Padding",
+      "info": "Make the last section flush against the footer.",
+      "default": false
+      }
+  ]
+}
+{% endschema %}

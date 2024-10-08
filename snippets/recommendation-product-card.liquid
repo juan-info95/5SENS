@@ -1,0 +1,80 @@
+{% assign isMobile = isMobile | default: false %}
+{% assign card_text = settings.card_text %}
+
+<div class="underline-0" href="{{ product.url }}">
+    <div 
+        data-name="product_{{ product.id }}__{% if isMobile == false %}desktop{% else %}mobile{% endif %}"
+        class="product-card product-card--plp w-full{% if settings.turn_on_shadow %} card_shadow_effect{% endif %} relative"
+    >
+        {% if settings.save_text != blank %}
+            {% if product.compare_at_price_min > product.price %}
+                <div class="save">{{ settings.save_text }}</div>
+            {% endif %}
+        {% endif %}
+        {% if settings.card_effect == 'zoom' %}
+            <div class="card-zoom">
+        {% elsif settings.card_effect == 'swap_image' %}
+            <div class="reveal">
+        {% else %}
+            <div>
+        {% endif %}
+        
+        {% if product.tags contains "Limited Edition" %}
+            <div class="badge badge-limited">
+                Limited Edition
+            </div>
+            {% if product.metafields.custom.price_badge_ammount != blank %}
+                <div
+                    class="badge badge-price"
+                    style="background-color: {% if product.metafields.custom.color_badge_ammount != blank %}{{ product.metafields.custom.color_badge_ammount }}{% else %}{{ "#000" }}{% endif %};
+                    color: {% if product.metafields.custom.text_color_badge_ammount != blank %}{{ product.metafields.custom.text_color_badge_ammount }}{% else %}{{ "#fff" }}{% endif %};">
+                    <span style="color: {% if product.metafields.custom.text_color_badge_ammount != blank %}{{ product.metafields.custom.text_color_badge_ammount }}{% else %}{{ "#fff" }}{% endif %};">
+                        VALUE
+                    </span>
+                    {{ product.metafields.custom.price_badge_ammount | money }}
+                </div>
+            {% endif %}
+        {% endif %}
+
+        {% assign images_plp_first = product.selected_or_first_available_variant.metafields.custom.variants_image_plp %}
+
+        {% if images_plp_first != blank %}
+
+            {% for image in images_plp_first.value %}
+
+                {% if forloop.first %}
+                    <img style="cursor: pointer" onclick="window.location.href='{{ product.url }}'" data-plp-image="1" class="w-full"
+                        src="{{ image | file_url }}"
+                        alt="{{ product.first_available_variant.title | escape }}"
+                        width="250"
+                        height="310"
+                        loading="lazy" />
+                {% else %}
+                    <img style="cursor: pointer" onclick="window.location.href='{{ product.url }}'" data-plp-image="2" class="hidden"
+                        src="{{ image | file_url }}"
+                        alt="{{ product.first_available_variant.title | escape }}"
+                        width="250"
+                        height="310"
+                        loading="lazy" /> 
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'w-full' }}
+        {% endif %}
+
+        {% if settings.card_effect == 'zoom' %}
+            </div>
+        {% elsif settings.card_effect == 'swap_image' %}
+            </div>
+        {% else %}
+            </div>
+        {% endif %}
+
+        <div class="product-meta-sens {% if product.variants.size == 1 %}product-meta-sens--extra{% endif %}">
+            <h2 class="card-title">{{ product.title }}</h2>
+            {% unless product.metafields.custom.show_text_plp == false %}
+                <h3 class="card-phrase">{{ "Eau de Parfum" }}</h3>
+            {% endunless %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="site--ID--wrap flex items-center text-white mr-6 {{ section.settings.logo_order }} {{ section.settings.logo_width_section }}"
+      style="justify-content:{{section.settings.logo_justify}};">
+        <!-- STORE NAME OR LOGO -->
+        {% if section.settings.site_logo !=blank %}
+        <div class="logoWrapper">
+          <a href="{{ shop.secure_url }}"> <img src="{{ section.settings.site_logo | img_url: 'original' }}" width="{{ section.settings.site_logo.width }}" height="{{ section.settings.site_logo.height }}" alt="{{ section.settings.site_logo.alt | escape }}" /></a>
+        </div>
+        {% else %}
+        <div class="flex items-center" style="height:{{settings.logo_height}}px;">
+          <a href="{{ shop.secure_url }}"><h1 class="logo-link m-0 underline-0">{{ shop.name }}</h1></a>
+        </div>
+        {% endif %}
+      </div>

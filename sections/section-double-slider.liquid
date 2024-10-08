@@ -1,0 +1,211 @@
+{% style %}
+  {% if section.settings.custom_section_settings_width %}
+    .double-slider-wrapper--{{ section.id }}.page-width {
+      max-width: {{ section.settings.custom_width }}px !important;
+    }
+  {% endif %}
+  .image_absolute {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+  }
+  .image_absolute img {
+    width: auto;
+    height: 100%;
+    margin: 0 auto;
+  }
+  @media (max-width:768px) {
+    .double-slider-wrapper--main {
+      display:none;
+    }
+  }
+  @media (max-width:600px) {
+    .double-slider-wrapper--{{ section.id }}.page-width {
+      padding-left:45px;
+      padding-right:45px;
+    }
+  }
+  @media (max-width:400px) {
+    .double-slider-wrapper--{{ section.id }}.page-width {
+      padding-left:15px;
+      padding-right:15px;
+    }
+    .double-slider-wrapper--{{ section.id }} img {
+      object-fit: cover;
+    }
+  }
+{% endstyle %}
+
+{% if template.name contains "product" %}
+  {% if product.tags contains "isGifCard" %}
+
+    {% unless section.settings.fallback_image == blank %}
+
+      {% assign fallback_image_url = section.settings.fallback_image | image_url %}
+
+      <div class="double-slider-fallback">
+        <img src="{{ fallback_image_url }}" alt="{{ section.settings.fallback_image.alt }}" width="{{ section.settings.fallback_image.width }}" height="{{ section.settings.fallback_image.height }}" />
+      </div>
+
+      <style>
+        .double-slider-fallback {
+          padding-bottom: 50%; 
+          position: relative;
+          height: 0;
+          overflow: hidden;
+          display: block;
+          margin-top: 30px;
+        }
+
+        .double-slider-fallback img {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+        }
+      </style>
+
+    {% endunless %}
+
+  {% else %}
+    {% render 'double-slider', section: section %}
+  {% endif %}
+{% else %}
+  {% render 'double-slider', section: section %}
+{% endif %}
+
+
+    
+{% schema %}
+{
+  "name": "Double Auto Slider",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "id": "image_absolute",
+      "type": "image_picker",
+      "label": "Image Above Sliders",
+      "info": "Product image with text above sliders, if desired."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width?",
+      "info": "Choose if section is full width or confined within the page width settings.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Override Global Page Width Settings",
+      "info": "Custom Settings for this section only"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_section_settings_width",
+      "label": "Custom Width",
+      "info": "Turn On",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "custom_width",
+      "min": 960,
+      "max": 1920,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom Width",
+      "default": 1310
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "FallBack image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider-left",
+      "name": "Slider Left",
+      "settings": [
+        {
+          "id": "image_left",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_left_two",
+          "type": "image_picker",
+          "label": "Image Two",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_left_three",
+          "type": "image_picker",
+          "label": "Image Three",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_left_four",
+          "type": "image_picker",
+          "label": "Image Four",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_left_five",
+          "type": "image_picker",
+          "label": "Image Five",
+          "info": "Keep all images square and the same size."
+        }
+      ]
+    },
+    {
+      "type": "slider-right",
+      "name": "Slider Right",
+      "limit": 1,
+      "settings": [
+        {
+          "id": "image_right",
+          "type": "image_picker",
+          "label": "Image",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_right_two",
+          "type": "image_picker",
+          "label": "Image Two",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_right_three",
+          "type": "image_picker",
+          "label": "Image Three",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_right_four",
+          "type": "image_picker",
+          "label": "Image Four",
+          "info": "Keep all images square and the same size."
+        },
+        {
+          "id": "image_right_five",
+          "type": "image_picker",
+          "label": "Image Five",
+          "info": "Keep all images square and the same size."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Double Auto Slider"
+    }
+  ]
+}
+{% endschema %}

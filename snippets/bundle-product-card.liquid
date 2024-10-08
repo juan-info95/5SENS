@@ -1,0 +1,184 @@
+{% assign isMobile = isMobile | default: false %}
+
+{% assign card_text = settings.card_text %}
+<div class="underline-0" href="{{ product.url }}">
+    <div 
+        data-name="product_{{ product.id }}__{% if isMobile == false %}desktop{% else %}mobile{% endif %}"
+        class="product-card product-card__bundles product-card--plp w-full{% if settings.turn_on_shadow %} card_shadow_effect{% endif %} relative"
+    >
+        {% if settings.save_text != blank %}
+            {% if product.compare_at_price_min > product.price %}
+                <div class="save">{{ settings.save_text }}</div>
+            {% endif %}
+        {% endif %}
+
+        {% if settings.card_effect == 'zoom' %}
+            <div class="card-zoom">
+        {% elsif settings.card_effect == 'swap_image' %}
+            <div class="reveal">
+        {% else %}
+            <div>
+        {% endif %}
+        
+        {% if product.tags contains "Limited Edition" %}
+            <div class="badge badge-limited">Limited Edition</div>
+            {% if product.metafields.custom.price_badge_ammount != blank %}
+                <div
+                    class="badge badge-price"
+                    style="background-color: {% if product.metafields.custom.color_badge_ammount != blank %}{{ product.metafields.custom.color_badge_ammount }}{% else %}{{ "#000" }}{% endif %};
+                    color: {% if product.metafields.custom.text_color_badge_ammount != blank %}{{ product.metafields.custom.text_color_badge_ammount }}{% else %}{{ "#fff" }}{% endif %};"
+                >
+                    <span style="color: {% if product.metafields.custom.text_color_badge_ammount != blank %}{{ product.metafields.custom.text_color_badge_ammount }}{% else %}{{ "#fff" }}{% endif %};">
+                        VALUE
+                    </span>
+                    {{ product.metafields.custom.price_badge_ammount | money }}
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="atc-plp__wrap-button">
+            <button 
+                type="button" 
+                id="atc_{{ product.id }}" 
+                class="atc-plp__button" 
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            >
+                Add to Cart
+            </button>
+            <button 
+                type="button" 
+                id="atc_{{ product.id }}" 
+                class="atc-plp__button--notification" 
+                data-product-id="{{ product.id }}"
+                data-product-title="{{ product.title }}"
+                data-variant="{{ product.selected_or_first_available_variant.title }}"
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            >
+                Add to Cart
+            </button>
+        </div>
+
+        {% assign images_plp_first = product.metafields.custom.bundle_image_plp %}
+
+        {% if images_plp_first != blank %}
+            {% for image in images_plp_first.value %}
+                {% if forloop.first %}
+                    <img 
+                        style="cursor: pointer" 
+                        onclick="window.location.href='{{ product.url }}'" 
+                        data-plp-image="1" class="w-full"
+                        src="{{ image | file_url }}"
+                        alt="{{ product.first_available_variant.title | escape }}"
+                        width="250"
+                        height="310"
+                        loading="lazy" 
+                    />
+                {% else %}
+                    <img style="cursor: pointer" onclick="window.location.href='{{ product.url }}'" data-plp-image="2" class="hidden"
+                        src="{{ image | file_url }}"
+                        alt="{{ product.first_available_variant.title | escape }}"
+                        width="250"
+                        height="310"
+                        loading="lazy" 
+                    /> 
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'w-full' }}
+        {% endif %}
+
+        {% if settings.card_effect == 'zoom' %}
+            </div>
+        {% elsif settings.card_effect == 'swap_image' %}
+            </div>
+        {% else %}
+            </div>
+        {% endif %}
+
+        {% if product.variants.size > 1 %}
+
+            <div class="atc-plp-photo">
+                <div class="atc-plp-photo__wrap">
+                    {% for variant in product.variants %}
+                        
+                        {% assign images_to_plp = variant.metafields.custom.variants_image_plp %}
+
+                        <div class="atc-plp-photo__button">
+                            <input 
+                                type="radio"
+                                name="product_{{ product.id }}__{% if isMobile == false %}desktop{% else %}mobile{% endif %}"
+                                id="variant-{{ variant.id }}-{% if isMobile == false %}desktop{% else %}mobile{% endif %}"
+                                value="{{ variant.id }}"
+                                data-price="{{ variant.price | money }}"
+                                data-image-one="{% unless images_to_plp.value == blank %}{{ images_to_plp.value | first | file_url }}{% endunless %}"
+                                data-image-two="{% unless images_to_plp.value == blank %}{{ images_to_plp.value | last | file_url }}{% endunless %}"
+                                {% if product.first_available_variant.id == variant.id %}checked{% endif %}
+                                data-variant="{{ variant.title }}" 
+                            />
+                            <label for="variant-{{ variant.id }}-{% if isMobile == false %}desktop{% else %}mobile{% endif %}" class="atc-plp-photo__variant">
+                                {% if variant.title == "30 ML" %}
+                                    <svg width="12" height="19" viewBox="0 0 12 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8.78812 1.00199L3.23284 0.996383L3.2275 6.28985C3.2275 6.28985 3.60628 7.08243 3.22643 7.34854C2.69807 7.7187 1.00351 7.87565 1.00197 9.46369L0.999837 11.5811C0.996811 14.5807 0.993659 17.5098 0.993165 17.9332C0.992673 18.3567 0.992075 18.9919 2.10358 18.993L9.88097 19.0009C10.9911 19.002 10.9921 18.4736 10.9931 17.9447L10.9931 17.9433C10.9969 14.2379 11.0013 10.0727 11.0017 9.47377C11.0028 7.88573 9.07167 7.63099 8.78171 7.35415C8.33772 6.93022 8.7826 6.4719 8.78278 6.29545L8.78812 1.00199Z" fill="#888686"/>
+                                    </svg>
+                                {% else %}
+                                    <svg width="3" height="17" viewBox="0 0 3 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 0H0V4.06522C1.26826 4.35693 1.79841 4.38604 3 4.06522V0Z" fill="#888686"/>
+                                        <path d="M3 4.66278C1.88263 4.92365 1.23048 4.90797 0 4.66278V17H3V4.66278Z" fill="#888686"/>
+                                    </svg>
+                                {% endif %}
+                                {{ variant.title }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        
+        {% else %}
+            <input 
+                hidden 
+                type="radio"
+                name="product_{{ product.id }}__{% if isMobile == true %}desktop{% else %}mobile{% endif %}"
+                id="variant-{{ product.first_available_variant.id }}"
+                value="{{ product.first_available_variant.id }}" 
+                checked
+            >
+        {% endif %}
+
+        <div class="product-meta-sens {% if product.variants.size == 1 %}product-meta-sens--extra{% endif %}">
+            <h1 class="card-title">{{ product.title }}</h1>
+                {% assign original_handle = product.handle %} <!-- Reemplaza esto con tu handle dinámico -->
+                {% assign _handle = original_handle | split: '-set' | first %} <!-- Divide el handle en un array -->
+                {% if original_handle contains '-set' %}
+                <!-- Reconstruye el handle sin 'set' -->
+                {% assign handle_product = _handle %}
+                {% else %}
+                <!-- Si no contiene 'set', usa el handle original -->
+                {% assign handle_product = original_handle %}
+                {% endif %}
+
+                <!-- Intenta buscar el producto por el nuevo handle -->
+                {% assign _product = all_products[handle_product] %}
+
+            {% unless product.title == "Travel Set" %}
+                <div class="yotpo-widget-instance" data-yotpo-instance-id="245384" data-yotpo-product-id="{{ _product.id }}"></div>
+            {% endunless %}
+            {% unless product.metafields.custom.show_text_plp == false %}
+                <h3 class="card-phrase">{{ "Eau de Parfum" }}</h3>
+            {% endunless %}
+            <p class="card-subtitle">
+                {% if product.id == 6915462594673 or product.id == 6896747675761 or product.id == 7003137245297 %}
+                    {% if product.metafields.custom.bundle_product_card_caption != blank %}
+                        {{ product.metafields.custom.bundle_product_card_caption }}
+                    {% endif %}
+                {% else %}
+                    {{ product.description }}
+                {% endif %}
+            </p>
+            <p class="card-price">
+                <span><s>{{ product.compare_at_price | money }}</s></span>
+                <span>{{ product.price | money }}</span>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,281 @@
+<div class="section-space">
+  <div class="icon_list--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+    {% if section.settings.title %}
+          <h1 class="{{ section.settings.title_alignment }}"
+          {% if section.settings.title_custom %}
+                  style="font-size: {{section.settings.title_size}}px;
+                  color: {{section.settings.title_color}};
+                  font-weight: {{section.settings.title_weight}};"
+                  {% endif %}>{{ section.settings.title }}</h1>
+      {% endif %}
+    <div class="flex flex-wrap {{ section.settings.justify_content }} icon--list--wrapper">
+        {% for block in section.blocks %}
+            <div class="mt-25 {{ section.settings.block_width }} text-center icon-list--{{ section.id }}-inner {% if section.settings.card_m_auto %}m-auto-important{% endif %} icon-list-wrap">
+              {% if block.settings.title != blank %}
+              <h3 class="mt-0">{{block.settings.title}}</h3>
+                {% endif %}
+                <img class="m-auto w-full" src="{{ block.settings.image | img_url: 'medium' }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" alt="{{ block.settings.image.alt | escape }}" {% if lazy_loading %}loading="lazy"{% endif %}>
+                {% if block.settings.text != blank %}
+                {{ block.settings.text }}
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+
+  {% if section.settings.title_custom %}
+    @media (max-width:768px) {
+    
+        .icon_list--{{ section.id }} h1 {
+            font-size: {{section.settings.title_mobile_size}}px!important;
+    }
+  }
+    {% endif %}
+
+  {% if section.settings.custom_section_settings_width %}
+  
+  .icon_list--{{ section.id }}.page-width {
+    max-width: {{section.settings.custom_width}}px!important;
+  }
+  
+  {% endif %}
+
+  @media (max-width:768px) {
+
+  {% if section.settings.card_width_mobile %}
+    .icon_list--{{ section.id }} .icon-list-wrap {
+      width:100%!important;
+      max-width:100%!important;
+    }
+  {% endif %}
+
+  .icon_list--{{ section.id }} .icon--list--wrapper {
+    justify-content:{{ section.settings.justify_content_mobile }};
+  }
+
+}
+  
+</style>
+
+{% schema %}
+{
+"name": "Icons List w/ Text",
+  "settings": [
+      {
+        "type": "header",
+        "content": "Lazy Loading"
+      },
+      {
+        "id": "lazy_loading",
+        "type": "checkbox",
+        "label" :"Turn On",
+        "default": true,
+        "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_section_settings_width",
+        "label": "Custom Width?",
+        "info": "Override global Page Width settings.",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "custom_width",
+        "min": 460,
+        "max": 1460,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom Width",
+        "default": 1240
+      },
+      {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "For this section only",
+      "default": "Title"
+      },
+      {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title Alignment",
+      "options": [
+      {
+          "value": "text-left",
+          "label": "Left"
+      },
+      {
+          "value": "text-center",
+          "label": "Center"
+      },
+      {
+          "value": "text-right",
+          "label": "Right"
+      }
+      ],
+      "default": "text-center"
+      },
+      {
+        "type": "header",
+        "content": "Global Settings for all Blocks"
+      },
+      {
+        "type": "select",
+        "id": "justify_content",
+        "label": "Justify Cards Desktop",
+        "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+        "options": [
+        {
+            "value": "justify-start",
+            "label": "Start"
+        },
+        {
+            "value": "justify-center",
+            "label": "Center"
+        },
+        {
+            "value": "justify-between",
+            "label": "Spaced Between"
+        },
+        {
+            "value": "justify-end",
+            "label": "End"
+        }
+        ],
+        "default": "justify-between"
+      },
+      {
+        "id": "card_m_auto",
+        "type": "checkbox",
+        "label" :"Turn on margin:auto",
+        "default": false,
+        "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes. Min Width 769px+"
+      },
+      {
+        "type": "select",
+        "id": "justify_content_mobile",
+        "label": "Justify Cards Mobile",
+        "info": "(Max 768px)",
+        "options": [
+        {
+            "value": "flex-start",
+            "label": "Start"
+        },
+        {
+            "value": "center",
+            "label": "Center"
+        },
+        {
+            "value": "space-between",
+            "label": "Spaced Between"
+        },
+        {
+            "value": "flex-end",
+            "label": "End"
+        }
+        ],
+        "default": "space-between"
+      },
+      {
+      "type": "select",
+      "id": "block_width",
+      "label": "Column Width Desktop (769px+)",
+      "info": "Default theme settings fit most columns to 50% width for mobile, button below to override to 100% if desired.",
+      "options": [
+      {
+          "value": "col-20",
+          "label": "20%"
+      },
+      {
+          "value": "col-25",
+          "label": "25%"
+      },
+      {
+          "value": "col-30",
+          "label": "30%"
+      },
+      {
+          "value": "col-50",
+          "label": "50%"
+      }
+      ],
+      "default": "col-30"
+      },
+      {
+        "id": "card_width_mobile",
+        "type": "checkbox",
+        "label" :"Full Width Column for Mobile",
+        "default": false,
+        "info": "Override default theme settings of 50%. (Max 768px)."
+      },
+      {
+      "id": "title_custom",
+      "type": "checkbox",
+      "label" :"Add Custom Settings",
+      "default": false,
+      "info": "Override settings applied in main 'Theme Settings' area, change below."
+    },
+    {
+      "id": "title_color",
+      "type": "color",
+      "label" :"Title Color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size Desktop",
+      "default": 42,
+      "info": "(769px+)"
+    },
+    {
+      "type": "range",
+      "id": "title_mobile_size",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size Mobile",
+      "default": 24,
+      "info": "(Max 768px)"
+    }
+    ],
+  "blocks": [   
+      {
+        "type": "select",
+        "name": "Block",
+        "settings": [
+      {
+        "id": "title",
+        "type": "text",
+        "label": "Title"
+      },
+      {
+        "id": "image",
+        "type": "image_picker",
+        "label": "Image"
+      },
+      {
+        "id": "text",
+        "type": "richtext",
+        "label": "Text"
+      }
+    ]
+  }
+],
+"presets": [
+  {
+    "name": "Icons List w/ Text",
+    "category": "Custom"
+  }
+]
+}
+{% endschema %}

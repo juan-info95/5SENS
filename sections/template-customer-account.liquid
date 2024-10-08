@@ -1,0 +1,136 @@
+<div class="page-width">
+    <div class="flex items-center mb-10">
+      <h1 class="m-0">Account</h1><a class="ml-10" href="/account/logout/" class="logout">(Logout)</a>
+    </div>
+      <div class="customerForms bg-white p-25 border-1 shadow-lg">
+          {% assign number_of_orders = customer.orders | size %}
+             
+                  <div class="flex flex-wrap items-start justify-between w-full">
+                      {% if number_of_orders > 0 %} 
+                      <div class="w-full"><h3 class="mt-0">Order History</h3></div>
+                     {% paginate customer.orders by 16 %}
+                      <div class="relative col-75 flex flex-wrap justify-between">
+                        
+                         <div class="flex items-center justify-between w-full orderWrap border-bottom-1 pb-10">
+                          <div class="orderColHead">
+                               <small class="m-0">ORDER</small>
+                            </div>
+                                    
+                           <div class="orderColHead">
+                              <small class="m-0">STATUS</small>
+                             </div>
+                                    
+                             <div class="orderColHead text-right">
+                                <small class="m-0">TOTAL</small>
+                             </div>
+                         </div>
+                        
+                         <div class="w-full m-x-">
+                          {% for order in customer.orders %}
+  
+                                  <div class="flex items-center justify-between w-full orderWrap border-bottom-1 pt-10 pb-10">
+                                      <div class="orderCol">
+                                          <h5 class="m-0">{{ order.name | link_to: order.customer_url }}</h5>
+                                        <small>{{ order.created_at | date: format: 'date' }}</small>
+                                      </div>
+                                    
+                                    <div class="orderCol status">
+                                      <p class="m-0">{{ order.financial_status_label }}</p>
+                                      <p class="mt-5 mb-0">{{ order.fulfillment_status_label }}</p>
+                                    </div>
+                                    
+                                    <div class="orderCol text-right">
+                                       <p class="m-0">{{ order.total_price | money }}</p>
+                                    </div>
+                                  </div>
+  
+                          {% endfor %}
+                       </div>
+                        
+                 <div class="mt-25">
+                  {% render 'pagination', pagination: paginate %}
+                </div>
+                  {% endpaginate %}     
+                            
+                          </div>
+    
+                              {% else %}
+                                  <div class="relative col-75 flex items-start">
+                                      <h3 class="mt-0">You don't have any orders.</h3>
+                                  </div>
+                          {% endif %}
+                              
+                              <div class="col-25 accountDeets">
+  
+                                  <h3 class="mt-0">Account Details</h3>
+  
+                                  {{ customer.default_address | format_address }}
+  
+                                  <a href="{{ routes.account_addresses_url }}">View Addresses</a>
+                              </div>
+                                  
+      
+                  </div>
+  
+  
+      </div>
+  
+  </div>
+  
+  <style>
+    
+    .status p {
+      font-size: 14px;
+    }
+    
+    .orderCol, .orderColHead {
+      width: 30%;
+    }
+
+    .accountDeets {
+          padding-left:20px;
+        }
+  
+      @media (max-width:768px) {
+        
+        .col-75.flex {
+          width:100%!important;
+        }
+        
+          .orderCol.flex {
+      flex-wrap:wrap;
+            }
+        
+        .orderColHead small {
+          font-size: 10px;
+        }
+        
+        .accountDeets {
+          margin-top: 25px;
+          padding-left:0;
+          width:100%!important;
+        }
+        
+        .customerForms {
+          padding-right: 10px;
+          padding-left: 10px;
+        }
+  
+      }
+
+      @media (max-width:400px) {
+
+        .orderCol small {
+            font-size:12px;
+        }
+
+        .orderCol h5 {
+            font-size:16px;
+        }
+
+        .orderCol p {
+            font-size:14px;
+        }
+      }
+  
+  </style>

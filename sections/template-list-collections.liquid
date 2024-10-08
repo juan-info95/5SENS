@@ -1,0 +1,509 @@
+{% if section.settings.collections_list_layout == 'custom_list' %}
+<div class="section-space">
+<div class="page-width w-full custom--list-collection-template--{{ section.id }}">
+    <!-- Product Loop -->
+{% for block in section.blocks %} 
+{% assign collection = block.settings.collection %}
+{% assign card_padding_left_mobile = block.settings.card_padding_left_mobile %}
+{% assign card_padding_right_mobile = block.settings.card_padding_right_mobile %}
+{% assign card_width_mobile = block.settings.card_width_mobile %}
+{% assign justify_content_mobile = block.settings.justify_content_mobile %}
+<div class="loopTitle w-full"> <h2 class="{{ block.settings.title_alignment }}">{{ block.settings.title }}</h2></div>
+    <div class="collections--wrap relative flex flex-wrap {{ block.settings.justify_content }}">
+       {% if block.settings.anchorLink != blank %}<div class="anchorLink" id="{{block.settings.anchorLink}}"> </div>{% endif %}
+	
+       {% for product in collections[collection].products limit:block.settings.product_limit %}
+        <div class="{{ block.settings.card_width }} relative {% if block.settings.card_m_auto %}m-auto{% endif %} custom-card-wrap-{{ block.id}} mb-25" 
+        style="padding-left:{{block.settings.card_padding_left}}px;padding-right:{{block.settings.card_padding_right}}px">
+            {% render 'product-card', product: product %}
+        </div>
+        <style>
+          @media (max-width:768px) {
+            .custom--list-collection-template--{{ section.id }} .custom-card-wrap-{{ block.id }} {
+            padding-left: {{ card_padding_left_mobile }}px!important;
+            padding-right: {{ card_padding_right_mobile }}px!important;
+            {% if card_width_mobile %}
+            width:100%!important;
+            {% endif %}
+        }
+
+        .custom--list-collection-template--{{ section.id }} .collections--wrap-{{ block.id }} {
+            justify-content: {{ justify_content_mobile }}!important;
+        }
+          }
+        </style>
+    {% endfor %}
+    </div>
+  {% endfor %}
+
+</div>
+</div>
+
+{% else %}
+    
+<div class="page-width w-full default--show--collections--{{ section.id }}">
+    {% if section.settings.title != blank %}
+    <div class="w-full text-center">
+        <h1 class="{{ section.settings.title_alignment }}">{{ section.settings.title }}</h1>
+    </div>
+    {% endif %}
+    <div class="w-full m-50-auto">
+        <div class="flex flex-wrap {{ section.settings.justify_content }} list-collection-template--wrapper">
+            {% for collection in collections %}
+                {% if collection.all_products_count > 0 %}
+                        <a class="w-full shadow-lg underline-0 {{ section.settings.card_width }} list-collection-template--card {% if section.settings.card_m_auto %}m-auto-important{% endif %}" href="{{ collection.url }}"
+                        style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                            <div class="collections_card">
+                                {% if collection.featured_image != blank %}
+                                    {% assign collection_image = collection.featured_image %}
+                                {% else %}
+                                    {% assign collection_image = collection.products.first.image %}
+                                {% endif %}
+                                <img src="{{ collection_image | img_url: 'medium' }}" width="{{ collection.image.width }}" height="{{collection.image.height }}" alt="{{ collection.title | escape }}" class="w-full" loading="lazy">
+                            <div class="p-15">
+                                <h3 class="m-0 text-center">{{ collection.title }}</h3>
+                            </div>
+                            </div>
+                        </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+
+@media (max-width: 768px) {
+
+    .default--show--collections--{{ section.id }} .list-collection-template--card {
+        padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+        padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+        {% if section.settings.card_width_mobile %}
+        width:100%;
+        {% endif %}
+     }
+
+     .default--show--collections--{{ section.id }} .list-collection-template--wrapper {
+        justify-content:{{ section.settings.justify_content_mobile }};
+    }
+
+}
+</style>
+    
+{% endif %}
+
+{% schema %}
+{
+    "name": "Collections List",
+    "settings": [
+        {
+        "type": "select",
+        "id": "collections_list_layout",
+        "label": "Page Layout",
+        "info": "Choose to have a custom list of any of your own collections with products shown under them in the cards, or just list all collections by default in their own cards",
+        "options": [
+        {
+            "value": "default",
+            "label": "Default"
+        },
+        {
+            "value": "custom_list",
+            "label": "Custom List"
+        }
+        ],
+        "default": "default"
+        },
+        {
+            "type": "header",
+            "content": "Default Settings",
+            "info": "These settings should only be used if you selected 'Default' from the Page Layout dropdown above, the settings for each custom collection is within the blocks area when you add them individually."
+        },
+        {
+        "type": "text",
+        "id": "title",
+        "default": "Page Title",
+        "label": "Page Title"
+        },
+        {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title Alignment",
+            "options": [
+            {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+            },
+            {
+                "type": "header",
+                "content": "Collection Grid"
+            },
+            {
+            "type": "select",
+            "id": "justify_content",
+            "label": "Justify Cards Desktop",
+            "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+            "options": [
+            {
+                "value": "justify-start",
+                "label": "Start"
+            },
+            {
+                "value": "justify-center",
+                "label": "Center"
+            },
+            {
+                "value": "justify-between",
+                "label": "Spaced Between"
+            },
+            {
+                "value": "justify-end",
+                "label": "End"
+            }
+            ],
+            "default": "justify-between"
+        },
+        {
+          "id": "card_m_auto",
+          "type": "checkbox",
+          "label" :"Turn on margin:auto",
+          "default": false,
+          "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes. Min Width 769px+"
+        },
+        {
+          "type": "select",
+          "id": "justify_content_mobile",
+          "label": "Justify Cards Mobile",
+          "info": "(Max 768px)",
+          "options": [
+          {
+              "value": "flex-start",
+              "label": "Start"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "space-between",
+              "label": "Spaced Between"
+          },
+          {
+              "value": "flex-end",
+              "label": "End"
+          }
+          ],
+          "default": "space-between"
+        },
+        {
+          "type": "select",
+          "id": "card_width",
+          "label": "Card Width Desktop",
+          "info": "(769px+)",
+          "options": [
+          {
+              "value": "col-20",
+              "label": "20%"
+          },
+          {
+              "value": "col-25",
+              "label": "25%"
+          },
+          {
+              "value": "col-30",
+              "label": "30%"
+          },
+          {
+              "value": "col-33",
+              "label": "33%"
+          },
+          {
+              "value": "col-50",
+              "label": "50%"
+          }
+          ],
+          "default": "col-25"
+        },
+        {
+          "id": "card_width_mobile",
+          "type": "checkbox",
+          "label" :"Full Width Card for Mobile",
+          "default": false,
+          "info": "Override default theme settings of 50%. (Max 768px)."
+        },
+        {
+          "type": "header",
+          "content": "Lazy Loading"
+        },
+        {
+          "id": "lazy_loading",
+          "type": "checkbox",
+          "label" :"Turn On",
+          "default": false,
+          "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+        },
+        {
+          "type": "header",
+          "content": "Card Padding Desktop"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "header",
+          "content": "Card Padding Mobile"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "select",
+        "name": "Collection",
+        "settings": [
+          {
+            "id": "title",
+            "type": "text",
+            "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "title_alignment",
+            "label": "Title Alignment",
+            "options": [
+            {
+                "value": "text-left",
+                "label": "Left"
+            },
+            {
+                "value": "text-center",
+                "label": "Center"
+            },
+            {
+                "value": "text-right",
+                "label": "Right"
+            }
+            ],
+            "default": "text-center"
+            },
+          {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+         },
+          {
+          "id":"anchorLink",
+          "type":"text",
+          "label": "Anchor Link",
+          "info": "Here you can add the anchor link and style your links with https://sitename.com/collections/#anchor_link - and your page will jump to this collection"
+          },
+            {
+            "type": "header",
+            "content": "Card Grid"
+            },
+            {
+                "type": "select",
+                "id": "justify_content",
+                "label": "Justify Cards Desktop",
+                "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+                "options": [
+                {
+                    "value": "justify-start",
+                    "label": "Start"
+                },
+                {
+                    "value": "justify-center",
+                    "label": "Center"
+                },
+                {
+                    "value": "justify-between",
+                    "label": "Spaced Between"
+                },
+                {
+                    "value": "justify-end",
+                    "label": "End"
+                }
+                ],
+                "default": "justify-between"
+            },
+            {
+              "id": "card_m_auto",
+              "type": "checkbox",
+              "label" :"Turn on margin:auto",
+              "default": false,
+              "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes."
+            },
+            {
+              "type": "select",
+              "id": "justify_content_mobile",
+              "label": "Justify Cards Mobile",
+              "info": "(Max 768px)",
+              "options": [
+              {
+                  "value": "flex-start",
+                  "label": "Start"
+              },
+              {
+                  "value": "center",
+                  "label": "Center"
+              },
+              {
+                  "value": "space-between",
+                  "label": "Spaced Between"
+              },
+              {
+                  "value": "flex-end",
+                  "label": "End"
+              }
+              ],
+              "default": "space-between"
+            },
+            {
+              "type": "select",
+              "id": "card_width",
+              "label": "Card Width Desktop",
+              "info": "(769px+)",
+              "options": [
+              {
+                  "value": "col-20",
+                  "label": "20%"
+              },
+              {
+                  "value": "col-25",
+                  "label": "25%"
+              },
+              {
+                  "value": "col-30",
+                  "label": "30%"
+              },
+              {
+                  "value": "col-50",
+                  "label": "50%"
+              }
+              ],
+              "default": "col-25"
+            },
+            {
+              "id": "card_width_mobile",
+              "type": "checkbox",
+              "label" :"Full Width Card for Mobile",
+              "default": false,
+              "info": "Override default theme settings of 50%. (Max 768px)."
+            },
+            {
+              "type": "header",
+              "content": "Lazy Loading"
+            },
+            {
+              "id": "lazy_loading",
+              "type": "checkbox",
+              "label" :"Turn On",
+              "default": false,
+              "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+            },
+            {
+              "type": "header",
+              "content": "Card Padding Desktop"
+            },
+            {
+              "type": "range",
+              "id": "card_padding_left",
+              "min": 0,
+              "max": 50,
+              "step": 1,
+              "unit": "px",
+              "label": "Left Padding",
+              "default": 5,
+              "info": "(769px+)"
+            },
+            {
+              "type": "range",
+              "id": "card_padding_right",
+              "min": 0,
+              "max": 50,
+              "step": 1,
+              "unit": "px",
+              "label": "Right Padding",
+              "default": 5,
+              "info": "(769px+)"
+            },
+            {
+              "type": "header",
+              "content": "Card Padding Mobile"
+            },
+            {
+              "type": "range",
+              "id": "card_padding_left_mobile",
+              "min": 0,
+              "max": 50,
+              "step": 1,
+              "unit": "px",
+              "label": "Left Padding",
+              "default": 0,
+              "info": "(Max 768px)"
+            },
+            {
+              "type": "range",
+              "id": "card_padding_right_mobile",
+              "min": 0,
+              "max": 50,
+              "step": 1,
+              "unit": "px",
+              "label": "Right Padding",
+              "default": 0,
+              "info": "(Max 768px)"
+            }
+        ]
+      }
+    ]
+}
+{% endschema %}

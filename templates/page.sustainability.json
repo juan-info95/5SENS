@@ -1,0 +1,59 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "templates-sustainability-custom",
+      "blocks": {
+        "61aac12f-0f7e-4506-9fa1-02e2b480389b": {
+          "type": "select",
+          "settings": {
+            "title": "Dirty Talk",
+            "paragraph": "<p>We’re willing to get down and dirty in order to be that much greener. That’s why we’re committed to: </p>\n<ul>\n<li>Avoid single-use plastic anywhere we can. Our packaging is made entirely <b>from glass, wood, and PCR (post-consumer recycled) plastic.</b>\n</li>\n<li>Reducing emissions in our manufacturing process by using <b>cullet (scrap)</b> that melts at a lower temperature. </li>\n</ul>"
+          }
+        },
+        "89e1d2fc-3687-4718-8d6c-c8d716763036": {
+          "type": "select",
+          "settings": {
+            "title": "Packaging",
+            "paragraph": "<p>We’re serious about some <b>R&R - reducing and recycling</b> from conception to creation. Plus, we want to extend the life of your little 5 SENS bottle for as long as possible. That’s why we:</p>\n<ul>\n<li>Use glass for our fragrance bottles that can be upclyced and recycled</li>\n<li>Use recyclable wood for our fragrance bottle caps</li>\n<li>Use <b>35% PCR (post-consumer recycled) plastic for our inner wood caps</b>\n</li>\n<li>Use fully recyclable paperboard for our outercarton packaging</li>\n</ul>"
+          }
+        },
+        "02af5650-fda8-45a3-87b7-1bdfc91fb8eb": {
+          "type": "select",
+          "settings": {
+            "title": "Formulas",
+            "paragraph": "<p>It’s what’s on the inside that counts. We made sure that sustainable practices were a part of our DNA. That’s why all of our fragrances are:</p>\n<ul>\n<li><u>Clean Formulas</u></li>\n<li>Vegan</li>\n<li>Cruelty-Free</li>\n<p>*What It Means to Be Clean:</p>\n<p class=\"block-full\">All 5 SENS fragrances are formulated without certain ingredients that are potentially harmful to human health and the environment, including phthalates, formaldehyde or formaldehyde releasers, oxybenzone and octinoxate, hydroquinone, triclosan, coal tar, methylisothiazolinone and methylchloroisothiazolinone, insoluble plastic microbeads, and more. </p>\n</ul>"
+          }
+        },
+        "a8b98a30-12ab-4025-a1e0-1294c18de970": {
+          "type": "select",
+          "settings": {
+            "title": "Recyling information",
+            "paragraph": "<ul>\n<li>Rinse any remaining product from the bottle</li>\n<li>Insert bottle, cap, and box into recycling bin</li>\n<li>Place pump in the trash</li>\n</ul>"
+          }
+        }
+      },
+      "block_order": [
+        "61aac12f-0f7e-4506-9fa1-02e2b480389b",
+        "89e1d2fc-3687-4718-8d6c-c8d716763036",
+        "02af5650-fda8-45a3-87b7-1bdfc91fb8eb",
+        "a8b98a30-12ab-4025-a1e0-1294c18de970"
+      ],
+      "settings": {
+        "title": "Talking the Talk, Walking the Walk",
+        "title_alignment_main": "text-center"
+      }
+    }
+  },
+  "order": [
+    "template"
+  ]
+}

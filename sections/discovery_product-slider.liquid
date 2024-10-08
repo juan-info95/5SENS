@@ -1,0 +1,180 @@
+<div class="products-discovery">
+    {% if section.settings.title != blank %}
+        <h2>{{ section.settings.title }}</h2>
+    {% endif %}
+    <div class="slider_products">
+        {% for block in section.blocks %}
+            <div class="item_discovery">
+                <div class="box-logo">
+                    <img src="{{ block.settings.logo | image_url: width: 2000 }}" alt="{{ section.settings.logo.alt }}" loading="lazy">
+                </div>
+                <div class="box-body">
+                    <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.image.alt }}" loading="lazy">
+                    <div class="content">
+                        <h4>{{ block.settings.title_product }}</h4>
+                        {{ block.settings.description_product }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .products-discovery .slider_products .slick-list.draggable .slick-track{
+        margin-left: -180px;
+    }
+    .products-discovery > div{
+        margin-left: 66px
+    }
+    .products-discovery h2{
+        font-size: 48px;
+        line-height: 47px;
+        letter-spacing: 0em;
+        text-align: center;
+        margin-top: 0px;
+    }
+    .products-discovery .box-logo  img{
+        width: 480px;
+    height: 50px;
+    }
+    .products-discovery .box-body img{
+        width: 100%;
+        height: auto;
+    }
+    .products-discovery .content h4{
+        font-size: 16px;
+        line-height: 16px;
+        letter-spacing: 0em;
+    }
+    .products-discovery .content{
+        background: #DFC8B7;
+    padding: 12px 20px;
+    width: 100%;
+    }
+    .products-discovery .box-body  {
+        width: 480px;
+        padding: 16px;
+    }
+    .products-discovery .slider_products .slick-dots{
+        bottom: -20px;
+        width: 100vw;
+        margin-left: calc(100% - 100vw) !important;
+        max-width: 100vw !important;
+    }
+
+@media (max-width: 1439px){
+    .products-discovery  .item_discovery{
+        margin: 20px;
+    }
+    .products-discovery .box-logo img,
+    .products-discovery .box-body {
+        width: 100%;
+        height: auto;
+    }
+}
+@media (max-width: 769px){
+    .products-discovery .slider_products .slick-list.draggable .slick-track{
+        margin-left: -20px;
+    }
+    .products-discovery > div {
+        margin-left: 5px;
+    }
+    .products-discovery .item_discovery {
+        margin: 5px;
+    }
+    .products-discovery .content p {
+        font-size: 13px;
+        line-height: 15px;
+    }
+    .products-discovery h2 {
+        max-width: 245px;
+        margin: -7px auto 16px;
+    }
+}
+</style>
+
+<script>
+jQuery(document).ready(function(){
+
+  //Slider brands global
+  jQuery(".slider_products").slick({
+    arrows: false,
+    dots: true,
+    centerMode: true,
+    centerPadding: '180px',
+    slidesToShow: 2,
+    responsive: [
+                {
+                    breakpoint: 1439,
+                    settings: {
+                        slidesToShow: 1
+                    }
+                },
+                {
+                    breakpoint: 769,
+                    settings: {
+                        slidesToShow: 1,
+                        centerPadding: '20px',
+                    }
+                }
+            ]
+  });
+  // Slick Scroll
+    jQuery(function () {
+    const slider = jQuery(".slider_products");
+    slider;
+
+    slider.on("wheel", function (e) {
+        e.preventDefault();
+
+        if (e.originalEvent.deltaY > 0) {
+        jQuery(this).slick("slickNext");
+        } else {
+        jQuery(this).slick("slickPrev");
+        }
+    });
+    });
+});
+</script>
+
+{% schema %}
+    {
+      "name": "Product Discovery Kit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title Product Here"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "item_product",
+          "name": "Item product",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Image Product"
+            },
+            {
+              "type": "image_picker",
+              "id": "logo",
+              "label": "logo image here"
+            },
+            {
+              "type": "text",
+              "id": "title_product",
+              "label": "Title Product"
+            },
+            {
+              "type": "textarea",
+              "id": "description_product",
+              "label": "Descriptin Product"
+            }
+          ]
+        }
+      ]
+    }
+    {% endschema %}

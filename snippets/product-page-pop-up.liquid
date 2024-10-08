@@ -1,0 +1,13 @@
+<div x-show="ingredients" class="h-full w-full fixed overflow-y-auto top-0 left-0 z-9999 ingredients-wrapper relative">
+  <div class="bg-dark absolute w-full h-full" ></div>
+  <div class="relative m-auto opacity-100 ingredients-inner">
+      <div class="flex justify-between">
+          <h2>INGREDIENTS</h2>
+          <button x-on:click="ingredients = false">{% render 'icon-close' %}</button>
+      </div>
+
+      <p>{{ section.settings.ingredients }}</p>
+
+  </div>
+</div>
+

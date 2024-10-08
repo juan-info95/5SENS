@@ -1,0 +1,83 @@
+{% liquid
+    assign stringHighlights = "clean_485f9b4c-40c4-44c9-b4c1-c373c39cbd1b.svg|Clean, Long Lasting Scents; vegan..svg|Vegan; cruelty_free.svg|Cruelty-Free; eco.svg|Eco-Conscious; F.svg|Female + BIPOC Founded; start-pdp.svg|Purpose Driven"
+    assign stringSplit = stringHighlights | split: "; "
+%}
+<div class="pdp-highlights">
+    <strong class="pdp-highlights__title">Highlights</strong>
+    <ul>
+        {% for item in stringSplit %}
+            {% liquid
+                assign itemSplit = item | split: "|"
+                assign imageUrl = itemSplit[0] | file_url
+                assign textLabel = itemSplit[1]
+            %}
+            <li class="{% if textLabel == "Female + BIPOC Founded" %}pdp-highlights__small{% endif %}">
+                <div class="pdp-highlights__icon">
+                    <img src="{{ imageUrl }}" alt="{{ textLabel }}" width="auto" height="auto">
+                </div>
+                <span>
+                    {{ textLabel }}
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<style>
+    .pdp-highlights {
+        width: 100%;
+        margin: 24px 0 0px;
+    }
+
+    .pdp-highlights__icon {
+        width: 25px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .pdp-highlights .pdp-highlights__title {
+        color: #C8A48B;
+        font-family: source-sans-3;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .pdp-highlights ul {
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding-inline: 0;
+        margin-block: 0;
+        margin-top: 15px;
+        justify-content: flex-start;
+        row-gap: 15px;
+        align-items: center;
+        column-gap: 10px;
+    }
+    
+    .pdp-highlights ul li {
+        display: flex;
+        column-gap: 6.6px;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    .pdp-highlights ul li img {
+        
+    }
+
+    .pdp-highlights ul li span {
+        font-family: source-sans-3;
+        font-weight: 600;
+        width: 100%;
+    }
+
+    @media screen and (max-width: 768px){
+        .pdp-highlights ul li span {
+            font-size: 14px;
+        }
+    }
+
+</style>

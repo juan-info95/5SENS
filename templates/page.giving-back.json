@@ -1,0 +1,109 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "turn_on_title": false,
+        "title_alignment": "text-center",
+        "turn_on_page_content": false,
+        "turn_off_padding_top": true,
+        "turn_off_padding_bottom": false
+      }
+    },
+    "1661095079d24e1254": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "show": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 0,
+        "inner_padding_mobile": 0,
+        "desktop_height": 320,
+        "mobile_height": 240,
+        "bg_video": "",
+        "bg_video_mobile": "",
+        "bg_image": "shopify://shop_images/hero.jpg",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 620,
+        "text_box_width_mobile": 350,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "WE’RE PURPOSE DRIVEN",
+        "paragraph": "<p>At 5 SENS we want to make a positive impact on the world. Our scents capture moods and inspire moments.</p>",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": true,
+        "title_color": "#dfc8b7",
+        "title_size": 45,
+        "title_size_mobile": 30,
+        "custom_settings_paragraph": true,
+        "paragraph_color": "#dfc8b7",
+        "paragraph_size": 25,
+        "paragraph_size_mobile": 20,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "5d622760-e915-44f9-8ab0-4a882bc3ee1c": {
+      "type": "section-double-text-block",
+      "blocks": {
+        "fcf48d8e-81eb-47ae-a08a-ee312acd89d6": {
+          "type": "slider-left",
+          "settings": {
+            "title": "For Our Community",
+            "paragraph": "We know that every day is not a good day filled with a good mood and only good moments. That’s why we partnered with Bring Change to Mind to end the stigma and discrimination surrounding mental illness. We believe communication can end the stigma around mental health and save lives. These conversations should start early. That’s why we are supporting Bring Change to Mind’s High School Program which gives teens a platform to share their voices and raise awareness around mental health. Our goal is to empower students to educate one another, and their communities, and to create a culture of peer support within their schools. Together, we’ll fight the stigma around mental illness.",
+            "image_left": "shopify://shop_images/1.png",
+            "url": "https://bringchange2mind.org/get-involved/high-school-program/"
+          }
+        },
+        "f021675e-e29a-47b7-9c1a-22ab212ec889": {
+          "type": "slider-right",
+          "settings": {
+            "title": "For Our Planet",
+            "paragraph": "We are also proud to support Oceanic Society and their efforts for global ocean cleanup. Plastic pollution is a grave threat to ocean health worldwide. Plastic production is skyrocketing coupled with global ineffective recycling and poor waste management and the impact is between 4 and 12 million metric tons of plastic enter the ocean each year - enough to cover every foot of coastline on the planet! Plastic pollution impacts sea turtles, whales, seabirds, fish, coral reefs, and countless other marine species and habitats in the ocean. It is estimated that more than half of the world’s sea turtles and nearly every seabird on Earth have eaten plastic in their lifetimes. Also, plastic pollution also mars otherwise beautiful beaches, coastlines and snorkels and dive sites worldwide. We believe that everyone has a role to play in solving the ocean plastic pollution crisis. We are working with Oceanic Society to engage people worldwide in taking concrete steps to reduce ocean plastic pollution. We have donated $25K to Oceanic Society to support their global ocean cleanup efforts.",
+            "image_right": "shopify://shop_images/2.png",
+            "url": "https://www.oceanicsociety.org"
+          }
+        }
+      },
+      "block_order": [
+        "fcf48d8e-81eb-47ae-a08a-ee312acd89d6",
+        "f021675e-e29a-47b7-9c1a-22ab212ec889"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1200
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1661095079d24e1254",
+    "5d622760-e915-44f9-8ab0-4a882bc3ee1c"
+  ]
+}

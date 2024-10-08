@@ -1,0 +1,357 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "f2bf0faf-230e-4fb5-9d26-073d07e31aa6": {
+      "type": "section-rich-text",
+      "settings": {
+        "bg_color": "#ffffff",
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "custom_text_box_width": false,
+        "text_box_width": 1000,
+        "title": "Explore the Collection",
+        "title_alignment": "text-center",
+        "paragraph": "",
+        "paragraph_alignment": "center"
+      }
+    },
+    "template": {
+      "type": "section-custom-collection",
+      "blocks": {
+        "0d441b88-39ca-4a34-8077-6e1f27f805df": {
+          "type": "collection",
+          "settings": {
+            "image_left": "shopify://shop_images/WEBSITEMOOOOD.png",
+            "reverse_image": true,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "frontpage",
+            "anchorLink": "",
+            "second_image_on": false
+          }
+        },
+        "8232c51f-dd89-4399-afd9-a41003f0dacf": {
+          "type": "collection",
+          "settings": {
+            "reverse_image": false,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "home-page-2-v2",
+            "anchorLink": "",
+            "second_image_on": false,
+            "second_image": "shopify://shop_images/ORANGEMOOD.png"
+          }
+        },
+        "ea7308de-f229-43e1-8264-9e165c2fa754": {
+          "type": "collection",
+          "settings": {
+            "reverse_image": false,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "home-page-3",
+            "anchorLink": "",
+            "second_image_on": false
+          }
+        },
+        "collection_qV8HDG": {
+          "type": "collection",
+          "settings": {
+            "reverse_image": false,
+            "title": "",
+            "title_alignment": "text-center",
+            "collection": "home-page-4",
+            "anchorLink": "",
+            "second_image_on": false
+          }
+        },
+        "e5f411ae-8dac-4111-a166-967c38250a6e": {
+          "type": "mobile-collection",
+          "settings": {
+            "collection-mobile": "homepage-mobile"
+          }
+        }
+      },
+      "block_order": [
+        "0d441b88-39ca-4a34-8077-6e1f27f805df",
+        "8232c51f-dd89-4399-afd9-a41003f0dacf",
+        "ea7308de-f229-43e1-8264-9e165c2fa754",
+        "collection_qV8HDG",
+        "e5f411ae-8dac-4111-a166-967c38250a6e"
+      ],
+      "settings": {
+        "custom_section_settings_width": true,
+        "custom_width": 1150,
+        "width_force": 0,
+        "custom_card_settings": true,
+        "card_margins": 13,
+        "columns_per_page": 4
+      }
+    },
+    "1661148248777dfa53": {
+      "type": "sections-testimonials-custom",
+      "blocks": {
+        "8700ff5d-99ca-4d08-ad60-a580942fe395": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Burn For You is perfect for the season - I can't stop wearing it!”</p>",
+            "person": "- Lauren V.",
+            "button": true
+          }
+        },
+        "3f0d74fc-e7b1-4e02-848d-0e5055a6a274": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Twin Flame is crisp, clean, and powerful! It lingers on my skin all day and keeps pulling me in.”</p>",
+            "person": "- Madison H.",
+            "button": true
+          }
+        },
+        "07dce144-4eea-4bd0-9e5b-c31220fb4f34": {
+          "type": "select",
+          "settings": {
+            "star_rating": 5,
+            "title": "",
+            "quote": "<p>“Life of the Party is my confidence in a bottle! ”</p>",
+            "person": "- Sherry J.",
+            "button": true
+          }
+        }
+      },
+      "block_order": [
+        "8700ff5d-99ca-4d08-ad60-a580942fe395",
+        "3f0d74fc-e7b1-4e02-848d-0e5055a6a274",
+        "07dce144-4eea-4bd0-9e5b-c31220fb4f34"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1080,
+        "title": "",
+        "star_color": "#000000"
+      }
+    },
+    "7360d5b7-1453-44bc-9fa1-c71d7804f90b": {
+      "type": "section-double-block",
+      "blocks": {
+        "eaf89b57-c77b-43b8-8940-c39f1d5b1187": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Asset_5_1.png",
+            "bg_image_mobile": "shopify://shop_images/Asset_5_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different.</p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 26,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "a1f78bb2-639b-4a52-b5f7-54a976aa1313": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 380,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/Copy_of_Asset_7_1.png",
+            "bg_image_mobile": "shopify://shop_images/Copy_of_Asset_7_1_1.png",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "All 5 SENS fragrances are formulated clean",
+            "paragraph": "<p>5 SENS is focused on transparency in formulation and sourcing.</p>",
+            "button_text": "OUR INGREDIENTS",
+            "button_url": "shopify://pages/ingredients-we-never-use",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 24,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": false,
+            "button_background_color": "#000000",
+            "button_border_color": "#000000",
+            "button_color": "#ffffff",
+            "button_size_desktop": 14,
+            "button_size_mobile": 14,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 30,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "eaf89b57-c77b-43b8-8940-c39f1d5b1187",
+        "a1f78bb2-639b-4a52-b5f7-54a976aa1313"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350,
+        "class_id": ""
+      }
+    },
+    "16611487852fd35fbd": {
+      "type": "section-double-block",
+      "blocks": {
+        "8965957f-a43e-488d-9499-14ef40e6049c": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 370,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/talk.jpg",
+            "bg_image_mobile": "shopify://shop_images/mobile.jpg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "Talking the Talk,<br>\nWalking the Walk",
+            "paragraph": "<p>To us, talking sustainability and doing sustainability are very different. </p>",
+            "button_text": "OUR SUSTAINABILITY",
+            "button_url": "shopify://pages/sustainability",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 25,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": true,
+            "button_background_color": "#d8cfb8",
+            "button_border_color": "#d8cfb8",
+            "button_color": "#000000",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 20,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        },
+        "a4e09662-5ee9-4ca1-b2f1-ac4ec25a054b": {
+          "type": "select",
+          "settings": {
+            "inner_padding": 0,
+            "inner_padding_mobile": 0,
+            "desktop_height": 500,
+            "mobile_height": 370,
+            "bg_video": "",
+            "bg_image": "shopify://shop_images/clean.jpg",
+            "bg_image_mobile": "shopify://shop_images/mobile2.jpg",
+            "bg_color": "rgba(0,0,0,0)",
+            "box_bg_color": "rgba(0,0,0,0)",
+            "text_box_width": 460,
+            "text_box_width_mobile": 290,
+            "box_h_alignment": "center",
+            "box_v_alignment": "center",
+            "text_alignment": "center",
+            "title": "All 5 SENS fragrances are formulated clean",
+            "paragraph": "<p>5 SENS is focused on transparency in formulation and sourcing </p>",
+            "button_text": "OUR INGREDIENTS",
+            "button_url": "shopify://pages/ingredients-we-never-use",
+            "custom_settings_title": true,
+            "title_color": "#f5ede6",
+            "title_size": 30,
+            "title_size_mobile": 25,
+            "custom_settings_paragraph": true,
+            "paragraph_color": "#f5ede6",
+            "paragraph_size": 20,
+            "paragraph_size_mobile": 18,
+            "custom_settings_button": true,
+            "button_background_color": "#d8cfb8",
+            "button_border_color": "#d8cfb8",
+            "button_color": "#000000",
+            "button_size_desktop": 12,
+            "button_size_mobile": 12,
+            "button_radius": 0,
+            "padding_top_bottom": 15,
+            "padding_left_right": 20,
+            "padding_top_bottom_mobile": 15,
+            "padding_left_right_mobile": 30,
+            "ingredients_pop": false
+          }
+        }
+      },
+      "block_order": [
+        "8965957f-a43e-488d-9499-14ef40e6049c",
+        "a4e09662-5ee9-4ca1-b2f1-ac4ec25a054b"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1350,
+        "class_id": ""
+      }
+    }
+  },
+  "order": [
+    "f2bf0faf-230e-4fb5-9d26-073d07e31aa6",
+    "template",
+    "1661148248777dfa53",
+    "7360d5b7-1453-44bc-9fa1-c71d7804f90b",
+    "16611487852fd35fbd"
+  ]
+}

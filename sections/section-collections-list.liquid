@@ -1,0 +1,416 @@
+{% assign lazy_loading = section.settings.lazy_loading %}
+<div class="section-space">
+    <div class="list-Collections--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+        <h1 class="text-center"
+          {% if section.settings.title_custom %}
+          style="font-size: {{section.settings.title_size}}px;
+          color: {{section.settings.title_color}};
+          font-weight: {{section.settings.title_weight}};"
+          {% endif %} >{{ section.settings.title }}</h1>
+        <div class="flex flex-wrap align-center {{ section.settings.justify_content }} list-collection-wrapper">
+            {% for block in section.blocks %}
+              {% assign collection = collections[block.settings.collection] %}
+            <div class="mt-50 {{ section.settings.card_width }} relative {% if section.settings.card_m_auto %}m-auto{% endif %} card-wrapper"
+                style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+              <a class="underline-0" href="{{ collection.url }}">
+                  {% if collection.image != blank %}
+                  <img class="w-full" src="{{ collection.image | img_url: 'grande' }}" width="{{ collection.image.width }}" height="{{ collection.image.height }}" {% if lazy_loading %}loading="lazy"{% endif %} alt="{{ collection.image.alt | escape }}" >
+                  {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full' }}
+                  {% endif %}
+                  <div class="collection-card-info flex justify-center p-15"
+                  style="background-color:{{section.settings.card_info_bg_color}};">
+                  <h5 class="m-0 underline-0 text-center {% if section.settings.card_text_uppercase %}uppercase{% endif %}"
+                  style="color:{{section.settings.card_text_color}};
+                  font-size:{{section.settings.card_text_size}}px;">{% if collection.title != blank %}{{ collection.title }}{% else %}Collection title{% endif %}</h5>
+                  </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+
+  {% if section.settings.card_info_hover %}
+      .list-Collections--{{ section.id }} .collection-card-info:hover {
+        background-color:{{section.settings.card_bg_hover}}!important;
+      }
+      .list-Collections--{{ section.id }} .collection-card-info:hover h5 {
+        color:{{section.settings.card_text_hover}}!important;
+      }
+  {% endif %}
+
+  {% if section.settings.custom_section_settings_width %}
+    .list-Collections--{{ section.id }}.page-width {
+      max-width: {{ section.settings.custom_width }}px;
+      margin:auto;
+    }
+  {% endif %}
+
+@media (max-width:768px) {
+
+  {% if section.settings.title_custom %}
+      .list-Collections--{{ section.id }} h1 {
+        font-size: {{section.settings.title_mobile_size}}px!important;
+      }
+  {% endif %}
+
+  .list-Collections--{{ section.id }} .card-wrapper {
+    padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+    padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+    {% if section.settings.card_width_mobile %}
+    width:100%;
+    {% endif %}
+  }
+
+  .list-Collections--{{ section.id }} .list-collection-wrapper {
+    justify-content:{{ section.settings.justify_content_mobile }};
+  }
+
+  .list-Collections--{{ section.id }} .collection-card-info h5 {
+    font-size:{{section.settings.card_text_size_mobile}}px!important;
+  }
+
+}
+    
+</style>
+
+  {% schema %}
+    {
+      "name": "List of Collections",
+      "max_blocks": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "What brings you to our store today?"
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width",
+          "label": "Full Width?",
+          "info": "Choose if section is full width or confined within the global Page Width settings.",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "custom_section_settings_width",
+          "label": "Custom Inner Width",
+          "info": "Override default global page width.",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "custom_width",
+          "min": 600,
+          "max": 1600,
+          "step": 10,
+          "unit": "px",
+          "label": "Custom Width",
+          "default": 1240
+        },
+        {
+          "type": "select",
+          "id": "justify_content",
+          "label": "Justify Cards Desktop",
+          "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+          "options": [
+          {
+              "value": "justify-start",
+              "label": "Start"
+          },
+          {
+              "value": "justify-center",
+              "label": "Center"
+          },
+          {
+              "value": "justify-between",
+              "label": "Spaced Between"
+          },
+          {
+              "value": "justify-end",
+              "label": "End"
+          }
+          ],
+          "default": "justify-between"
+        },
+        {
+          "id": "card_m_auto",
+          "type": "checkbox",
+          "label" :"Turn on margin:auto",
+          "default": false,
+          "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes."
+        },
+        {
+          "type": "select",
+          "id": "justify_content_mobile",
+          "label": "Justify Cards Mobile",
+          "info": "(Max 768px)",
+          "options": [
+          {
+              "value": "flex-start",
+              "label": "Start"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "space-between",
+              "label": "Spaced Between"
+          },
+          {
+              "value": "flex-end",
+              "label": "End"
+          }
+          ],
+          "default": "space-between"
+        },
+        {
+          "type": "select",
+          "id": "card_width",
+          "label": "Card Width Desktop",
+          "info": "(769px+)",
+          "options": [
+          {
+              "value": "col-20",
+              "label": "20%"
+          },
+          {
+              "value": "col-25",
+              "label": "25%"
+          },
+          {
+              "value": "col-30",
+              "label": "30%"
+          },
+          {
+              "value": "col-50",
+              "label": "50%"
+          }
+          ],
+          "default": "col-25"
+        },
+        {
+          "id": "card_width_mobile",
+          "type": "checkbox",
+          "label" :"Full Width Card for Mobile",
+          "default": false,
+          "info": "Override default theme settings of 50%. (Max 768px)."
+        },
+        {
+          "type": "header",
+          "content": "Lazy Loading"
+        },
+        {
+          "id": "lazy_loading",
+          "type": "checkbox",
+          "label" :"Turn On",
+          "default": false,
+          "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+        },
+        {
+          "type": "header",
+          "content": "Card Info Padding Desktop"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "header",
+          "content": "Card Info Padding Mobile"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "header",
+          "content": "Collection Card Styles"
+        },
+        {
+          "id": "card_info_bg_color",
+          "type": "color",
+          "label": "Title Background",
+          "default": "#000"
+        },
+        {
+          "id": "card_text_color",
+          "type": "color",
+          "label": "Text Title Color",
+          "default": "#fff"
+        },
+        {
+          "id": "card_info_hover",
+          "type": "checkbox",
+          "label" :"Turn on Hover Effect",
+          "default": false
+        },
+        {
+          "id": "card_bg_hover",
+          "type": "color",
+          "label": "Title Background Hover",
+          "default": "#fff"
+        },
+        {
+          "id": "card_text_hover",
+          "type": "color",
+          "label": "Text Title Hover",
+          "default": "#000"
+        },
+        {
+          "type": "range",
+          "id": "card_text_size",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Font Size Desktop",
+          "default": 20,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "card_text_size_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Card Font Size Mobile",
+          "default": 16,
+          "info": "Max 768px"
+        },
+        {
+          "id": "card_text_uppercase",
+          "type": "checkbox",
+          "label" :"Turn on Card Text Uppercase",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Section Title"
+        },
+        {
+          "id": "title_custom",
+          "type": "checkbox",
+          "label" :"Add Custom Settings",
+          "default": false,
+          "info": "Override settings applied in main 'Theme Settings' area for typography, change below."
+        },
+        {
+          "id": "title_color",
+          "type": "color",
+          "label" :"Color",
+          "default": "#1c1c1c"
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 42,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "title_mobile_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 24,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "range",
+          "id": "title_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "unit": "px",
+          "label": "Font Weight",
+          "default": 300,
+          "info": "Universal on all devices"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "collection",
+          "name": "Collection",
+          "settings": [
+            {
+              "type": "collection",
+              "id": "collection",
+              "label": "Collection"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "category": "Collection",
+          "name": "List of Collections",
+          "settings": {},
+          "blocks": [
+            {
+              "type": "collection"
+            },
+            {
+              "type": "collection"
+            },
+            {
+              "type": "collection"
+            },
+            {
+              "type": "collection"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}
+  

@@ -1,0 +1,156 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "turn_on_title": false,
+        "title_alignment": "text-center",
+        "turn_on_page_content": false,
+        "turn_off_padding_top": false,
+        "turn_off_padding_bottom": false
+      }
+    },
+    "1661095079d24e1254": {
+      "type": "section-hero",
+      "settings": {
+        "full_width": true,
+        "custom_section_settings_width": false,
+        "custom_width": 1240,
+        "inner_padding": 0,
+        "inner_padding_mobile": 0,
+        "desktop_height": 320,
+        "mobile_height": 240,
+        "bg_video": "",
+        "bg_image": "shopify://shop_images/bg_Story.jpg",
+        "bg_image_mobile": "shopify://shop_images/bg_Story_mobile.jpg",
+        "bg_color": "#efefef",
+        "box_bg_color": "rgba(0,0,0,0)",
+        "text_box_width": 620,
+        "text_box_width_mobile": 350,
+        "box_h_alignment": "center",
+        "box_v_alignment": "center",
+        "text_alignment": "center",
+        "title": "FROM US TO YOU",
+        "paragraph": "<p>Capturing moods, inspiring moments.<br/>Personal scents to reinvent your ever-changing aura.</p>",
+        "button_text": "",
+        "button_url": "",
+        "custom_settings_title": true,
+        "title_color": "#dfc8b7",
+        "title_size": 45,
+        "title_size_mobile": 30,
+        "custom_settings_paragraph": true,
+        "paragraph_color": "#dfc8b7",
+        "paragraph_size": 25,
+        "paragraph_size_mobile": 20,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "166109584327ea32c3": {
+      "type": "section-image-text",
+      "settings": {
+        "bg_color": "#ffffff",
+        "gradient": "",
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1250,
+        "custom_settings_inner_padding": false,
+        "custom_padding": 27,
+        "image": "shopify://shop_images/our-story_5fcf12ff-ca01-4d07-b4b9-78b1672571b2.png",
+        "lazy-loading": false,
+        "text_alignment": "text-left",
+        "subtitle": "",
+        "title": "Scent with love from our founder:",
+        "paragraph": "<p>Fragrance and I have been in an inconsistent, on-again-off-again relationship for as long as I can remember. From the duty-free perfume souvenirs my dad would haul back from his abroad business trips for my mother, to savoring my very first signature scent at the age of 16 to the very last spritz, fragrance has always been something laden with love. But, just as my fragrance fling was reaching its peak and I had graduated from a singular scent to a painstakingly crafted personal collection -  an autoimmune disease threw a spanner in the works. Suddenly, I developed a serious amount of allergies as well as some severe reactions to my once-loved beauty stash and accumulated perfumes. </p><p>At this point, my only choice was to start from square one. When met with limited options on my healing journey, I made a choice to make my own space in the beauty world - co-founding the brand Wander Beauty to specialize in creating effortless, clean essentials that you can reach for every day, wherever you wander. I was enamored and inspired by the world of clean makeup and skincare, but my long-lost liaison with fragrance was still on my mind. </p><p>The catalyst for my head-over-heels free fall into the world of perfume was a 5 day trip to Paris and a subsequent meeting with a friend’s mother who - to put it plainly - smelled absolutely amazing. And on the second day (and the third, fourth, fifth!) I found a heavenly smell radiating off of her over and over again in totally different ways. I realized that the enigmatic air about her that seemed to always effortlessly embody the current mood - a walk along the Seine, red wine-stained dinners, a cappuccino on the go - wasn’t just captured in her revolving wardrobe or hairdos but it solely lied within her scent. Equipped with the right fragrance, she punctuated every occasion with her aura and tethered each moment to an unmistakable mood.  And just like that, my idea of personal fragrance was revolutionized forever. </p><p>In my 5th venture as an entrepreneur, 5 SENS represents a well-rounded, truly sensory experience that goes beyond the boundaries of traditional perfume. This is fragrance reimagined, made to capture your ever-changing energy and inspire endless moments. In the end, I’m glad to say I can (finally) wake up and smell the roses (and the citrus’ and gourmands and the musk). </p>",
+        "button_text": "",
+        "button_url": "",
+        "custom_code": "",
+        "reverse": false,
+        "custom_text_box_width": false,
+        "text_box_width": 400,
+        "box_alignment": "m-auto",
+        "inner_padding": 70,
+        "inner_padding_mobile": 0,
+        "custom_settings_title": false,
+        "title_color": "#000000",
+        "title_size": 40,
+        "title_size_mobile": 20,
+        "custom_settings_subtitle": false,
+        "subtitle_color": "#000000",
+        "subtitle_size": 14,
+        "subtitle_size_mobile": 14,
+        "custom_settings_paragraph": false,
+        "paragraph_color": "#000000",
+        "paragraph_size": 14,
+        "paragraph_size_mobile": 14,
+        "custom_settings_button": false,
+        "button_background_color": "#000000",
+        "button_border_color": "#000000",
+        "button_color": "#ffffff",
+        "button_size_desktop": 14,
+        "button_size_mobile": 14,
+        "button_radius": 0,
+        "padding_top_bottom": 15,
+        "padding_left_right": 30,
+        "padding_top_bottom_mobile": 15,
+        "padding_left_right_mobile": 30
+      }
+    },
+    "1661850595462c01d1": {
+      "type": "section-double-text-image",
+      "blocks": {
+        "ea1e4da7-e4e6-460c-99fb-e872cf9d7af9": {
+          "type": "slider-left",
+          "settings": {
+            "title": "The Essence Behind 5 SENS",
+            "paragraph": "At 5 SENS, we believe in a little serendipity. From the brand's conception to its coming-of-age, the number 5 has been omnipresent: 5 days spent inspired in Paris, the 5th company of our Founder’s entrepreneur journey, and 5 core eau de perfumes that strive to ignite all 5 senses. What’s more, the number 5 is tied to mercury - representing spiritual growth, self-confidence, and the senses. Here’s to a brand founded on love, trust, and some magic.",
+            "image_left": "shopify://shop_images/left.jpg"
+          }
+        },
+        "1825eedb-2cf4-40ff-aba4-645d605a04d3": {
+          "type": "slider-right",
+          "settings": {
+            "image_right": "shopify://shop_images/bigger.png",
+            "image_right_bg": "shopify://shop_images/right.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "ea1e4da7-e4e6-460c-99fb-e872cf9d7af9",
+        "1825eedb-2cf4-40ff-aba4-645d605a04d3"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": false,
+        "custom_width": 1310
+      }
+    }
+  },
+  "order": [
+    "template",
+    "1661095079d24e1254",
+    "166109584327ea32c3",
+    "1661850595462c01d1"
+  ]
+}

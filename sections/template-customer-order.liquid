@@ -1,0 +1,170 @@
+<div class="page-width">
+
+    <div class="orderForm bg-white p-25 bg-white border-1 shadow-lg">
+
+        <div class="flex items-start justify-between">
+            <div>
+                <h1 class="mt-0">Order {{ order.name }}</h1>
+                <p>Placed on {{ order.created_at | date: format: 'date' }}</p>
+                <p>{{ order.financial_status_label }}</p>
+            </div>
+          <div class="text-right"><a class="w-full" href="{{ routes.account_url }}"><div>Back to account</div></a></div>
+    </div>
+
+    <div class="flex flex-wrap justify-between">
+        <div class="col-75">
+            {% for line_item in order.line_items %}
+            <div class="w-full p-15 flex justify-start border-1 mb-10 orderBox">
+                <div class="imgWrap">
+                    {% if line_item.image %}
+                        <img class="w-full" src="{{ line_item.image | img_url: 'large' }}" alt="{{ line_item.image.alt }}">
+                        {% else %}
+                            {{ 'product-1' | placeholder_svg_tag: 'w-300' }}
+                    {% endif %}
+                </div>
+
+                <div class="col-25 orderDeets">
+                    <h3 class="m-0 mb-5">{{ line_item.title | link_to: line_item.product.url }}</h3>
+                    <p class="m-0 mb-5">Price: {{ line_item.original_price | money }}</p>
+                    <p class="m-0 mb-5">Quantity: {{ line_item.quantity }}</p>
+                    <p class="m-0 weight-700">Total: {{ line_item.final_line_price | money }}</p>
+                </div>
+
+            </div>
+            
+    {% endfor %}
+        </div>
+                <div class="col-25 orderInfo w-full pl-10">
+                  <div class="mb-50">
+                    <h3 class="mt-0">Delivery address</h3>
+
+                            <p>Address 1: {{ order.shipping_address.address1 }}</p>
+                            <p>Address 2: {{ order.shipping_address.address2 }}</p>
+                            <p>Street: {{ order.shipping_address.street }}</p>
+                            <p>Province: {{ order.shipping_address.province }}</p>
+                            <p>City: {{ order.shipping_address.city }}</p>
+                            <p>ZIP: {{ order.shipping_address.zip }}</p>
+                            <p>Country: {{ order.shipping_address.country }}</p>
+                  </div>
+                  
+            <div class="fulfillment mb-50 w-full">
+                <h3 class="mb-0">Fulfillment</h3>
+
+                {% if line_item.successfully_fulfilled_quantity > 0 %}
+                    <p>We have fulfilled {{ line_item.successfully_fulfilled_quantity }} item(s) of this order</p>
+                    <p>Tracking company: {{ line_item.fulfillment.tracking_company }}</p>
+                    <p>Tracking number: {{ line_item.fulfillment.tracking_number }}</p>
+
+                    <a class="button" target="_blank" href="{{ line_item.fulfillment.tracking_url }}">Track Order</a>
+                    {% else %}
+                        <p>This item is not yet fulfilled</p>
+                {% endif %}
+            </div>
+                  
+                  
+        <div class="mb-50 w-full">
+            <h3>Billing Address</h3>
+
+            {{ order.billing_address | format_address }}
+        </div>
+                  
+       <div class="mb-50 w-full">
+            <h3>Payment Infomation</h3>
+
+            {% for transaction in order.transactions %}
+                <div>
+                    {% assign credit_card_company = transaction.payment_details.credit_card_company %}
+                    {% assign credit_card_last_four_digits = transaction.payment_details.credit_card_number %}
+
+                    {% if credit_card_company %}
+                        <p class="mb-0 mt-0">{{ credit_card_company }}</p>
+                        <p class="mb-0 mt-0">{{ credit_card_last_four_digits }}</p>
+
+                        {% case transaction.status_label %}
+                                
+                        {% endcase %}
+                        <p class="underline italic mt-0">{{ transaction.status_label }}</p>
+                        {% else %}
+                            <p>This order was manually placed by {{ shop.name }}</p>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        </div>
+                  
+        <div class="w-full">
+            <p>Subtotal: {{ order.subtotal_price | money }}</p>
+            <p>Shipping: {{ order.shipping_price | money }}</p>
+            <p>Total: {{ order.total_price | money }}</p>
+        </div>
+                  
+                </div>
+
+</div>
+    </div>
+
+
+</div>
+
+<style>
+
+    .orderInfo {
+        padding-left:15px;
+    }
+
+    .imgWrap {
+        width:200px;
+    }
+
+    .orderDeets {
+        padding-left:20px
+    }
+  
+ @media (max-width:768px) {
+
+    .orderForm {
+        padding-left:5px;
+        padding-right:5px;
+    }
+      
+  .orderInfo {
+    width: 100%;
+    max-width:100%;
+    display:flex;
+     flex-wrap:wrap;
+     justify-content:space-between;
+     padding-left:0;
+  }
+
+  .orderInfo {
+    width:100%!important;
+  }
+   
+ }
+  
+  
+   @media (max-width:480px) {
+
+    .imgWrap {
+        width:100px;
+    }
+        
+   .orderDeets {
+     padding-left:10px;
+   }
+     
+     .orderBox h3, .orderInfo h3 {
+       font-size:14px;
+     }
+     
+       .orderBox p, .orderInfo p {
+       font-size:12px;
+     }
+
+     .orderInfo .mb-50 {
+        margin-bottom:0px;
+     }
+   
+ }
+  
+</style>

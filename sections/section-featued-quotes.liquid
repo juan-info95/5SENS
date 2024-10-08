@@ -1,0 +1,228 @@
+<div class="section-space">
+  <div class="featured-quotes--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %} gallery relative"> 
+          <h2 class="{{ section.settings.title_alignment }}"
+            {% if section.settings.title_custom %}
+            style="font-size: {{section.settings.title_size}}px;
+                    color:{{section.settings.title_color}};"{% endif %}>
+                    {{ section.settings.title }}</h2>
+      <div class="swiper-container featured-quotes-slider">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide">
+                <div class="text">{{ block.settings.title }}</div>
+              </div>
+          {% endfor %}
+          </div>
+      </div>
+      <div class="swiper-container featured-quotes-thumbs">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide"><img src="{{ block.settings.image | img_url: '200x' }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" alt="{{ block.settings.image.alt | escape }}"></div>
+              {% endfor %}
+          </div>
+      </div>
+  </div>
+</div>
+
+<style>
+
+  .featured-quotes--{{ section.id }} .swiper-slide .text p {
+            font-size: {{section.settings.quote_size}}px!important;
+            text-align: {{ section.settings.quote_alignment }};
+        }
+  
+  .featured-quotes--{{ section.id }} .text {
+    max-width: {{section.settings.text_box_width}}px;
+  }
+
+{% if section.settings.custom_section_settings_width %}
+    .featured-quotes--{{ section.id }}.page-width {
+      max-width: {{ section.settings.custom_width }}px;
+      margin:auto;
+    }
+
+
+    @media (max-width:768px) {
+      .featured-quotes--{{ section.id }} .swiper-slide .text p {
+            font-size: {{section.settings.quote_mobile_size}}px!important;
+        }
+    }
+
+{% endif %}
+
+   {% if section.settings.title_custom %}
+    @media (max-width:768px) {
+      .featured-quotes--{{ section.id }} h2 {
+            font-size: {{section.settings.title_mobile_size}}px!important;
+    }
+  }
+  {% endif %}
+
+</style>
+
+{% schema %}
+      {
+        "name": "Featured Quotes",
+        "settings": [
+        {
+          "type": "checkbox",
+          "id": "custom_section_settings_width",
+          "label": "Custom Width?",
+          "info": "Override global Page Width settings.",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "custom_width",
+          "min": 960,
+          "max": 1920,
+          "step": 10,
+          "unit": "px",
+          "label": "Custom Width",
+          "default": 1240
+        },
+        {
+            "id": "title",
+            "type": "text",
+            "label" :"Title",
+            "default": "Excepteur sint"
+        },
+        {
+          "type": "select",
+          "id": "title_alignment",
+          "label": "Title Alignment",
+          "options": [
+          {
+              "value": "text-left",
+              "label": "Left"
+          },
+          {
+              "value": "text-center",
+              "label": "Center"
+          },
+          {
+              "value": "text-right",
+              "label": "Right"
+          }
+          ],
+          "default": "text-center"
+        },
+        {
+          "type": "range",
+          "id": "text_box_width",
+          "min": 100,
+          "max": 2000,
+          "step": 20,
+          "unit": "px",
+          "label": "Slider Text Box Width",
+          "default": 600
+        },
+        {
+          "id": "title_custom",
+          "type": "checkbox",
+          "label" :"Add Custom Settings",
+          "default": false,
+          "info": "Override settings applied in main 'Theme Settings' area, change below."
+        },
+        {
+          "id": "title_color",
+          "type": "color",
+          "label" :"Color",
+          "default": "#1c1c1c"
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 42,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "title_mobile_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 24,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "header",
+          "content": "Quote Settings"
+        },
+        {
+          "type": "select",
+          "id": "quote_alignment",
+          "label": "Title Alignment",
+          "options": [
+          {
+              "value": "left",
+              "label": "Left"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "right",
+              "label": "Right"
+          }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "id": "quote_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 18,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "quote_mobile_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 16,
+          "info": "(Max 768px)"
+        }
+
+   ],
+    "presets": [
+        {
+           "name": "Featured Quotes"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "custom",
+        "name": "Quote",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Logo"
+          },
+          {
+            "type": "richtext",
+            "id": "title",
+            "label": "Quote",
+            "default": "<p>Donec eget molestie diam, non scelerisque urna. Cras et velit condimentum, egestas urna luctus, facilisis ex.</p>"
+          }
+        ]
+      }
+    ]
+}
+{% endschema %}

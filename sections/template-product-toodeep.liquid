@@ -1,0 +1,1588 @@
+<script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+<script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+{{ 'product.min.css' | asset_url | stylesheet_tag }}
+<noscript>{{ 'product.min.css' | asset_url | stylesheet_tag }}</noscript>
+
+{% assign selected_variant = product.selected_or_first_available_variant %}
+{% assign count = 0 %}
+  <div class="page-width template-product-wrap m-auto template-product__{{ product.title | handleize }}" x-data="{ ingredients: false }" x-cloak>
+    <div class="flex flex-wrap justify-between">
+      <div class="flex direction-column product-information-wrap product__mobile-info">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'product-status' %}
+              <span class="name_deep-status">{{ block.settings.product_status_name }}</span>
+            {% when 'title' %}
+              {% assign product_title_desktop = block.settings.product_title_size %}
+              {% assign product_title_mobile = block.settings.product_title_size_mobile %}
+              {% assign product_title_color = block.settings.product_title_color %}
+              <div class="product-title">
+                <h1 class="m-0">{{ product.title }}</h1>
+                <div class="yotpo-widget-instance" data-yotpo-instance-id="245384" data-yotpo-product-id="{{product.id}}"></div>
+              </div>
+            {% when 'fragrance-family' %}
+              {% unless product.tags contains "isGifCard" %}
+                <div class="fragrance_info">
+                  <p><span class="default_color">FRAGRANCE FAMILY :</span> <span class="frag_family">{{ block.settings.fragrance_family }}</span></p>
+                  <p><span class="default_color">FRAGRANCE TYPE :</span> <span class="frag_family">{{ block.settings.fragrance_type | replace: '-', ' ' | replace: '_', ' ' }}</span></p>
+                </div>
+              {% endunless %}
+          {% endcase %}
+        {% endfor %}
+      </div>
+      <div class="product--medias col-50-stacked relative">
+        {% if section.settings.product_media_layout == 'media_default' %}
+          {% unless product.tags contains 'bundle' or product.tags contains 'mood-journal' %}
+            <div class="w-full pdp-variant-image">
+              <img 
+                src="{{ selected_variant.featured_image | img_url: 'original' }}" 
+                alt="{{ media.preview_image.alt }}"
+                loading="lazy" 
+                height="{{ media.height }}" 
+                width="{{ media.width }}"
+              >
+            </div>
+          {% endunless %}
+          
+          {% unless product.tags contains "isGifCard" %}
+            <div class="max--768--hide">
+              {% for media in product.media %}
+                <div 
+                  data-media="{{ media.media_type }}" 
+                  class="w-full pdp-image {% unless product.tags contains 'bundle' or product.tags contains 'mood-journal' %}{% if forloop.last %}hidden{% endif %}{% endunless %} {% if media.media_type == 'video' %}pdp-video{% endif %} {{ media.preview_image.alt }}"
+                >
+                  {% render 'product-media', media: media %}
+                </div>
+              {% endfor %}
+              {% comment %} {% if section.settings.accordion_below_images %}
+          {% if forloop.index0 != 1 and forloop.index0 != 2 %}{% endif %}
+                <div class="accordion max--768--hide">
+                  {% render 'accordion' %}
+                </div>
+              {% endif %} {% endcomment %}
+            </div>
+          {% endunless %}
+
+          <div class="max-width-768 min-769--hide product-slider--wrap">
+            <div class="swiper relative">
+              <div class="swiper-wrapper">
+                {% unless product.tags contains 'bundle' or product.tags contains 'mood-journal' %}
+                  <div class="swiper-slide overflow-hidden {{ media.preview_image.alt }}">
+                    <img src="{{ selected_variant.featured_image | img_url: 'original' }}" alt="{{ media.preview_image.alt }}" loading="lazy" height="{{ media.height }}" width="{{ media.width }}">
+                  </div>
+                {% endunless %}
+                {% for media in product.media %}
+                  {% if forloop.index0 != 1 and forloop.index0 != 2 %}
+                    {% if media.preview_image.alt != 'sustemtability-desktop' %}
+                      <div class="swiper-slide overflow-hidden">
+                        {% render 'product-media', media: media %}
+                      </div>
+                    {% endif %}
+                {% endif %}
+                {% endfor %}
+              </div>
+              {% if section.settings.show_arrows %}
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+              {% endif %}
+            </div>
+            {% if section.settings.show_pagination %}
+              <div class="swiper-pagination"></div>
+            {% endif %}
+            
+          </div>
+        {% else %}
+          <div class="w-full {% if section.settings.slider_sticky %}sticky top-20{% endif %} product-slider--wrap">
+            <div class="swiper relative">
+              <div class="swiper-wrapper">
+                {% for media in product.media %}
+                <div class="swiper-slide overflow-hidden">
+                  {% render 'product-media', media: media %}
+                </div>
+                {% endfor %}
+              </div>
+              {% if section.settings.show_arrows %}
+                <div class="swiper-button-prev max--768--hide"></div>
+                <div class="swiper-button-next max--768--hide"></div>
+              {% endif %}
+              {% if section.settings.show_pagination %}
+                <div class="swiper-pagination"></div>
+              {% endif %}
+            </div>
+          </div>          
+        {% endif %}
+
+        {% comment %}
+        {% unless product.metafields.custom.sustainability_image == blank %}
+          {% assign sustainability_image = product.metafields.custom.sustainability_image %}
+          {% assign sustainability_image_url = sustainability_image | image_url %}
+          <div class="product-sustentabily">
+            <img 
+              src="{{ sustainability_image_url }}"
+              alt="{{ sustainability_image.alt }}"
+              width="{{ sustainability_image.width }}"
+              height="{{ sustainability_image.height }}"
+              loading="lazy" />
+          </div>
+        {% endunless %}
+        {% endcomment %}
+      </div>
+
+      <div class="w-full col-50-stacked relative">
+        <div class="product--information {% if section.settings.product_info_sticky %}sticky top-20{% endif %}">
+          {% form 'product', product, id: 'product-form', novalidate: 'novalidate' %}
+            {% comment %} {{ debugger }} {% endcomment %}
+            <input type="hidden" name="id" value="{{ selected_variant.id }}">
+            <div class="flex direction-column product-information-wrap product__desktop-info">
+              {% for block in section.blocks %}
+              {% case block.type %}
+              {% when 'vendor' %}
+                {% unless product.tags contains 'bundle' %}
+                  <div class="mt-10 text-vendor">
+                    {% assign size_text_desktop = block.settings.text_sub_text_size %}
+                    {% assign size_text_mobile = block.settings.text_sub_text_size_mobile %}
+                    {% assign size_text_color = block.settings.text_sub_text_color %}
+                    {{ block.settings.title | replace: '<p', '<p class="m-0"' }}
+                  </div>
+              {% endunless %}
+              {% when 'title' %}
+                {% assign product_title_desktop = block.settings.product_title_size %}
+                {% assign product_title_mobile = block.settings.product_title_size_mobile %}
+                {% assign product_title_color = block.settings.product_title_color %}
+                <div class="product-title">
+                  <h1 class="m-0">{{ product.title }}</h1>
+                    {% assign original_handle = product.handle %}
+                    {% assign _handle = original_handle | split: '-set' | first %}
+                    {% if original_handle contains '-set' %}
+                      {% assign handle_product = _handle %}
+                    {% else %}
+                      {% assign handle_product = original_handle %}
+                    {% endif %}
+                    {% assign _product = all_products[handle_product] %}
+                  <div class="yotpo-widget-instance" data-yotpo-instance-id="245384" data-yotpo-product-id="{{_product.id}}"></div>
+                </div>
+              {% when 'product-status' %}
+                <span class="name_deep-status">{{ block.settings.product_status_name }}</span>
+              {% when 'fragrance-family' %}
+                {% unless product.tags contains "isGifCard" %}
+                  <div class="fragrance_info">
+                    <p><span class="default_color">FRAGRANCE FAMILY :</span> <span class="frag_family">{{ block.settings.fragrance_family }}</span></p>
+                    <p><span class="default_color">FRAGRANCE TYPE :</span> <span class="frag_family">{{ block.settings.fragrance_type | replace: '-', ' ' | replace: '_', ' ' }}</span></p>
+                  </div>
+                {% endunless %}
+
+              {% when 'price' %}
+              {% assign product_price_desktop = block.settings.product_price_size %}
+                {% assign product_price_mobile = block.settings.product_price_mobile %}
+                {% assign product_price_color = block.settings.product_price_color %}
+              {% assign product_price_sale_desktop = block.settings.product_price_sale_size %}
+                {% assign product_price_sale_mobile = block.settings.product_price_sale_mobile %}
+                {% assign product_price_sale_color = block.settings.product_price_sale_color %}
+              <div id="price-{{ section.id }}" class="price--wrap mt-10">
+                {% assign product_price = selected_variant %}
+                <span class="price strike">{{ selected_variant.compare_at_price | money }}</span>
+                <span class="price">{{ selected_variant.price | money }}</span>
+
+                {% if block.settings.show_inventory_left %}
+                <p class="mb-0">{{ selected_variant.inventory_quantity }} 
+                  {% if block.settings.inventory_left_custom_text != blank %}
+                  {{ block.settings.inventory_left_custom_text }}
+                  {% else %}
+                  Left!
+                  {% endif %}
+                </p>
+                {% endif %} 
+
+                {% if selected_variant.price < product_price.compare_at_price %}
+                <span class="saleBadge p-10-15 absolute top-10 right-0">Sale</span>
+                {% endif %}
+              </div>
+
+              {% when 'variant_selector' %}
+              <div>
+                {% unless product.has_only_default_variant %}
+
+                {% if block.settings.variant_look == 'dropdown' %}
+
+                <variant-selector data-url=""{{ product.url }} data-section="{{ section.id }}">
+                  {% for option in product.options_with_values %}
+                  <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</label>
+
+                  <div class="mt-10">
+                    <select 
+                            name="options[{{ option.name | escape }}]"
+                            id="Option-{{ section.id }}-{{ forloop.index0 }}" 
+                            class="w-full select varitantSelect"
+                            >
+
+                      {% for value in option.values %}
+                      <option value="{{ value | escape }}"
+                              {% if option.selected_value == value %}
+                              selected= "selected" 
+                              {% endif %}
+                              >
+                        {{ value }}
+                      </option>
+                      {% endfor %}
+
+                    </select>
+                  </div>
+
+                  <script type="application/json">
+                    {{ product.variants | json }}
+                  </script>
+
+                  {% endfor %}
+                </variant-selector>
+
+                {% else %}
+
+                <div class="swatches">
+
+                  {% render 'swatch' %}
+
+                </div>
+
+                {% endif %}
+
+                {% endunless %}
+              </div>
+
+              {% when 'quantity' %}
+              {% assign atc_bg_hover = block.settings.atc_bg_hover_color %}
+              {% assign atc_text_size_mobile = block.settings.atc_text_size_mobile %}
+
+              {% if product.selected_or_first_available_variant.price > 0 %}
+                <div class="{% if section.settings.flex_qtf_atc %} flex items-center {% endif %}">
+
+                  {% if block.settings.show_quantity_label %}
+                  <label>Quantity</label>
+                  {% endif %}
+                  {% if block.settings.side_by_side %}
+                  <div class="flex {% if block.settings.reversed %}row-reverse{% endif %}">
+                    {% endif %}
+                  <div class="qtyButtonWrapProduct">
+
+                    <div class="qty flex items-center">
+                      <span class="flex items-center justify-center">&ndash;</span>
+                      <input name="quantity" id="Quantity-{{ section.id }}" value="1" min="1" class="w-full">
+                      <span class="flex items-center justify-center">+</span>
+                    </div>
+                  </div>
+
+                  <div class="addToCartWrapper w-full h-full">
+                    {%- if product.selected_or_first_available_variant.available -%}
+                      <button 
+                        id="addToCartButton" 
+                        type="submit" 
+                        name="add" 
+                        class="button w-full js-my-cart-open relative"
+                        style="
+                          background-color: {{block.settings.atc_background_color}};
+                          color: {{block.settings.atc_text_color}};
+                          font-weight: {{block.settings.atc_weight}};
+                          font-size: {{block.settings.atc_text_size}}px;"
+                        {% if selected_variant.available == false %}
+                          disabled
+                        {% endif %}
+                        
+                      >
+                        <span>
+                          <span class="flex items-center justify-between">
+                            {%- if product.selected_or_first_available_variant.available -%}
+                              <span id="addCartText">ADD TO BAG</span>
+                              <div id="price-{{ section.id }}" class="priceWrap ml-5">
+                                {% assign product_price = selected_variant %}
+                                <span class="price strike">{{ selected_variant.compare_at_price | money | remove: '.00' }}</span>
+                                <span class="price">{{ selected_variant.price | money | remove: '.00'}}</span>
+                              </div>
+                            {%- else -%}
+                              <span id="soldCartText text center">SOLD OUT</span>
+                            {%- endif -%}
+                          </span>
+                        </button>
+                        <div
+                          id="addToCartNotificationButton"
+                          class="button w-full relative"
+                          style="
+                            background-color: {{ block.settings.atc_background_color }};
+                            color: {{ block.settings.atc_text_color }};
+                            font-weight: {{ block.settings.atc_weight }};
+                            font-size: {{ block.settings.atc_text_size }}px;"
+                          {% if selected_variant.available == false %}
+                            disabled
+                          {% endif %}
+                          data-product-title="{{ product.title }}"
+                        >
+                          <span>
+                            <span class="flex items-center justify-between">
+                              <span id="addCartText">ADD TO BAG</span>
+                              <div id="price-{{ section.id }}" class="priceWrap ml-5">
+                                {% assign product_price = selected_variant %}
+                                <span class="price strike">{{ selected_variant.compare_at_price | money | remove: '.00' }}</span>
+                                <span class="price">{{ selected_variant.price | money | remove: '.00'}}</span>
+                              </div>
+                            </span>
+                          </span>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                    {% if block.settings.side_by_side %}
+                      </div>
+                    {% endif %}
+
+                    <a class="klaviyo-bis-trigger hidden" href="#">Join the Waitlist</a>
+
+                    <script type="text/javascript">
+                      function addToCartEvent() {
+                        document.querySelector('cart-drawer').dataset.open = 'true';
+                      }
+                      var currentProduct = {{ product | json }};
+                      if(currentProduct.available) {
+                        document.querySelector('.klaviyo-bis-trigger').classList.add('hidden');
+                      } else {
+                        document.querySelector('.klaviyo-bis-trigger').classList.remove('hidden');
+                      }
+                    </script>
+                  </div>
+
+                {% if block.settings.show_dynamic_checkout_buttons %}
+                  <div class="mt-10">
+                    {{ form | payment_button }}
+                  </div>
+                {% endif %}
+
+                <br>
+                <div class="pdp-afterpay"></div>
+              {% endif %} 
+
+              <div data-ajax-cart-messages="form" class="text-center">
+                <!-- Errors and messages appear here -->
+              </div>
+              <div {% if selected_variant.available == false %} style="display:block;" {% else %}  style="display:none;"  {% endif %}id="product-form-contact">
+                {% render 'contact' %}
+              </div>
+
+              {% when 'description' %}
+              {% assign description_size = block.settings.description_size %}
+              {% assign description_size_mobile = block.settings.description_size_mobile %}
+              {% assign description_color = block.settings.description_color %}
+              <div class="mt-10 product-description">
+                {{ product.description }}
+              </div>
+
+              {% when 'accordion' %}
+              {% assign count = count | plus: 1 %}
+            <div class="mt-10">
+              <div class="flex justify-center w-full">
+                <div class="bg-white border-w-1 border-light-grey w-full" 
+                    x-data="{selected:{% if block.settings.accordion_open %}1{% else %}0{% endif %}}">
+
+                    <ul x-data="{
+                        id: {{ count }},
+                        get content() {
+                        return this.selected === this.id
+                        },
+                        set content(value) {
+                        this.selected = value ? this.id : null
+                        }
+                        }" role="region" class="list-unstyled">
+                        
+                        <li class="relative border-bottom-only-1">
+                  
+                        <button type="button" class="w-full text-left" @click="selected !== {{ count }} ? selected = {{ count }} : selected = null">
+                          <div class="accordion-title flex items-center justify-between">
+                            <span>{{ block.settings.title }}</span>
+                            <span x-show="content" aria-hidden="true" class="ml-4" style="display: none;">−</span>
+                            <span x-show="!content" aria-hidden="true" class="ml-4">+</span>
+                          </div>
+                        </button>
+                  
+                        <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container{{ count }}" x-bind:style="selected == {{ count }} ? 'max-height: ' + $refs.container{{ count }}.scrollHeight + 'px' : ''">
+                          <div class="accordion-inner">
+                            <p>{{ block.settings.description }}</p>
+                          </div>
+                        </div>
+                  
+                        </li>
+                        
+                      </ul>
+
+                </div>
+              </div>
+            </div>
+              {% when 'key-notes' %}
+                {% unless product.tags contains "isGifCard" %}
+                <div class="extra_info_product">
+                  <h6><span class="default_color">KEY NOTES : </span></h6>
+                  <ul>
+                    {% if block.settings.key_notes != blank %}<li>{{ block.settings.key_notes }}</li>{% endif %}
+                    {% if block.settings.key_notes_two != blank %}<li>{{ block.settings.key_notes_two }}</li>{% endif %}
+                    {% if block.settings.key_notes_three != blank %}<li>{{ block.settings.key_notes_three }}</li>{% endif %}
+                    {% if block.settings.key_notes_four != blank %}<li>{{ block.settings.key_notes_four }}</li>{% endif %}
+                    {% if block.settings.key_notes_five != blank %}<li>{{ block.settings.key_notes_five }}</li>{% endif %}
+                  </ul>
+                  <p x-on:click="ingredients = true" type=button style="cursor: pointer;"><u>FRAGRANCE INGREDIENTS</u></p>
+                </div>
+                {% endunless %}
+              {% when 'fragrance-set' %}
+                <div class="extra_info_product">
+                  <h6 class="mb-0"><span class="default_color">{{ block.settings.key_notes_top }}</span></h6>
+                    <h6 class="mb-15"><span class="default_color">{{ block.settings.key_notes_bottom }}</span></h6>
+                  <ul>
+                    {% if block.settings.key_notes != blank %}<li>{{ block.settings.key_notes }}</li>{% endif %}
+                    {% if block.settings.key_notes_two != blank %}<li>{{ block.settings.key_notes_two }}</li>{% endif %}
+                    {% if block.settings.key_notes_three != blank %}<li>{{ block.settings.key_notes_three }}</li>{% endif %}
+                    {% if block.settings.key_notes_four != blank %}<li>{{ block.settings.key_notes_four }}</li>{% endif %}
+                    {% if block.settings.key_notes_five != blank %}<li>{{ block.settings.key_notes_five }}</li>{% endif %}
+                  </ul>
+                  <p x-on:click="ingredients = true" type=button ><u>FRAGRANCE INGREDIENTS</u></p>
+                </div>
+              {% when 'what-it-is' %}
+                  <div class="extra_info_product">
+                    {% unless product.tags contains "isGifCard" %}
+                      {% if product.tags contains 'bundle' %}
+                        {% if block.settings.what-it-is-bundle != blank %}
+                          <h6><span class="default_color">WHAT IT IS</span></h6>
+                          {{ block.settings.what-it-is-bundle }}
+                        {% endif %}
+                      {% else %}
+                        {% if block.settings.what-it-is != blank %}
+                          <h6><span class="default_color">WHAT IT IS</span></h6>
+                          <p>{{ block.settings.what-it-is }}</p>
+                        {% endif %}
+                      {% endif %}
+        
+                      <h6><span class="default_color">WHAT IT IS FORMULATED WITHOUT:</span></h6>
+                      <p>{{ block.settings.what-it-is-without }}</p>
+                      
+                      <a href="/pages/ingredients-we-never-use"><p><u>For the full list, check out the ingredients tab.</u></p></a>           
+        
+                      <div class="when-to-wear">
+                        {% if product.id == 6915462594673 %}
+                          <h6><span class="default_color">WHAT IT IS</span></h6>
+                        {% else %}
+                          <h6><span class="default_color">WHEN TO WEAR</span></h6>
+                        {% endif %}
+                        <span class="when-to-wear__description">{{ product.description }}</span>
+                      </div>
+                    {% else %}
+                      <h6><span class="default_color">WHAT IT IS</span></h6>
+                      <p>{{ product.description }}</p>
+                    {% endunless %}
+                  </div>
+                {% when 'hightlights' %}
+                  {% render "pdp-highlights" %}
+                {% when 'purchased_count' %}
+                  <div class="purchased-count">
+                    <div class="purchased-count__wrapper">
+                      <div class="purchased-count__body">
+                        <img src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/5sensGif.gif?v=1696539325" alt="{{ product.title }}">
+                        <span></span>
+                        {% if block.settings.caption != blank %} {{ block.settings.caption }}{% endif %}
+                      </div>
+                    </div>
+                    <script type="text/javascript">
+                      fetch('https://webhooks.endrock.software/endrockapi/v3/app/analytics/reportsGA4.php?filterBy=productId&store=five_sens&name=5SensCo - GA4&productId={{ product.id }}')
+                      .then(response => response.json())
+                      .then(content => {
+                        if(content.error == true || content.data.itemsPurchased < 1) {
+                          document.querySelector('.purchased-count').classList.add('hidden');
+                        } else {
+                          document.querySelector('.purchased-count').classList.remove('hidden');
+                        }
+                        if(content.data.itemsPurchased < 2) {
+                          document.querySelector('.purchased-count__body span').innerHTML = content.data.itemsPurchased	+ ' item ';
+                        } else {
+                          document.querySelector('.purchased-count__body span').innerHTML = content.data.itemsPurchased	+ ' items ';
+                        }
+                      });
+                    </script>
+                  </div>
+              {% endcase %}
+              {% endfor %}
+            </div>
+          {% endform %}
+        </div>
+      </div>
+      {% render 'product-page-pop-up' %}
+    </div>
+  </div>
+
+  {% render "floating-atc", product: product %}
+
+
+  
+<script>
+  $(document).ready(function() {
+    $('.fade').map((index,fade) => {
+      console.log(index, fade);
+    });
+    $('.fade').slick({
+      dots: false,
+      infinite: true,
+      speed: 1000,
+      fade: true,
+      cssEase: 'linear',
+      autoplay: true,
+      arrows: false
+    });
+  });
+</script>
+
+{% style %}
+  .travel.product .extra_info_product h6.mb-0 {
+    margin-top: 16px;
+  }
+
+  .travel.product .extra_info_product h6.mb-15 {
+    margin-top: 0;
+  }
+
+  .travel.product .extra_info_product ul p {
+    margin-bottom: 0;
+    text-transform: capitalize;
+  }
+
+  .travel.product .extra_info_product ul li:not(:first-of-type) p {
+    margin-top: 0 !important;
+  }
+
+  #product-form-contact {
+    display:none!important;
+  }
+
+  .pdp-variant-image img {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .pdp-image img {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Product Information */
+  .page-product.content-pt-pb {
+    padding-top:0!important;
+  }
+
+  .form__label {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+    color: #C8A286;
+  }
+
+  .product--information {
+    height: fit-content;
+    padding-left: 70px;
+  }
+
+  .fragrance_info p {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+  }
+
+  .fragrance_info p span {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+  }
+
+  .extra_info_product h6, .extra_info_product h6 span {
+    font-family: source-sans-3, sans-serif!important;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    letter-spacing: 0.03em;
+    font-weight: 700!important;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .extra_info_product p {
+    font-family: source-sans-3, sans-serif!important;
+    letter-spacing: 0.03em;
+    font-style: normal;
+    font-weight: 400!important;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  /* Custom Block Settings */
+
+  /* Text (vendor) */
+  .text-vendor p {
+    font-size:{{ size_text_desktop }}px;
+    color: {{ size_text_color }};
+  }
+
+  /* Product Title */
+  .product-title h1 {
+    font-size:{{ product_title_desktop }}px;
+    color: {{ product_title_color }};
+  }
+
+  /* Product Price */
+  .price.strike {
+    font-size:{{ product_price_sale_desktop }}px;
+    color: {{ product_price_sale_color }};
+  }
+
+  .price {
+    font-size:{{ product_price_desktop }}px;
+    color: {{ product_price_color }};
+  }
+
+   /* Quantity & Add to Cart Button */
+  .qty {
+    border: 1px solid {{ settings.borders_color }};
+  }
+
+  .qty span {
+    width: 40px;
+    min-height:48px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .qty input {
+    width: 36px;
+    min-height:48px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .addToCartWrapper .button {
+    border-radius: 0px;
+    min-height:50px;
+    border:1px solid #DFC8B7;
+  }
+  .varitantSelect {
+    border: 2px solid #8e8e8e;
+    border-radius: 15px;
+    padding: 10px 20px;
+    background-color: #fff;
+    line-height: 40px;
+    min-height: 40px;
+  }
+
+  .accordionDescription p {
+    margin:0!important;
+  }
+
+  .addToCartWrapper .button:hover {
+    background-color: {{ atc_bg_hover }}!important;
+  }
+
+  .addToCartWrapper .button:hover {
+    color: #DFC8B7!important;
+  }
+
+  /* Product Description */
+
+  .product-description span {
+    font-size: {{ description_size }}px!important;
+    color: {{ description_color }};
+  }
+
+  .image-icons-pdp img {
+    width: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .pdp-variant-image img {
+      display: none;
+    }
+    /* Text (vendor) */
+    .text-vendor p {
+      font-size:{{ size_text_mobile }}px;
+    }
+
+    /* Product Title */
+    .product-title h1 {
+      font-size:{{ product_title_mobile }}px;
+    }
+
+    /* Product Price */
+    .price.strike {
+        font-size:{{ product_price_sale_mobile }}px;
+    }
+
+    .price {
+      font-size:{{ product_price_mobile }}px;
+    }
+
+    /* Quantity & Add to Cart Button */
+
+    .addToCartWrapper .button {
+      font-size: {{ atc_text_size_mobile }}px!important;
+    }
+
+    .flex-wrap-wty-atc {
+      flex-wrap:wrap;
+    }
+
+    /* Product Information */
+
+    .product--information {
+      position: relative;
+      top:0;
+      padding-left:20px;
+      padding-top: 25px;
+    }
+
+    /* Product Description */
+
+    .product-description span {
+      font-size: {{ description_size_mobile }}px!important;
+    }
+  }
+
+  {% if product.tags contains "isGifCard" %}
+    .product-title {
+      margin-top: 20px;
+    }
+  {% endif %}
+
+  {% if section.settings.show_pagination %}
+    .product-slider--wrap .swiper-pagination-bullet-active {
+      background: {{ section.settings.pagination_color }}px;
+    }
+  {% endif %}
+  
+  {% if section.settings.show_arrows %}
+    .product-slider--wrap .swiper-button-next, .product-slider--wrap .swiper-button-prev {
+      color: {{ section.settings.arrow_color }};
+    }
+    
+    .product-slider--wrap .swiper-button-next:after, .product-slider--wrap .swiper-button-prev:after {
+      font-size: {{ section.settings.arrow_size_desktop }}px
+    }
+    
+    @media (max-width:768px) {
+      .product-slider--wrap .swiper-button-next:after, .product-slider--wrap .swiper-button-prev:after {
+        font-size: {{ section.settings.arrow_size_mobile }}px
+      }
+    }
+  {% endif %}
+
+  /* Slider */
+
+  .product-slider--wrap .swiper-button-next:after, .product-slider--wrap  .swiper-button-prev:after {
+    font-size: {{ section.settings.arrow_size }}px;
+    color: {{ section.settings.arrow_color }};
+  }
+
+  .product-slider--wrap .swiper-pagination-bullet-active {
+    background: {{ section.settings.pagination_color }};
+  }
+
+  .product-slider--wrap .zoomSwiper {
+    cursor:zoom-in;
+  }
+
+  .product-slider--wrap .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-slider--wrap .swiper-slide {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .product-slider--wrap .swiper {
+    height: 80%;
+    width: 100%;
+  }
+
+  .product-slider--wrap .mySwiper {
+    height: 20%;
+    box-sizing: border-box;
+    padding: 10px 0;
+  }
+
+  .product-slider--wrap .mySwiper .swiper-slide {
+    width: 25%;
+    height: 100%;
+    opacity: 0.4;
+  }
+
+  .product-slider--wrap .mySwiper .swiper-slide-thumb-active {
+    opacity: 1;
+  }
+
+  .product-slider--wrap .swiper-wrapper {
+    max-width:280px;
+    box-sizing: border-box;
+  }
+
+  /* 5SENS Custom */
+
+  #addToCartNotificationButton {
+    display: none;
+  }
+
+  #addToCartButton span,
+  #addToCartNotificationButton span {
+    font-family: source-sans-3, sans-serif!important;
+    font-weight: 400!important;
+    font-size: 14px!important;
+    line-height: 15px!important;
+  }
+
+  /* Ingredients Pop Up */
+
+  .ingredients-inner {
+    padding: 35px;
+  }
+
+  .ingredients-inner {
+    background:#F5EDE6;
+    top: 100px;
+    max-width:685px;
+    margin:auto;
+  }
+
+  .ingredients-inner h2 {
+    font-family: source-sans-3, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #C8A286;
+  }
+
+  .ingredients-inner p {
+    font-family: source-sans-3, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #000000;
+  }
+
+  .accordion-title span {
+    letter-spacing: .03em;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 20px;
+    padding-top:0px;
+    padding-bottom: 10px;
+    color: #c8a286;
+    }
+    
+    .accordion-inner {
+      padding: 10px 10px 10px 0;
+    }
+
+    .accordion-inner p {
+      margin:0;
+    }
+
+  /* Yopto */
+
+  .yotpo-display-s .yotpo-layout-header-wrapper .yotpo-bottom-line {
+    justify-content: flex-start;
+  }
+  
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Product Template ",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Images"
+    },
+    {
+      "type": "checkbox",
+      "id": "slider_sticky",
+      "label": "Sticky Slider?",
+      "info": "If the product information section is long, turn this on to make the slider scroll as the user does.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "product_media_layout",
+      "label": "Product Media Layout",
+      "info": "Choose from the default which lists images down the left on Desktop (769px+) then a slider for mobile devices - or as a slider for all devices.",
+      "options": [
+        {
+          "value": "media_default",
+          "label": "Default Theme Layout"
+        },
+        {
+          "value": "media_slider",
+          "label": "Slider"
+        }
+      ],
+      "default": "media_default"
+    },
+    {
+      "type": "header",
+      "content": "Product Slider Settings",
+      "info": "Slider always shows as default for mobile if you have the media default selected."
+    },
+    {
+      "id": "show_arrows",
+      "type": "checkbox",
+      "label": "Turn On Arrows",
+      "default": true,
+      "info": "For both Desktop, arrows hide automatically at mobile when switched on."
+    },
+    {
+      "id": "arrow_color",
+      "type": "color",
+      "label": "Arrow Color",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "arrow_size_desktop",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Arrow Size",
+      "default": 50,
+      "info": "(769px+)"
+    },
+    {
+      "id": "show_pagination",
+      "type": "checkbox",
+      "label": "Turn On Pagination",
+      "default": true,
+      "info": "For both Desktop & Mobile"
+    },
+    {
+      "id": "pagination_color",
+      "type": "color",
+      "label": "Pagination Active Color",
+      "default": "#000"
+    },
+    {
+      "type": "header",
+      "content": "Product Information"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_info_sticky",
+      "label": "Sticky Section?",
+      "info": "If the product information section is long, turn this on to make the slider scroll as the user does.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Ingredients Pop Up"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredients",
+      "label": "Text",
+      "default": "ALCOHOL DENAT., FRAGRANCE (PARFUM), WATER (AQUA), D-LIMONENE, BENZYL ALCOHOL, LINALOOL, CITRONELLOL, AMYL CINNAMIC ALDEHYDE (AMYL CINNAMAL), HEXYL CINNAMIC ALDEHYDE, CITRAL, AMYL CINNAMIC ALCOHOL (AMYLCINNAMYL ALCOHOL), BENZYL BENZOATE."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_icons",
+      "label": "Image with icons"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vendor",
+      "name": "Text",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Text",
+          "default": "<p>{{ product.vendor }}</p>"
+        },
+        {
+          "type": "range",
+          "id": "text_sub_text_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 16,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "text_sub_text_size_mobile",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 10,
+          "info": "Max Width (768px)"
+        },
+        {
+          "id": "text_sub_text_color",
+          "type": "color",
+          "label": "Background",
+          "default": "#000"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "product_title_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 32,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "product_title_size_mobile",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 26,
+          "info": "Max Width (768px)"
+        },
+        {
+          "id": "product_title_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000"
+        }
+      ]
+    },
+    {
+      "type": "product-status",
+      "name": "Product Status",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "product_status_name",
+          "label": "Product Status Name"
+        }
+      ]
+    },
+    {
+      "type": "fragrance-family",
+      "name": "Fragrance Family",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "fragrance_family",
+          "label": "Fragrance Family",
+          "options": [
+            {
+              "value": "fresh",
+              "label": "Fresh"
+            },
+            {
+              "value": "floral",
+              "label": "Floral"
+            },
+            {
+              "value": "warm-spicy",
+              "label": "Warm & Spicy"
+            },
+            {
+              "value": "earthy-woody",
+              "label": "Earthy & Woody"
+            }
+          ],
+          "default": "fresh"
+        },
+        {
+          "type": "select",
+          "id": "fragrance_type",
+          "label": "Fragrance Type",
+          "options": [
+            {
+              "value": "fruity-florals",
+              "label": "Fruity Florals"
+            },
+            {
+              "value": "classic-florals",
+              "label": "Classic Florals"
+            },
+            {
+              "value": "powdery-florals",
+              "label": "Powdery florals"
+            },
+            {
+              "value": "warm-florals",
+              "label": "Warm Florals"
+            },
+            {
+              "value": "warm-sweet-gourmands",
+              "label": "Warm & Sweet Gourmands"
+            },
+            {
+              "value": "cool-spices",
+              "label": "Cool Spices"
+            },
+            {
+              "value": "woody-spices",
+              "label": "Woody Spices"
+            },
+            {
+              "value": "warm-sheer",
+              "label": "Warm & Sheers"
+            },
+            {
+              "value": "warm-woods",
+              "label": "Warm Woods"
+            },
+            {
+              "value": "classic-woods",
+              "label": "Classic Woods"
+            },
+            {
+              "value": "earthy_greens-&-herbs",
+              "label": "Earthy Greens & Herbs"
+            },
+            {
+              "value": "citrus-woods",
+              "label": "Citrus & Woods"
+            },
+            {
+              "value": "fresh-citrus-&-fruits",
+              "label": "Fresh Citrus & Fruits"
+            },
+            {
+              "value": "fresh-aquatics",
+              "label": "Fresh Aquatics"
+            },
+            {
+              "value": "fresh-florals",
+              "label": "Fresh Florals"
+            },
+            {
+              "value": "fresh-solar",
+              "label": "Fresh Solar"
+            }
+          ],
+          "default": "fruity-florals"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout_buttons",
+          "label": "Dynamic Checkout Buttons",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_inventory_left",
+          "label": "Show Inventory Left Message",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "inventory_left_custom_text",
+          "label": "Custom Text",
+          "info": "Change the default from X Left! to anything you want."
+        },
+        {
+          "type": "header",
+          "content": "Sale Price"
+        },
+        {
+          "type": "range",
+          "id": "product_price_sale_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 20,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "product_price_sale_mobile",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 18,
+          "info": "Max Width (768px)"
+        },
+        {
+          "id": "product_price_sale_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#8C8C8C"
+        },
+        {
+          "type": "header",
+          "content": "Regular Price"
+        },
+        {
+          "type": "range",
+          "id": "product_price_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 20,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "product_price_mobile",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 18,
+          "info": "Max Width (768px)"
+        },
+        {
+          "id": "product_price_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000"
+        }
+      ]
+    },
+    {
+      "type": "variant_selector",
+      "name": "Variant Selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "variant_look",
+          "label": "Variant Style",
+          "info": "Choose from either a drop down or swatches.",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            },
+            {
+              "value": "swatches",
+              "label": "Swatches"
+            }
+          ],
+          "default": "swatches"
+        }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "Quantity & Add to Cart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Button Styles"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quantity_label",
+          "label": "Dynamic Checkout Buttons",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "side_by_side",
+          "label": "Side By Side",
+          "info": "Show the quantiy and add to bart button side by side, if not they stack.",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "reversed",
+          "label": "Reversed",
+          "info": "Reverse the quantity button and add to cart button.",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Button Styles"
+        },
+        {
+          "id": "atc_background_color",
+          "type": "color",
+          "label": "Background",
+          "default": "#cfd7c7"
+        },
+        {
+          "id": "atc_bg_hover_color",
+          "type": "color",
+          "label": "Background Hover",
+          "default": "#000"
+        },
+        {
+          "id": "atc_text_color",
+          "type": "color",
+          "label": "Text",
+          "default": "#000"
+        },
+        {
+          "type": "range",
+          "id": "atc_text_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 16,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "atc_text_size_mobile",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 14,
+          "info": "Max 768px"
+        },
+        {
+          "type": "range",
+          "id": "atc_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "unit": "px",
+          "label": "Font Weight",
+          "default": 600,
+          "info": "Universal on all devices"
+        }
+      ]
+    },
+    {
+      "type": "hightlights",
+      "name": "Highlights",
+      "limit": 1
+    },
+    {
+      "type": "purchased_count",
+      "name": "Purchased count",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "purchased last 24 hours"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "description_size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Desktop",
+          "default": 16,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "description_size_mobile",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font Size Mobile",
+          "default": 14,
+          "info": "Max Width (768px)"
+        },
+        {
+          "id": "description_color",
+          "type": "color",
+          "label": "Color",
+          "default": "#000"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion Tab",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "accordion_open",
+          "label": "ALways Open",
+          "info": "Since these accordions work independantly of each other, control if the first is always open, rest always stay close by default (both mobile and desktop)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "key-notes",
+      "name": "Key Notes",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "key_notes",
+          "label": "Key Note"
+        },
+        {
+          "type": "text",
+          "id": "key_notes_two",
+          "label": "Key Note Two"
+        },
+        {
+          "type": "text",
+          "id": "key_notes_three",
+          "label": "Key Note Three"
+        },
+        {
+          "type": "text",
+          "id": "key_notes_four",
+          "label": "Key Note Four"
+        },
+        {
+          "type": "text",
+          "id": "key_notes_five",
+          "label": "Key Note Five"
+        }
+      ]
+    },
+    {
+      "type": "fragrance-set",
+      "name": "Fragrance Set",
+      "limit": 1,
+     "settings": [
+            {
+              "type": "text",
+              "id": "key_notes_top",
+              "label": "Top Sentence",
+              "default": "Curated Set of Mini 5 SENS Signature Scents"
+          },
+          {
+            "type": "text",
+            "id": "key_notes_bottom",
+            "label": "Bottom Sentence",
+            "default": "Fragrance Size: 5 x 2 mL"
+          },
+          {
+              "type": "richtext",
+              "id": "key_notes",
+              "label": "Set",
+              "default": "<p>Set Notes</p>"
+           },
+           {
+            "type": "richtext",
+            "id": "key_notes_two",
+            "label": "Set",
+            "default": "<p>Set Notes</p>"
+         },
+         {
+          "type": "richtext",
+          "id": "key_notes_three",
+          "label": "Set",
+          "default": "<p>Set Notes</p>"
+       },
+       {
+        "type": "richtext",
+        "id": "key_notes_four",
+        "label": "Set",
+        "default": "<p>Set Notes</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "key_notes_five",
+          "label": "Set",
+          "default": "<p>Set Notes</p>"
+       }
+           
+     ]
+    },
+    {
+      "type": "what-it-is",
+      "name": "Extra Info & Popups",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "what-it-is",
+          "label": "What it is"
+        },
+        {
+          "type": "richtext",
+          "id": "what-it-is-bundle",
+          "label": "What it is for bundle"
+        },
+        {
+          "type": "textarea",
+          "id": "what-it-is-without",
+          "label": "What it is without"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

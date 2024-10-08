@@ -1,0 +1,142 @@
+<div class="value-props__template" id="value-props__{{ section.id }}">
+    <div class="value-props__template--container">
+        <div class="value-props__content">
+            <ul class="value-props__list" role="list">
+                {% for block in section.blocks %}
+                    <li class="value-props__item">
+                        {% if block.settings.icon != blank %}
+                            <div class="value-props__item--media">
+                                {{ block.settings.icon | image_url: width: 48, height: 48 | image_tag: loading: 'lazy', alt: block.settings.caption }}
+                            </div>
+                        {% endif %}
+                        {% if block.settings.caption != blank %}
+                            <h3 class="value-props__item--caption">{{ block.settings.caption }}</h3>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            <ul class="value-props__list" role="list">
+                {% for i in (1..24) %}
+                    {% for block in section.blocks %}
+                        <li class="value-props__item" data-value="{{ block.settings.caption }}">
+                            {% if block.settings.icon != blank %}
+                                <div class="value-props__item--media">
+                                    {{ block.settings.icon | image_url: width: 48, height: 48 | image_tag: loading: 'lazy', alt: block.settings.caption }}
+                                </div>
+                            {% endif %}
+                            {% if block.settings.caption != blank %}
+                                <h3 class="value-props__item--caption">{{ block.settings.caption }}</h3>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+{%- style -%}
+    #value-props__{{ section.id }} {
+        background-color: {{ section.settings.background_color }};
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-top: {{ section.settings.padding_top }}px;
+    }
+
+    @media screen and (max-width: 820px) {
+        #value-props__{{ section.id }} {
+            padding-bottom: {{ section.settings.padding_bottom | minus: 6 }}px;
+            padding-top: {{ section.settings.padding_top | minus: 6 }}px;
+        }
+    }
+
+    #value-props__{{ section.id }} .value-props__item--caption {
+        color: {{ section.settings.content_color }};
+    }
+{%- endstyle -%}
+
+<style>
+    
+</style>
+
+{% schema %}
+    {
+        "name":"Value props",
+        "class":"value-props",
+        "tag": "section",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Look and Feel"
+            },
+            {
+                "type": "range",
+                "id": "padding_top",
+                "min": 0,
+                "max": 60,
+                "step": 4,
+                "unit": "px",
+                "label": "Padding top",
+                "default": 36
+            },
+            {
+                "type": "range",
+                "id": "padding_bottom",
+                "min": 0,
+                "max": 60,
+                "step": 4,
+                "unit": "px",
+                "label": "Padding bottom",
+                "default": 36
+            },
+            {
+                "type": "header",
+                "content": "Background"
+            },
+            {
+                "type": "color",
+                "id": "background_color",
+                "label": "Background Color",
+                "default": "#FFF4EF"
+            },
+            {
+                "type": "header",
+                "content": "Content"
+            },
+            {
+                "type": "color",
+                "id": "content_color",
+                "label": "Content color",
+                "default": "#C8A286"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "value_prop",
+                "name": "Value prop",
+                "settings": [
+                    {
+                        "type": "header",
+                        "content": "Value prop"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "icon",
+                        "label": "Icon"
+                    },
+                    {
+                        "type": "text",
+                        "id": "caption",
+                        "label": "Caption",
+                        "default": "Lorem Ipsum"
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name":"Value props",
+                "category": "Feature"
+            }
+        ]
+    }
+{% endschema %}

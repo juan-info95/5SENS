@@ -1,0 +1,30 @@
+{% form 'customer_login' %}
+        
+{% if form.errors %}
+    <div class="relative" role="alert">
+        <strong>Error!</strong>
+        <p>{{ form.errors | default_errors }}</p>
+    </div>
+{% endif %}
+    <div class="m-y-10">
+        <input type="email"
+            name="customer[email]"
+            id="email_address"
+            autocomplete="email"
+            class="relative w-full border-1 p-15"
+            placeholder="Email">
+    </div>
+
+    {% if form.password_needed %}
+    <div class="m-y-10">
+        <input type="password"
+            name="customer[password]"
+            id="password"
+            autocomplete="current-password"
+            class="relative w-full border-1 p-15"
+            placeholder="Password">
+    </div>
+    {% endif %}
+
+    <button type="submit" class="button relative w-full mt-20">Sign In</button>
+{% endform %}

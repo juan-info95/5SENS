@@ -1,0 +1,433 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "template": {
+      "type": "template-page",
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1040,
+        "turn_on_title": true,
+        "title_alignment": "text-center",
+        "turn_on_page_content": true,
+        "turn_off_padding_top": false,
+        "turn_off_padding_bottom": false
+      }
+    },
+    "dabe3319-2041-4cf6-a2aa-92d165bdffd6": {
+      "type": "section-no-ingredients",
+      "blocks": {
+        "8419b610-e5e6-4c5e-b376-1426b93bb8db": {
+          "type": "large",
+          "settings": {
+            "title": "Acrylates",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Ethyl acrylate, Ethly methacrylate, Butyl methacrylate, Methyl methacrylate, Hydroxypropyl methacrylate, Tetrahydrofurfuryl methacrylate, Trimetylolpropane trimethacrylate</p>"
+          }
+        },
+        "c101de1e-1323-4459-87f3-8f829d244b0e": {
+          "type": "large",
+          "settings": {
+            "title": "Aluminum Salts",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Aluminum chloride, Aluminum chlorohydrate, Aluminum chlorohydrex, Aluminum dichlorohydrate, Aluminum sesquichlorohydrate, Aluminum zirconium octachlorohydrate, Aluminum zirconium, octachlorohydrex gly, Aluminum zirconium pentachlorohydrate, Aluminum zirconium pentachlorohydrex gly, Aluminum zirconium tetrachlorohydrate, Aluminum zirconium tetrachlorohydrex gly, Aluminum zirconium trichlorohydrate, Aluminum zirconium trichlorohydrex gly tot</p>"
+          }
+        },
+        "51748dde-5c8e-4794-924e-20bf4e5ae1a2": {
+          "type": "small",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "requirement": "",
+            "inci-names": ""
+          }
+        },
+        "5e863772-1a64-4cb1-9e75-6a8d27b8e65a": {
+          "type": "large",
+          "settings": {
+            "title": "Animal Musk's/Fats/Oils",
+            "requirement": "Prohibited (excluding Beeswax, Honey, Lanolin and Carmine)",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "b58588fc-88bb-4bec-8455-e5f97b790d57": {
+          "type": "large",
+          "settings": {
+            "title": "Benzophenones and related compounds",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "b015aaad-46ad-49f3-8cc1-e530948d2154": {
+          "type": "large",
+          "settings": {
+            "title": "Butoxyethanol",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "b84076c6-6980-490b-a48b-d818c04b23fe": {
+          "type": "large",
+          "settings": {
+            "title": "Butylated hydroxyanisole (BHA)",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "c01af478-da9a-4b76-b8de-dd0b24048086": {
+          "type": "large",
+          "settings": {
+            "title": "Butylated hydroxytoluene (BHT)",
+            "requirement": "Must be 0.1% or less of total formula",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "9afdc224-3482-40cf-bd21-aa7521839362": {
+          "type": "large",
+          "settings": {
+            "title": "Carbon Black or Black 2",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "b042913c-7ce9-44cb-ab4b-1b10c3c2ef4d": {
+          "type": "large",
+          "settings": {
+            "title": "Coal Tar",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Coal tar, Naphtha Multiple, High solvent naphtha, Naphtha distillate, Tar</p>"
+          }
+        },
+        "03eac8b6-d1b6-4391-a5ec-c2274043cb0b": {
+          "type": "large",
+          "settings": {
+            "title": "Ethanolamines",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Diethanolamine (DEA) </p><p>Triethanolamine (TEA)</p><p>Monoethanolamine (MEA) </p><p>Ethanolamine (ETA)</p>"
+          }
+        },
+        "b75129a9-1664-4f66-b01b-6c245faaf115": {
+          "type": "large",
+          "settings": {
+            "title": "Formaldehyde and Formaldehyde-releasing agents",
+            "requirement": "Prohibited",
+            "inci-names": "<p>2-bromo-2-nitropropane-1,3-diol,5-bromo-5-nitro-1,3dioxane, Benzylhemiformal, Diazolidinyl urea, Dmdm hydatoin, Formaldehyde, Imidazolidinyl urea, Methenamine, Quaternium-15, Sodium hydroxymethylglycinate</p>"
+          }
+        },
+        "1cad8407-a6f1-4176-9918-4703a2986272": {
+          "type": "large",
+          "settings": {
+            "title": "Hydroquinone",
+            "requirement": "Prohbitied",
+            "inci-names": "<p>2-Acetylhydroquinone, Di-t-Butylhydroquinone, Diamylhydroquinone, Hydroquinone, Hydroquinone Safflowerates </p>"
+          }
+        },
+        "3daedede-58e9-4627-82e2-e23ad47ee7ec": {
+          "type": "large",
+          "settings": {
+            "title": "Lead and Lead Acetate",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "21c67bd3-c365-496b-acab-a0cf8d77954b": {
+          "type": "large",
+          "settings": {
+            "title": "Mercury and Mercury Compounds (Thimerisol)",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "326666df-9481-493b-b389-bc11eca69a35": {
+          "type": "large",
+          "settings": {
+            "title": "Methoxyethanol",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "48162cb8-8a3a-42c3-8d21-c0c0145508f1": {
+          "type": "large",
+          "settings": {
+            "title": "Methyl Cellosolve",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "abae6eab-02d8-4578-b065-2bab0138b1b5": {
+          "type": "large",
+          "settings": {
+            "title": "Methylchloroisothiazolinone and Methylisothiazolinone",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "f0cc40f4-eae5-4353-a98e-e3d6eba5d8b2": {
+          "type": "large",
+          "settings": {
+            "title": "Mineral Oil",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Mineral Oil, Hydrogenated Mineral Oil </p>"
+          }
+        },
+        "c0c1835a-0bc3-44db-9dcb-717165fc8bf8": {
+          "type": "large",
+          "settings": {
+            "title": "Nanomaterials",
+            "requirement": "Restricted use: Limited usage and requirements for nanomaterials as listed in the Annex of cosmetic European regulation 1223/2009 including: Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (MBBT) - Annex VI, entry 23a, Titanium Dioxide - Annex VI, entry 27a, Tris-biphenyltriazine - Annex VI, entry 29, Zinc Oxide - Annex VI, entry 30a",
+            "inci-names": "<p>Methylene Bis-Benzotriazolyl Tetramethylbutylphenol Titanium Dioxide, Tris-biphenyl triazine, Zinc Oxide</p>"
+          }
+        },
+        "30900be4-b624-4e37-826d-7e61f68e0dde": {
+          "type": "small",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "requirement": "",
+            "inci-names": ""
+          }
+        },
+        "cd7a31da-3176-4537-94a9-0a0ee66c7e24": {
+          "type": "large",
+          "settings": {
+            "title": "Oxybenzone",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "0ce815d9-b07a-48a6-8455-4d4b0380f5bf": {
+          "type": "large",
+          "settings": {
+            "title": "Parabens",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "3721200f-0dad-49c3-854c-2dd45b8e3b98": {
+          "type": "large",
+          "settings": {
+            "title": "Petrolatum and Paraffin",
+            "requirement": "Restricted use: USP grade only",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "a59c2284-ed3e-4679-8bf1-f6b0fcb45030": {
+          "type": "large",
+          "settings": {
+            "title": "Phenoxyethanol",
+            "requirement": "Restricted use: Must be 1% or less of total formula",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "7cbb3df0-0e95-425e-9c18-a994b28e36ce": {
+          "type": "large",
+          "settings": {
+            "title": "Phthalates",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "69792c6c-ac4e-4df1-a0c3-015613df7de4": {
+          "type": "large",
+          "settings": {
+            "title": "Plastic Microbeads",
+            "requirement": "Restricted use: No insoluble plastic microbeads (any intentionally added 5 mm or less, water insoluble, solid plastic particle used to clean or exfoliate) in rise off products",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "ec06d59b-f981-49f0-944c-c0b6500f4525": {
+          "type": "large",
+          "settings": {
+            "title": "Polyacrylamide and Acrylamide",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "5cbb3d8a-06a7-4923-8063-68d1e5e15a9e": {
+          "type": "large",
+          "settings": {
+            "title": "Resorcinol",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "c050ff41-bbb6-432e-886b-3e694dcada92": {
+          "type": "large",
+          "settings": {
+            "title": "Retinyl Palmitate",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "36318552-8b30-47fb-99c5-ee51184baded": {
+          "type": "large",
+          "settings": {
+            "title": "Styrene",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Bromostyrene, Dea-styrene/acrylates/dvb copolymer, Sodium styrene/divinylbenzene copolymer, Styrene, Styrene oxide</p>"
+          }
+        },
+        "a2ea7d9e-fd24-442b-ab39-1c702d12c4e3": {
+          "type": "large",
+          "settings": {
+            "title": "Sulfates",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Sodium Lauryl Sulfate (SLS), Sodium Laureth Sulfate (SLES)</p>"
+          }
+        },
+        "ab7dce03-aeaf-4f89-aff2-e894538a4ecb": {
+          "type": "large",
+          "settings": {
+            "title": "Talc",
+            "requirement": "Restricted use: Only talc with no detection of asbestos according to the raw material specification can be used",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "dd176d8c-3ce5-4aaf-b193-3381e0dbb611": {
+          "type": "large",
+          "settings": {
+            "title": "Toluene",
+            "requirement": "Prohibited",
+            "inci-names": "<p>2,6-Dihydroxyethylaminotoluene, 4-Amino-2-Hydroxytoluene,4-Amino-2-Hydroxytoluene, 4-Amino-2Hydroxytoluene Sulfate, 4-Methylsryrene/Vinyltoluene Copolymer, N,N-Diethyltoluene-2,5-Diamine HCI, Potassium Toluenesulfonate, Sodium Toluenesulfonate, Toluene, Toluene Sulfonic Acid, Toluene-2.5-Diamine, Toluene-2,5-Diamine Sulfate, Toluee-2.6-Diamine,Toluene-3,4-Diamine</p>"
+          }
+        },
+        "7b002464-20dd-4a83-ace4-4e513dc5f592": {
+          "type": "large",
+          "settings": {
+            "title": "Triclosan and Triclocarbon",
+            "requirement": "Prohibited",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "9c5b24f2-dd9f-443d-91d5-e9c931565290": {
+          "type": "large",
+          "settings": {
+            "title": "Undisclosed Synthetic Fragrance",
+            "requirement": "Restricted use: Allowed providing it meets all of the formulated without list criteria, is cruelty-free, as well as the below additional criteria: 1) In skincare, makeup, and hair products only: synthetic fragrances allowes at concetrations below 1% of total formula, 2) In all product categories fragrance (whether a perfume product or \"fragrance\" or \"parfum\" listed on the label) is formulated without PTFE/PFOA, Acetaldehyde, Acetonitrile, Methylene chloride, Benzalkonium chloride, Acetone, Ethylenediaminetetraacetic acid (EDTA), and Bisphenol A (BPA)",
+            "inci-names": "<p>Acetaldehyde, Acetone, Acetonitrile, Benzalkonium chloride, Bisphenol A (BPA), Ethylenediaminetetraacetic acid (EDTA), Methylene chloride, Polytetrafluoroethylene (PTFE), Perfluorooctanoic acid (PFOA)</p>"
+          }
+        },
+        "8bc154f0-5dae-4771-be58-9dd6abb622e6": {
+          "type": "large",
+          "settings": {
+            "title": "1,4 Dioxane",
+            "requirement": "Restricted use: Must comply with the thresholds below in final formulas: 1) 10ppm or less for rinse off products (products meant to be rinsed off, wiped off or removed). 2) 2ppm or less for lip products and 7ppm or less for all other leave on products (products that are meant to remain on the skin)",
+            "inci-names": "<p>N/A</p>"
+          }
+        },
+        "fe9901c8-5aa0-4163-9470-e63e48a64754": {
+          "type": "large",
+          "settings": {
+            "title": "Octinoxate",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Octinoxate, Octyl methoxycinnamate,  Ethylhexyl methoxycinnamte </p>"
+          }
+        },
+        "c90bc1f5-5881-4c44-89b5-dab7671478b4": {
+          "type": "large",
+          "settings": {
+            "title": "PFAS",
+            "requirement": "Prohibited",
+            "inci-names": "<p>PFASs or PFCs, \"perfluor\" or \"polyflour\" in the ingredient name (e.g. Perfluorooctanoic Acid (PFOA), polytetrafluorothylene (PTFE)</p>"
+          }
+        },
+        "1d577cd3-3ddb-4652-ac7e-7293a862e5a2": {
+          "type": "large",
+          "settings": {
+            "title": "Nitromusks and Polycyclinc Musks",
+            "requirement": "Prohibited",
+            "inci-names": "<p>Musk ketone, Hexamethylindanopyran, Acetyl Hexamethyl Tetralin, Acetyl Hexamethyl Indan</p>"
+          }
+        },
+        "3b176fa8-81dd-4b67-9b4a-71092ff8a12e": {
+          "type": "large",
+          "settings": {
+            "title": "Ethoxylated Ingredients (including PEGS or polyethylene glycol)",
+            "requirement": "Restricted use: 1) Allowed if ingredient meets contamination limits for 1'4 Dioxane and ethylene oxide. 2) Ethylene Oxide: less than 2 ppm for lip products and less than 7 ppm for all other products. 3) 1'4 Dioxane: less than 10 ppm in rinse-off products and less than 3 ppm in leave on products",
+            "inci-names": "<p>All ethoxylated ingredients made with ethylene oxide including (and not limited to) Cetareth-0, other ingredients ending in \"-eth\", polysorbate-20, polysorbate-60, etc., and all PEGS (polyethylene glycol or ingredients with \"PEG in INCI name)</p>"
+          }
+        },
+        "64aca667-9345-46c5-9946-865195b894d7": {
+          "type": "large",
+          "settings": {
+            "title": "Cyclic Silicones",
+            "requirement": "Prohibited: Cannot be used. Max limit <0.1% as technically unavoidable impurity only (cannot be intentionally added)",
+            "inci-names": "<p>Cyclotetrasiloxane or D4, </p><p>Cyclopentasiloxane or D5, </p><p>Cyclohexasiloxane or D6, </p><p>Cyclomethicone</p>"
+          }
+        },
+        "9487c1b1-1753-41da-98bc-8dedb3a825f6": {
+          "type": "large",
+          "settings": {
+            "title": "EDTA and derivatives",
+            "requirement": "Restricted use: Allowed if no other technical subsitute, if used the max use level is 0.2%, and must be used for chelating only",
+            "inci-names": "<p>EDTA, Ethylenediaminetetraacetic Acid, Disodium EDTA, Calcium Disodium EDTA, Tetrasodium EDTA, Trisodium EDTA</p>"
+          }
+        }
+      },
+      "block_order": [
+        "8419b610-e5e6-4c5e-b376-1426b93bb8db",
+        "c101de1e-1323-4459-87f3-8f829d244b0e",
+        "51748dde-5c8e-4794-924e-20bf4e5ae1a2",
+        "5e863772-1a64-4cb1-9e75-6a8d27b8e65a",
+        "b58588fc-88bb-4bec-8455-e5f97b790d57",
+        "b015aaad-46ad-49f3-8cc1-e530948d2154",
+        "b84076c6-6980-490b-a48b-d818c04b23fe",
+        "c01af478-da9a-4b76-b8de-dd0b24048086",
+        "9afdc224-3482-40cf-bd21-aa7521839362",
+        "b042913c-7ce9-44cb-ab4b-1b10c3c2ef4d",
+        "03eac8b6-d1b6-4391-a5ec-c2274043cb0b",
+        "b75129a9-1664-4f66-b01b-6c245faaf115",
+        "1cad8407-a6f1-4176-9918-4703a2986272",
+        "3daedede-58e9-4627-82e2-e23ad47ee7ec",
+        "21c67bd3-c365-496b-acab-a0cf8d77954b",
+        "326666df-9481-493b-b389-bc11eca69a35",
+        "48162cb8-8a3a-42c3-8d21-c0c0145508f1",
+        "abae6eab-02d8-4578-b065-2bab0138b1b5",
+        "f0cc40f4-eae5-4353-a98e-e3d6eba5d8b2",
+        "c0c1835a-0bc3-44db-9dcb-717165fc8bf8",
+        "30900be4-b624-4e37-826d-7e61f68e0dde",
+        "cd7a31da-3176-4537-94a9-0a0ee66c7e24",
+        "0ce815d9-b07a-48a6-8455-4d4b0380f5bf",
+        "3721200f-0dad-49c3-854c-2dd45b8e3b98",
+        "a59c2284-ed3e-4679-8bf1-f6b0fcb45030",
+        "7cbb3df0-0e95-425e-9c18-a994b28e36ce",
+        "69792c6c-ac4e-4df1-a0c3-015613df7de4",
+        "ec06d59b-f981-49f0-944c-c0b6500f4525",
+        "5cbb3d8a-06a7-4923-8063-68d1e5e15a9e",
+        "c050ff41-bbb6-432e-886b-3e694dcada92",
+        "36318552-8b30-47fb-99c5-ee51184baded",
+        "a2ea7d9e-fd24-442b-ab39-1c702d12c4e3",
+        "ab7dce03-aeaf-4f89-aff2-e894538a4ecb",
+        "dd176d8c-3ce5-4aaf-b193-3381e0dbb611",
+        "7b002464-20dd-4a83-ace4-4e513dc5f592",
+        "9c5b24f2-dd9f-443d-91d5-e9c931565290",
+        "8bc154f0-5dae-4771-be58-9dd6abb622e6",
+        "fe9901c8-5aa0-4163-9470-e63e48a64754",
+        "c90bc1f5-5881-4c44-89b5-dab7671478b4",
+        "1d577cd3-3ddb-4652-ac7e-7293a862e5a2",
+        "3b176fa8-81dd-4b67-9b4a-71092ff8a12e",
+        "64aca667-9345-46c5-9946-865195b894d7",
+        "9487c1b1-1753-41da-98bc-8dedb3a825f6"
+      ],
+      "settings": {
+        "full_width": false,
+        "custom_section_settings_width": true,
+        "custom_width": 1000,
+        "title": "",
+        "paragraph": "<p>All 5 SENS fragrances meet the following criteria:</p><p>Our formulations comply with the criteria outlined below, which is focused on transparency in formulation and sourcing and the avoidance of certain ingredients. When you shop at 5 SENSyou can be assured that the product is formulated without specific ingredients that are known or suspected to be potentially harmful to human health and/or the environment.</p><p>The below formulated without list is our most current version. We will continue to add to this list as new information becomes available.</p>"
+      }
+    }
+  },
+  "order": [
+    "template",
+    "dabe3319-2041-4cf6-a2aa-92d165bdffd6"
+  ]
+}

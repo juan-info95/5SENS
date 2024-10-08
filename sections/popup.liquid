@@ -1,0 +1,119 @@
+{%- liquid
+  assign title = section.settings.title
+  assign data_variant = section.settings.variant
+  assign subtitle = section.settings.subtitle
+  assign html = section.settings.html
+  assign background = section.settings.background | image_url
+  assign logo = section.settings.logo | image_url
+  assign color = section.settings.color
+-%}
+
+<style>
+  :root {
+    --color-text-popup: {{ color }};
+    --background-image--{{ section.id }}: {{ background }};
+  }
+
+  form[data-testid="klaviyo-form-{{ section.settings.klaviyo_form }}"]{
+    margin-top: 30px !important;
+  }
+
+  form[data-testid="klaviyo-form-{{ section.settings.klaviyo_form }}"] input[type="email"],
+  form[data-testid="klaviyo-form-{{ section.settings.klaviyo_form }}"] .kl-private-reset-css-Xuajs1:has(input[data-testid="phoneNumberInput"]) {
+    background: transparent !important;
+    
+  }
+  
+  form[data-testid="klaviyo-form-{{ section.settings.klaviyo_form }}"] button[role="combobox"] {
+    height: auto !important;
+  }
+
+  form[data-testid="klaviyo-form-{{ section.settings.klaviyo_form }}"] .kl-private-reset-css-Xuajs1:has(input[data-testid="phoneNumberInput"]) .kl-private-reset-css-Xuajs1:not(:has(input[data-testid="phoneNumberInput"])) {
+    
+  }
+
+  .popup[data-variant="variant-a"] .popup__logo{
+    margin-bottom: 38px !important;
+  }
+
+</style>
+
+{% unless title == blank %}
+  <div class="popup" data-variant="{{ data_variant }}" data-visible="false">
+    <div class="popup__backdrop">
+      <div class="popup__body" style="background-image: url({{ background }})">
+        <button type="button" class="popup__close">
+          <img src="{{ 'vector-close.png' | asset_url }}" />
+        </button>
+        <div class="popup__content">
+          <img class="popup__logo" src="{{ logo }}" />
+          <h3>{{ title }}</h3>
+          
+          {% unless subtitle == blank %}
+            <h4>{{ subtitle }}</h4>
+          {% endunless %}
+          {% unless html == blank %}
+            <div class="popup__html">
+              {{ html }}
+            </div>
+          {% endunless %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endunless %}
+
+
+{% schema %}
+{
+  "name": "Popup",
+  "settings": [
+    {
+      "id": "variant",
+      "type": "text",
+      "label": "ID variant"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "id": "color",
+      "type": "color",
+      "label": "Color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "label": "Sub Title"
+    },
+    {
+      "id": "background",
+      "type": "image_picker",
+      "label": "Background"
+    },
+    {
+      "id": "logo",
+      "type": "image_picker",
+      "label": "Logo"
+    },
+    {
+      "id": "html",
+      "type": "html",
+      "label": "Html content"
+    },
+    {
+      "id": "klaviyo_form",
+      "type": "text",
+      "label": "Klaviyo ID form"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popup"
+    }
+  ]
+}
+{% endschema %}

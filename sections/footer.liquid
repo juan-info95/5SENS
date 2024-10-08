@@ -1,0 +1,471 @@
+<footer class="footer--wrapper">
+    <div class="page-width footer-inner">
+    {% if section.settings.show_newsletter %}
+       <div class="newsletterWrapper w-full flex direction-column items-start justify-start mb-25">
+            {% if section.settings.newsletter_title != blank %}
+                <h2 class="mt-0 mb-25">{{ section.settings.newsletter_title }}</h2>
+            {% endif %}
+            
+            {% if section.settings.newsletter_code != blank %}
+                <div class="custom-newsletter-code">
+                    {{ section.settings.newsletter_code }}
+                </div>
+            {% else %}                        
+                {% include 'footer-newsletter' %}
+                <small>By signing up, you agree to our Terms of Use and Privacy Policy</small>
+          {% endif %}
+          
+        <div class="newsletter-bottom">
+          <h3>{{section.settings.newsletter_text_1}}</h3>
+          <h4>{{ section.settings.newsletter_text_2 }}</h4>
+
+          <div class="copyright flex flex-wrap items-center justify-center">
+            <span class="mr-10">
+              {% if section.settings.show_copyright_symbol %}
+              &copy; 
+              {% endif %}
+              {% if section.settings.copyright_text != blank %}
+                 {{section.settings.copyright_text}}
+              {% endif %}
+              {% if section.settings.show_copyright_year %}
+                {{ 'now' | date: "%Y" }}
+              {% endif %}
+              {% if section.settings.show_store_name %}
+              {{ shop.name | link_to: routes.root_url }}</span>
+              {% endif %}
+              {% if section.settings.show_created_by %}
+                <span class="copyright__content">Store by <a href="https://idwithin.xyz">ID_within</a></span>
+              {% endif %}
+        </div>
+        </div>
+        </div>
+    {% endif %}
+    
+    <div class="flex flex-wrap {{ section.settings.justify_content }} footer-columns-wrap">
+        {% for block in section.blocks %}
+            {% assign item = block.settings %}
+                {% if block.type == "link_list" %}
+                        <div class="mt-25 {{ section.settings.column_width }} footer-column {% if section.settings.card_m_auto %}m-auto{% endif %}"
+                        style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                            <h3 class="m-0 mb-25">{{ item.title }}</h3>
+                            {% assign footer_linklist = item.menu %}
+                            <ul class="list-unstyled">
+                                {% for link in linklists[footer_linklist].links %}
+                                    <li>
+                                        <a href="{{ link.url }}" class="underline-0">{{ link.title | escape }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% elsif block.type == "text" %}
+                        <div class="mt-25 {{ section.settings.column_width }} footer-column {% if section.settings.card_m_auto %}m-auto{% endif %}"
+                        style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                    <div class="textDescription">
+                      <h3 class="mt-0 mb-25">{{ item.title }}</h3>
+                   {{ item.description }}
+                  </div>
+                        </div>
+
+                        {% elsif block.type == "social_icons" %}
+                        <div class="mt-25 {{ section.settings.column_width }} footer-column {% if section.settings.card_m_auto %}m-auto{% endif %}"
+                        style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                        <h3 class="m-0">{{ item.title }}</h3>
+                        {% render 'social-media' %}
+                        </div>
+
+                        {% elsif block.type == "contact" %}
+                        <div class="socialMedia mt-25 {{ section.settings.column_width }} footer-column {% if section.settings.card_m_auto %}m-auto{% endif %}"
+                        style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                        <h3 class="m-0 mb-25">{{ item.title }}</h3>
+                        
+                         <div class="flex flex-wrap items-center">
+
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                          </svg>
+
+                          <a class="ml-10 underline-0" href="mailto:{{ item.email }}">{{ item.email }}</a>
+
+                        </div>
+                        
+                    </div>
+
+                 {% endif %}
+        {% endfor %}
+    </div>
+    </div>
+    
+    <div class="footer--bottom w-full pt-25 flex flex-wrap items-center justify-between"
+    style="{% if section.settings.show_top_border %}border-top: 1px solid #fff;{% endif %}">
+    <div class="logoFooter">
+      <a href="{{ shop.secure_url }}"> <img src="//cdn.shopify.com/s/files/1/0551/4025/3809/files/LOGO_1024x1024.png?v=1660992154" width="136" height="25" alt="{{ section.settings.site_logo.alt | escape }}" /></a>
+      <p>#OWNYOURENERGY</p>
+    </div>
+      {% if section.settings.show_logo %}
+        <div class="bottomLogo">
+            {% if item.logo != blank %}
+            <div class="logoWrapper">
+                <img src="{{ item.logo | img_url: '150x' }}" loading="lazy" alt="{{ item.logo.alt | escape }}" class="mb-5" width="{{ item.logo.width }}" height="{{ item.logo.height }}">
+            </div>
+            {% else %}
+            <div class="flex items-center">
+                <h1 class="logo-link m-0">{{ shop.name }}</h1>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if section.settings.show_payment_icons %}
+        <div class="flex flex-wrap justify-center">
+          {% for payment_type in shop.enabled_payment_types %}
+            <img class="ml-10"  width="auto" height="auto" loading="lazy" src="{{ payment_type | payment_type_img_url }}" alt="payment type">
+          {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+
+</footer>
+
+<style>
+
+    @media (max-width:768px) {
+      
+      .footer--wrapper .footer-column {
+        padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+        padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+        {% if section.settings.column_width_mobile %}
+        width:100%;
+        {% endif %}
+      }
+
+      .footer--wrapper .footer-columns-wrap {
+       justify-content:{{ section.settings.justify_content_mobile }};
+      }
+          
+    }
+
+</style>
+
+
+{% schema %}
+{
+   "name": "Footer",
+   "max_blocks": 4,
+    "settings": [
+        {
+            "type": "header",
+            "content": "Newsletter"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_newsletter",
+            "label": "Show Newsletter",
+            "default": true
+        },
+        {
+            "type": "text",
+            "id": "newsletter_title",
+            "label": "Title",
+            "default": "Sign up for..."
+        },
+        {
+            "type": "textarea",
+            "id": "newsletter_code",
+            "label": "Custom Code for newsletter sign up",
+            "info": "If you have custom code for a email sign up, enter it here to replace the placeholder. Some email apps can integrate fine with the Shopify placeholder."
+        },
+        {
+          "type": "text",
+          "id": "newsletter_text_1",
+          "label": "Newsletter text"
+        },
+        {
+          "type": "text",
+          "id": "newsletter_text_2",
+          "label": "Newsletter text 2"
+        },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "Column Width Desktop",
+          "info": "For all Footer Blocks. (769px+).",
+          "options": [
+          {
+              "value": "col-20",
+              "label": "20%"
+          },
+          {
+              "value": "col-25",
+              "label": "25%"
+          },
+          {
+              "value": "col-30",
+              "label": "30%"
+          },
+          {
+              "value": "col-50",
+              "label": "50%"
+          }
+          ],
+          "default": "col-25"
+        },
+        {
+          "type": "header",
+          "content": "Column Settings",
+          "info": "Universal settings for all of the columns blocks you can add."
+        },
+        {
+          "type": "header",
+          "content": "Column Padding Desktop"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 5,
+          "info": "(769px+)"
+        },
+        {
+          "type": "header",
+          "content": "Column Padding Mobile"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_left_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Left Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        },
+        {
+          "type": "range",
+          "id": "card_padding_right_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Right Padding",
+          "default": 0,
+          "info": "(Max 768px)"
+        },
+        {
+          "id": "column_width_mobile",
+          "type": "checkbox",
+          "label" :"Full Width Column for Mobile",
+          "default": false,
+          "info": "Override default theme settings of 50%. (Max 768px)."
+        },
+        {
+          "type": "select",
+          "id": "justify_content",
+          "label": "Justify Columns Desktop",
+          "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+          "options": [
+          {
+              "value": "justify-start",
+              "label": "Start"
+          },
+          {
+              "value": "justify-center",
+              "label": "Center"
+          },
+          {
+              "value": "justify-between",
+              "label": "Spaced Between"
+          },
+          {
+              "value": "justify-end",
+              "label": "End"
+          }
+          ],
+          "default": "justify-between"
+        },
+        {
+          "id": "card_m_auto",
+          "type": "checkbox",
+          "label" :"Turn on margin:auto",
+          "default": false,
+          "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes."
+        },
+        {
+          "type": "select",
+          "id": "justify_content_mobile",
+          "label": "Justify Columns Mobile",
+          "info": "(Max 768px)",
+          "options": [
+          {
+              "value": "flex-start",
+              "label": "Start"
+          },
+          {
+              "value": "center",
+              "label": "Center"
+          },
+          {
+              "value": "space-between",
+              "label": "Spaced Between"
+          },
+          {
+              "value": "flex-end",
+              "label": "End"
+          }
+          ],
+          "default": "space-between"
+        },
+        {
+           "type": "header",
+           "content": "Footer Bottom"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_logo",
+            "label": "Show Logo",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "show_payment_icons",
+            "label": "Show Payment Icons",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_top_border",
+            "label": "Show Top Border",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "copyright_text",
+            "label": "Copyright Text",
+            "info": "Add in text right after the copyright symbol. If nothing added, nothing shows",
+            "default": "Copyright"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_copyright_symbol",
+            "label": "Show Copyright Symbol",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_copyright_year",
+            "label": "Show Copyright Year",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_store_name",
+            "label": "Show Store Name",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "show_created_by",
+            "label": "Show Store By",
+            "default": true
+        }
+  ],
+  "blocks": [
+    {
+        "type": "link_list",
+        "name": "Navigation",
+       "settings": [
+           {
+              "type": "text",
+              "id": "title",
+              "label": "Title",
+              "default": "Quick Links"
+           },
+           {
+              "type": "link_list",
+              "id": "menu",
+              "label": "Menu",
+              "default": "footer"
+           }
+       ]
+    },
+    {
+        "type": "text",
+        "name": "Text",
+       "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "About"
+          },
+          {
+              "type": "richtext",
+              "id": "description",
+              "label": "Store Description",
+              "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc malesuada magna in bibendum placerat. Donec sodales euismod neque, vitae semper arcu dapibus nec.</p>"
+           }
+       ]
+    },
+    {
+        "type": "social_icons",
+        "name": "Social",
+       "settings": [
+       {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Follow",
+        "info": "Icons appear automatically once you add in each of your social links, within the global theme settings."
+     }
+       ]
+    },
+    {
+        "type": "contact",
+        "name": "Contact",
+       "settings": [
+       {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Contact"
+       },
+       {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "info": "Becomes automatically clickable"
+       }
+       ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "text"
+      },
+      {
+        "type": "link_list"
+      },
+      {
+        "type": "social_icons"
+      }
+    ]
+  }
+}
+{% endschema %}

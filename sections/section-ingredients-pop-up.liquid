@@ -1,0 +1,126 @@
+<div class="section-space">
+    <div class="accordion--{{ section.id }} {% if section.settings.full_width == true %}w-full{% else %}page-width{% endif %}">
+        <div x-data="{ selected:1 }">
+          {% for block in section.blocks %}
+            {% assign count = count | plus: 1 %}
+          <ul x-data="{
+            id: {{ count }},
+            get content() {
+            return this.selected === this.id
+            },
+            set content(value) {
+            this.selected = value ? this.id : null
+            }
+            }" role="region" class="list-unstyled">
+            
+            <li class="relative border-bottom-only-1">
+      
+            <button type="button" class="w-full text-left" @click="selected !== {{ count }} ? selected = {{ count }} : selected = null">
+              <div class="accordion-title flex items-center justify-between">
+                <span>{{ block.settings.title }}</span>
+                <span x-show="content" aria-hidden="true" class="ml-4" style="display: none;">−</span>
+                <span x-show="!content" aria-hidden="true" class="ml-4">+</span>
+              </div>
+            </button>
+      
+            <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container{{ count }}" x-bind:style="selected == {{ count }} ? 'max-height: ' + $refs.container{{ count }}.scrollHeight + 'px' : ''">
+              <div class="accordion-inner">
+                {{ block.settings.description }}
+              {% if block.settings.custom_html %}
+              <div>
+                {{ block.settings.custom_html }}
+              </div>
+              {% endif %}
+              </div>
+            </div>
+      
+            </li>
+            
+          </ul>
+          {% endfor %}
+        </div>
+      
+    </div>
+  </div>
+  
+  <style>
+  
+  {% if section.settings.custom_section_settings_width %}
+    .accordion--{{ section.id }}.page-width {
+      max-width: {{ section.settings.custom_width }}px;
+      margin:auto;
+    }
+  {% endif %}
+  
+  </style>
+    
+    {% schema %}
+      {
+        "name": "Ingredients Pop Up",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Full Width?",
+            "info": "Choose if section is full width or confined within the global Page Width settings.",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "custom_section_settings_width",
+            "label": "Custom Inner Width",
+            "info": "Override default global page width.",
+            "default": false
+          },
+          {
+            "type": "range",
+            "id": "custom_width",
+            "min": 600,
+            "max": 1600,
+            "step": 10,
+            "unit": "px",
+            "label": "Custom Width",
+            "default": 1240
+          },
+          {
+            "type": "text",
+            "id": "accordion_open",
+            "label": "Open by Default",
+            "info": "Choose which accordion block is open by default, simply add the number of the accordion. First accordion block = 1, second accordion block = 2, etc.."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "select",
+            "name": "Accordion Block",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Title"
+              },
+              {
+                "type": "richtext",
+                "id": "description",
+                "label": "Inner",
+                "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur molestie quam lorem, non varius elit tincidunt eu. Proin congue tincidunt efficitur.</p>"
+              },
+              {
+                "type": "textarea",
+                "id": "custom_html",
+                "label": "Custom HTML Below",
+                "info": "Use this for adding in custom bullet point lists or video & image embeds, etc."
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "category": "Custom",
+            "name": "Ingredients Pop Up",
+            "settings": {}
+          }
+        ]
+      }
+    {% endschema %}

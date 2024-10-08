@@ -1,0 +1,414 @@
+<div class="page-width collectionWrap--{{ section.id }}">
+    <div class="w-full text-center">
+        <h1 class="{{ section.settings.title_alignment }}"
+        {% if section.settings.custom_settings %}
+        style="color:{{section.settings.title_color}};
+                font-size:{{section.settings.title_size}}px;"
+        {% endif %}
+        >{{ collection.title }}</h1>
+    </div>
+    {% if section.settings.show_breadcrumbs %}
+    <div class="text-center">
+        <a href="{{ routes.collections_url }}">Back to All Collections</a>
+    </div>
+    {% endif %}
+
+{% if section.settings.show_filter %}
+    <div class="flex justify-center mt-25">
+        <select name="sorting" id="sort_by" class="select col-30-stacked m-auto">
+            {% for option in collection.sort_options %}
+                <option value="{{ option.value }}"
+                {% if option.value == collection.sort_by %}
+                    selected
+                {% endif %}
+                >{{ option.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+{% endif %}
+
+<div class="m-50-auto">
+    {% paginate collection.products by section.settings.posts_per_page %}
+    <div class="w-full-m-auto">
+        <div id="AjaxinateContainer" class="flex flex-wrap {{ section.settings.justify_content }} ajax--wrapper">
+            {% for product in collection.products %}
+            <div class="mt-25 {{ section.settings.card_width }} relative {% if section.settings.card_m_auto %}m-auto-important{% endif %} collection-card-wrap"
+            style="padding-left:{{section.settings.card_padding_left}}px;padding-right:{{section.settings.card_padding_right}}px">
+                {% render 'product-card', product: product  %}
+            </div>
+            {% else %}
+        </div>
+        
+        <div class="page-width flex justify-center items center">
+            <div class="text-center">
+                <h1>{{ collection.title }}</h1>
+                <p>There are no items here</p>
+                <a href="{{ routes.all_products_collection_url }}">Continue Shopping</a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="paginationWrapper mt-50">
+
+        {% if section.settings.pagination_settings == 'ajax_pagination' %}
+        <div id="AjaxinatePagination" class="text-center">
+            {% if paginate.next %}
+              <a class="underline-0 button" href="{{ paginate.next.url }}">{{ section.settings.read_more }}</a>
+            {% endif %}
+        </div>
+        {% else %}
+        {% render 'pagination', pagination: paginate %}
+        {% endif %}
+    </div>
+
+{% endpaginate %}
+</div>
+</div>
+
+{% if section.settings.pagination_settings == 'ajax_pagination' %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var endlessScroll = new Ajaxinate({
+        container: '#AjaxinateContainer',
+        pagination: '#AjaxinatePagination',
+        method: 'click',
+        offset: 0
+      });
+    });  
+</script>
+{% endif %}
+
+{% if section.settings.show_filter %}
+<script>
+    document.querySelector("#sort_by").addEventListener('change', function(e) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('sort_by', e.currentTarget.value);
+
+      window.location = url.href;
+      });
+</script>
+{% endif %}
+
+<style>
+
+{% if section.settings.pagination_settings == 'ajax_pagination' %}
+#AjaxinateContainer {
+		width:100%;
+  }
+  
+  #AjaxinatePagination {
+    text-align:center;
+          margin-bottom: 140px;
+  }
+  
+  #AjaxinatePagination a {
+font-size: 18px;
+font-style: normal;
+font-weight: 700;
+line-height: 18px;
+letter-spacing: 0.1em;
+  }
+{% endif %}
+
+
+{% if section.settings.custom_settings %}
+
+    @media (max-width:768px) {
+
+        .collectionWrap--{{ section.id }} h1 {
+        font-size:{{section.settings.title_size_mobile}}px!important;
+        }
+
+    }
+
+{% endif %}
+
+@media (max-width:768px) {
+
+    .collectionWrap--{{ section.id }} .collection-card-wrap {
+    padding-left:{{section.settings.card_padding_left_mobile}}px!important;
+    padding-right:{{section.settings.card_padding_right_mobile}}px!important;
+    {% if section.settings.card_width_mobile %}
+    width:100%;
+    {% endif %}
+  }
+
+  .collectionWrap--{{ section.id }} .ajax--wrapper {
+    justify-content:{{ section.settings.justify_content_mobile }};
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+   "name": "Collection Template",
+  "settings": [
+    {
+        "type": "select",
+        "id": "title_alignment",
+        "label": "Title Alignment",
+        "options": [
+        {
+            "value": "text-left",
+            "label": "Left"
+        },
+        {
+            "value": "text-center",
+            "label": "Center"
+        },
+        {
+            "value": "text-right",
+            "label": "Right"
+        }
+        ],
+        "default": "text-center"
+        },
+        {
+         "type": "checkbox",
+        "id": "show_breadcrumbs",
+        "label": "Show Breadcrumbs",
+        "default": true
+        },
+        {
+         "type": "checkbox",
+        "id": "show_filter",
+        "label": "Show Filter",
+        "default": true
+        },
+        {
+            "type": "header",
+            "content": "Collection Grid"
+        },
+        {
+            "type": "range",
+            "id": "posts_per_page",
+            "step": 1,
+            "min": 1,
+            "max": 16,
+            "label": "Products Per Page",
+            "default": 16
+        },
+        {
+            "type": "select",
+            "id": "justify_content",
+            "label": "Justify Cards Desktop",
+            "info": "Choose how the cards are aligned, in the center, or at the start, or spaced-between. (769px+)",
+            "options": [
+            {
+                "value": "justify-start",
+                "label": "Start"
+            },
+            {
+                "value": "justify-center",
+                "label": "Center"
+            },
+            {
+                "value": "justify-between",
+                "label": "Spaced Between"
+            },
+            {
+                "value": "justify-end",
+                "label": "End"
+            }
+            ],
+            "default": "justify-between"
+          },
+          {
+            "id": "card_m_auto",
+            "type": "checkbox",
+            "label" :"Turn on margin:auto",
+            "default": false,
+            "info": "Helps with centering cards on certain content justification settings. Applies to all screen sizes. Min Width 769px+"
+          },
+          {
+            "type": "select",
+            "id": "justify_content_mobile",
+            "label": "Justify Cards Mobile",
+            "info": "(Max 768px)",
+            "options": [
+            {
+                "value": "flex-start",
+                "label": "Start"
+            },
+            {
+                "value": "center",
+                "label": "Center"
+            },
+            {
+                "value": "space-between",
+                "label": "Spaced Between"
+            },
+            {
+                "value": "flex-end",
+                "label": "End"
+            }
+            ],
+            "default": "space-between"
+          },
+          {
+            "type": "select",
+            "id": "card_width",
+            "label": "Card Width Desktop",
+            "info": "(769px+)",
+            "options": [
+            {
+                "value": "col-20",
+                "label": "20%"
+            },
+            {
+                "value": "col-25",
+                "label": "25%"
+            },
+            {
+                "value": "col-30",
+                "label": "30%"
+            },
+            {
+                "value": "col-50",
+                "label": "50%"
+            }
+            ],
+            "default": "col-25"
+          },
+          {
+            "id": "card_width_mobile",
+            "type": "checkbox",
+            "label" :"Full Width Card for Mobile",
+            "default": false,
+            "info": "Override default theme settings of 50%. (Max 768px)."
+          },
+          {
+            "type": "header",
+            "content": "Lazy Loading"
+          },
+          {
+            "id": "lazy_loading",
+            "type": "checkbox",
+            "label" :"Turn On",
+            "default": false,
+            "info": "If this collection sits under the fold, you can turn on the lazy loading attribute."
+          },
+          {
+            "type": "header",
+            "content": "Card Padding Desktop"
+          },
+          {
+            "type": "range",
+            "id": "card_padding_left",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "px",
+            "label": "Left Padding",
+            "default": 5,
+            "info": "(769px+)"
+          },
+          {
+            "type": "range",
+            "id": "card_padding_right",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "px",
+            "label": "Right Padding",
+            "default": 5,
+            "info": "(769px+)"
+          },
+          {
+            "type": "header",
+            "content": "Card Padding Mobile"
+          },
+          {
+            "type": "range",
+            "id": "card_padding_left_mobile",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "px",
+            "label": "Left Padding",
+            "default": 0,
+            "info": "(Max 768px)"
+          },
+          {
+            "type": "range",
+            "id": "card_padding_right_mobile",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "px",
+            "label": "Right Padding",
+            "default": 0,
+            "info": "(Max 768px)"
+          },
+        {
+            "type": "select",
+            "id": "pagination_settings",
+            "label": "Pagination Settings",
+            "info": "Choose between and AJAX infinite load button or default pageination and split posts by pages. Sometimes the customiser can break it, so always preview the site to see it working.",
+            "options": [
+            {
+            "value": "ajax_pagination",
+            "label": "Infinite Load Button"
+        },
+        {
+            "value": "pagination_default",
+            "label": "Pagination (Numbered Pages)"
+        }
+        ],
+        "default": "ajax_pagination"
+        },
+        {
+        "type": "text",
+        "id": "read_more",
+        "label": "Button Label",
+        "default": "Load More",
+        "info": "If Infinite Cart Button Selected"
+        },
+        {
+          "type": "header",
+          "content": "Custom Settings",
+          "info": "Override the global style settings for the title"
+        },
+        {
+          "id": "custom_settings",
+          "type": "checkbox",
+          "label" :"Add Custom Settings",
+          "default": true,
+          "info": "Override settings applied in main 'Theme Settings' area, change below."
+        },
+        {
+            "id": "title_color",
+            "type": "color",
+            "label" :"Title Color",
+            "default": "#1b1c1c"
+        },
+        {
+            "type": "range",
+            "id": "title_size",
+            "min": 20,
+            "max": 150,
+            "step": 2,
+            "unit": "px",
+            "label": "Title Size",
+            "info": "Title Size Desktop",
+            "info": "(769px+)",
+            "default": 42
+        },
+        {
+            "type": "range",
+            "id": "title_size_mobile",
+            "min": 10,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "Title Size Mobile",
+            "info": "(Max 768px)",
+            "default": 28
+        }
+  ]
+}
+{% endschema %}

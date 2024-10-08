@@ -1,0 +1,92 @@
+<div class="flex justify-center w-full relative">
+    <div id="productDetails" class="absolute" style="top:-160px;"></div>
+    <div class="bg-white border-w-1 border-1 w-full" x-data="{selected:1}">
+        <ul class="list-unstyled">
+
+          {% if turn_on_description %}
+          <li class="relative border-bottom-1 border-1">
+    
+                <button id="accordion--tab--wrap" type="button" class="w-full p-25 text-left" @click="selected !== 1 ? selected = 1 : selected = null">
+                    <div class="flex items-center justify-between">
+                        <span>
+                            Description				
+                            </span>
+                        <span class="ico-down animate-icon">{% render 'icon-chevron-down' %}</span>
+                    </div>
+                </button>
+    
+                <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container1" x-bind:style="selected == 1 ? 'max-height: ' + $refs.container1.scrollHeight + 'px' : ''">
+                    <div class="p-25 pt-0">
+                        <p class="m-0">{{ product.description }}</p>
+                    </div>
+                </div>
+    
+            </li>
+          {% else %}
+          {% if title_one != blank %}
+            <li class="relative border-bottom-1 border-1">
+    
+                <button id="accordion--tab--wrap" type="button" class="w-full p-25 text-left" @click="selected !== 1 ? selected = 1 : selected = null">
+                    <div class="flex items-center justify-between">
+                        <span>
+                            {{ title_one }}			
+                            </span>
+                        <span class="ico-down animate-icon">{% render 'icon-chevron-down' %}</span>
+                    </div>
+                </button>
+    
+                <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container1" x-bind:style="selected == 1 ? 'max-height: ' + $refs.container1.scrollHeight + 'px' : ''">
+                    <div class="p-25 pt-0">
+                        <p class="m-0">{{ textarea_one }}</p>
+                    </div>
+                </div>
+    
+            </li>
+            {% endif %}
+          {% endif %}
+
+          {% if title_two != blank %}
+            <li class="relative border-bottom-1 border-1">
+    
+                <button id="accordion--tab--wrap" type="button" class="w-full p-25 text-left" @click="selected !== 2 ? selected = 2 : selected = null">
+                    <div class="flex items-center justify-between">
+                        <span>
+                            {{ title_two }}				
+                        </span>
+                        <span class="ico-down animate-icon">{% render 'icon-chevron-down' %}</span>
+                    </div>
+            </button>
+
+                <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container2" x-bind:style="selected == 2 ? 'max-height: ' + $refs.container2.scrollHeight + 'px' : ''">
+                    <div class="p-25 pt-0">
+                        <p class="m-0">{{ textarea_two }}</p>
+                    </div>
+                </div>
+
+            </li>
+          {% endif %}
+
+          {% if title_three != blank %}
+            <li class="relative border-bottom-1 border-1">
+    
+                <button id="accordion--tab--wrap" type="button" class="w-full p-25 text-left" @click="selected !== 3 ? selected = 3 : selected = null">
+                    <div class="flex items-center justify-between">
+                        <span>
+                            {{ title_three }} 			
+                        </span>
+                        <span class="ico-down animate-icon">{% render 'icon-chevron-down' %}</span>
+                    </div>
+            </button>
+
+                <div class="relative overflow-hidden transition-all max-h-0 duration-700" x-ref="container3" x-bind:style="selected == 3 ? 'max-height: ' + $refs.container3.scrollHeight + 'px' : ''">
+                    <div class="p-25 pt-0">
+                        <p class="m-0">{{ textarea_three }}</p>
+                    </div>
+                </div>
+
+            </li>
+          {% endif %}
+
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,433 @@
+<div class="social-media-feed__template" id="social-media-feed__{{ section.id }}">
+    <div class="social-media-feed__template--container">
+        <div class="social-media-feed__content">
+            {% if section.settings.title != blank %}
+                <div class="social-media-feed__heading">
+                    <h2 class="social-media-feed__title">{{ section.settings.title }}</h2>
+                </div>
+            {% endif %}
+            <ul class="social-media-feed__tags" role="list">
+                {% for block in section.blocks %}
+                    {% if block.type == "tag" %}
+                        <li class="social-media-feed__tag">
+                            <div class="social-media-feed__tag--content">
+                                {% if block.settings.tag_link != blank %}
+                                    <a class="social-media-feed__tag--link" href="{{ block.settings.tag_link }}" target="_blank">
+                                {% endif %}
+                                    {% if block.settings.tag_text != blank %}
+                                        <h3 class="social-media-feed__tag--copy">{{ block.settings.tag_text }}</h3>
+                                    {% endif %}
+                                {% if block.settings.tag_link %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            <div class="social-media-feed__grid">
+                {% if section.settings.featured_video != blank %}
+                    <div class="social-media-feed__grid--item">
+                        <video autoplay muted loop playsinline width="100%">
+                            <source src="{{ section.settings.featured_video }}" type="video/mp4" />
+                        </video>
+                    </div>
+                {% endif %}
+                {% for block in section.blocks %}
+                    {% if block.type == "feed_post" %}
+                        <div class="social-media-feed__grid--item">
+                            <div class="social-media-feed__media">
+                                {% if block.settings.feed_post_link != blank %}
+                                    <a href="{{ block.settings.feed_post_link }}">
+                                {% endif %}
+                                    {% if block.settings.feed_post_image != blank %}
+                                        <img 
+                                            class="lazyload"
+                                            src="{{ block.settings.feed_post_image | image_url: width: 442, height: 346 }}"
+                                            srcset="{{ block.settings.feed_post_image | image_url: width:442, height: 346 }}"
+                                            alt="{{ block.settings.feed_post_image.alt | escape }}"
+                                        >
+                                    {% endif %}
+                                {% if block.settings.feed_post_link != blank %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <ul class="social-media-feed__social-buttons" role="list">
+                {% for block in section.blocks %}
+                    {% if block.type == "social_button"%}
+                        <li class="social-media-feed__social-button">
+                            <div class="social-media-feed__social-button--wrapper">
+                                {% if block.settings.button_link != blank %}
+                                    <a class="social-media-feed__social-button--link" href="{{ block.settings.button_link }}">
+                                        {% if block.settings.button_icon != blank %}
+                                            <div class="social-media-feed__social-button--icon">{{ block.settings.button_icon }}</div>
+                                        {% endif %}
+                                        {% if block.settings.button_label != blank %}
+                                            <div class="social-media-feed__social-button--label">{{ block.settings.button_label }}</div>
+                                        {% endif %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+{%- style -%}
+    #social-media-feed__{{ section.id }} {
+        background-color: {{ section.settings.background_color }};
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-top: {{ section.settings.padding_top }}px;
+    }
+
+    @media screen and (max-width: 820px) {
+        #social-media-feed__{{ section.id }} {
+            padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px;
+            padding-top: {{ section.settings.padding_top | divided_by: 2 }}px;
+        }
+    }
+{%- endstyle -%}
+
+<style>
+    @media screen and (max-width: 820px) {
+        .social-media-feed__template {
+            padding-left: 20px;
+            padding-right: 20px;
+        }        
+    }
+
+    .social-media-feed__heading {
+        margin: 0 auto 52px;
+        text-align: center;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__heading {
+            margin-bottom: 30px;
+        }
+    }
+
+    .social-media-feed__title {
+        font-size: 46px;
+        line-height: 54px;
+        margin: 0 auto;
+        max-width: 291px;
+        padding: 0;
+        text-transform: uppercase;
+    }
+
+    .social-media-feed__title > i {
+        font-weight: 400;
+    }
+
+    .social-media-feed__tags {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        margin: 0 0 52px;
+        padding: 0;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__tags {
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 0 auto 29px;
+        }
+    }
+
+    @media screen and (min-width: 821px) {
+        .social-media-feed__tag:not(:last-of-type) {
+            margin-right: 68px;
+        }
+    }
+
+    .social-media-feed__tag--link {
+        text-decoration: none;
+    }
+
+    .social-media-feed__tag--copy {
+        font-size: calc(13px + (24 - 13) * ((100vw - 480px) / (1440 - 480)));
+        margin: 0;
+        padding: 0;
+    }
+
+    .social-media-feed__grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+        margin: 0 auto 46px;
+        width: 944px;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__grid {
+            gap: 8px;
+            grid-template-columns: repeat(1, 1fr);
+            margin-bottom: 25px;
+            width: 90%;
+        }
+    }
+
+    .social-media-feed__grid--item:first-of-type {
+        grid-column: 1;
+        grid-row: 1/3;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__grid--item:first-of-type {
+            grid-column: 1;
+            grid-row: 2;
+        }
+    }
+
+    .social-media-feed__grid--item:first-of-type > video {
+        height: 743px;
+        margin: 0;
+        object-fit: cover;
+        padding: 0;
+        width: 100%;
+    }
+
+    .social-media-feed__grid--item:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .social-media-feed__grid--item:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__grid--item:nth-of-type(2) {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .social-media-feed__grid--item:nth-of-type(3) {
+            grid-column: 1;
+            grid-row: 3;
+        }
+    }
+
+    .social-media-feed__media > img {
+        display: block;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .social-media-feed__social-buttons {
+        display: flex;
+        justify-content: flex-end;
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        width: 1165px;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__social-buttons {
+            justify-content: center;
+            padding: 0;
+            width: 100%;
+        }
+    }
+
+    .social-media-feed__social-button:not(:last-of-type) {
+        margin-right: 30px;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__social-button {
+            width: 50%;
+        }
+
+        .social-media-feed__social-button:not(:last-of-type) {
+            margin-right: 11px;
+        }
+    }
+
+    .social-media-feed__social-button--link {
+        align-items: center;
+        background-color: transparent;
+        border: 2px solid #000000;
+        display: flex;
+        height: 58px;
+        padding: 12px 26px;
+        text-decoration: none;
+    }
+
+    @media screen and (max-width: 820px) {
+        .social-media-feed__social-button--link {
+            justify-content: center;
+            padding: 11px 6px;
+        }
+    }
+
+    .social-media-feed__social-button--icon {
+        margin-right: 8px;
+    }
+
+    .social-media-feed__social-button--label {
+        color: #000000;
+        font-size: calc(12px + (16 - 12) * ((100vw - 480px) / (1440 - 480)));
+        font-weight: 600;
+        line-height: calc(14px + (19 - 14) * ((100vw - 480px) / (1440 - 480)));
+        margin: 0;
+        padding: 0;
+    }
+</style>
+
+{% schema %}
+    {
+        "name":"Social media feed",
+        "class":"social-media-feed",
+        "tag": "section",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Look and Feel"
+            },
+            {
+                "type": "range",
+                "id": "padding_top",
+                "min": 0,
+                "max": 100,
+                "step": 4,
+                "unit": "px",
+                "label": "Padding top",
+                "default": 36
+            },
+            {
+                "type": "range",
+                "id": "padding_bottom",
+                "min": 0,
+                "max": 100,
+                "step": 4,
+                "unit": "px",
+                "label": "Padding bottom",
+                "default": 36
+            },
+            {
+                "type": "header",
+                "content": "Background"
+            },
+            {
+                "type": "color",
+                "id": "background_color",
+                "label": "Background Color",
+                "default": "#FFFFFF"
+            },
+            {
+                "type": "header",
+                "content": "Content"
+            },
+            {
+                "type": "header",
+                "content": "Heading"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "<i>Meet Our</i> <b>Community</b>"
+            },
+            {
+                "type": "header",
+                "content": "Media"
+            },
+            {
+                "type": "header",
+                "content": "Featured video"
+            },
+            {
+                "type": "url",
+                "id": "featured_video",
+                "label": "Video"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "tag",
+                "name": "Tag",
+                "settings": [
+                    {
+                        "type": "header",
+                        "content": "Tag"
+                    },
+                    {
+                        "type": "url",
+                        "id": "tag_link",
+                        "label": "Tag link"
+                    },
+                    {
+                        "type": "text",
+                        "id": "tag_text",
+                        "label": "Text",
+                        "default": "Lorem Ipsum"
+                    }
+                ]
+            },
+            {
+                "type": "social_button",
+                "name": "Social button",
+                "settings": [
+                    {
+                        "type": "header",
+                        "content": "Social button"
+                    },
+                    {
+                        "type": "html",
+                        "id": "button_icon",
+                        "label": "Button icon"
+                    },
+                    {
+                        "type": "url",
+                        "id": "button_link",
+                        "label": "Button link"
+                    },
+                    {
+                        "type": "text",
+                        "id": "button_label",
+                        "label": "Button label",
+                        "default": "Follow our"
+                    }
+                ]
+            },
+            {
+                "type": "feed_post",
+                "name": "Feed post",
+                "settings": [
+                    {
+                        "type": "header",
+                        "content": "Feed post"
+                    },
+                    {
+                        "type": "url",
+                        "id": "feed_post_link",
+                        "label": "Post link"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "feed_post_image",
+                        "label": "Post image"
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name":"Social media feed",
+                "category": "Feature"
+            }
+        ]
+    }
+{% endschema %}

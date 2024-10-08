@@ -1,0 +1,391 @@
+{% unless section.settings.image == blank %}
+  {% assign imagenUrl = section.settings.image | image_url %}
+  {% assign imagenWidth = section.settings.image.width %}
+  {% assign imagenHeight = section.settings.image.heigth %}
+
+  {% assign imagenUrlMobile = section.settings.image_mobile | image_url %}
+  {% assign imagenWidthMobile = section.settings.image_mobile.width %}
+  {% assign imagenHeightMobile = section.settings.image_mobile.heigth %}
+
+  <div
+    id="image-cta--{{ section.id }}"
+    class="image-cta {% if product.handle == "discovery-kit" %}imagen-nueva-cta{% endif %} {{ section.settings.class }}{%  if section.settings.class_id != black  %}{{ section.settings.class_id }}{% endif %}"
+  >
+    {% if section.settings.show_button == false %}
+      <a class="image-cta__container" href="{{ section.settings.link }}">
+        <img
+          data-show="desktop"
+          src="{{ imagenUrl }}"
+          alt="{{ section.settings.image.alt }}"
+          width="{{ imagenWidth }}"
+          heigth="{{ imagenHeight }}"
+          loading="lazy"
+        >
+        <img
+          data-show="mobile"
+          src="{{ imagenUrlMobile }}"
+          alt="{{ section.settings.image_mobile.alt }}"
+          width="{{ imagenWidthMobile }}"
+          heigth="{{ imagenHeightMobile }}"
+          loading="lazy"
+        >
+      </a>
+      <a class="image-cta__container abtestb" href="#sectionDiscoveryKit">
+        <img
+          data-show="desktop"
+          src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/Banner_D_LandingKit2_1.jpg?v=1709052569"
+          alt="hero banner b desktop"
+          width="2880"
+          loading="lazy"
+        >
+        <img
+          data-show="mobile"
+          src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/Banner_M_LandingKit2.jpg?v=1709233877"
+          alt="hero banner b mobile"
+          width="750"
+          loading="lazy"
+        >
+      </a>
+      <a class="image-cta__container abtestc" href="#sectionDiscoveryKit">
+        <img
+          data-show="desktop"
+          src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/Banner_D_LandingKit3_1_1.jpg?v=1709052650"
+          alt="hero banner c desktop"
+          width="2880"
+          loading="lazy"
+        >
+        <img
+          data-show="mobile"
+          src="https://cdn.shopify.com/s/files/1/0551/4025/3809/files/Banner_M_LandingKit3_2.jpg?v=1709233876"
+          alt="hero banner c mobile"
+          width="750"
+          loading="lazy"
+        >
+      </a>
+    {% else %}
+      <div class="image-cta__container">
+        <img
+          data-show="desktop"
+          src="{{ imagenUrl }}"
+          alt="{{ section.settings.image.alt }}"
+          width="{{ imagenWidth }}"
+          heigth="{{ imagenHeight }}"
+          loading="lazy"
+        >
+        <img
+          data-show="mobile"
+          src="{{ imagenUrlMobile }}"
+          alt="{{ section.settings.image_mobile.alt }}"
+          width="{{ imagenWidthMobile }}"
+          heigth="{{ imagenHeightMobile }}"
+          loading="lazy"
+        >
+      </div>
+      <a
+        id="image-cta__button-{{ section.id }}"
+        class="image-cta__button image-cta__button"
+        href="{{ section.settings.link }}"
+      >
+        SHOP NOW
+      </a>
+      <p class="text_under_button">{{ section.settings.text_under_button_id }}</p>
+    {% endif %}
+  </div>
+{% endunless %}
+
+<style>
+  
+
+  #image-cta--{{ section.id }} .image-cta__container {
+    position: relative;
+    padding-bottom: 160%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    display: block;
+  }
+
+  #image-cta--{{ section.id }} {
+    position: relative;
+  }
+
+  #image-cta--{{ section.id }} .image-cta__button {
+    position: absolute;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    {% if section.settings.color_cta_normal == blank %}
+      background: #C8A286 !important;
+    {% else %}
+      background: {{ section.settings.color_cta_normal }}
+       !important;
+    {% endif %}
+    {% if section.settings.color_cta_text_normal == blank %}
+      color: #FFF !important;
+    {% else %}
+      color: {{ section.settings.color_cta_text_normal }}
+       !important;
+    {% endif %}
+    padding: 7px 45px;
+    text-decoration: none;
+    font-family: source-sans-3, sans-serif;
+    font-weight: 600;
+    transition: all ease 0.3s;
+    min-width: 10%;
+  }
+
+
+  #image-cta--{{ section.id }} .image-cta__button:hover {
+    {% if section.settings.color_cta_hover == blank %}
+      background: #C8A286 !important;
+    {% else %}
+      background: {{ section.settings.color_cta_hover }}
+       !important;
+    {% endif %}
+    {% if section.settings.color_cta_text_hover == blank %}
+      color: #FFF !important;
+    {% else %}
+      color: {{ section.settings.color_cta_text_hover }}
+       !important;
+    {% endif %}
+  }
+
+  #image-cta--{{ section.id }} img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #image-cta--{{ section.id }} img[data-show="desktop"] {
+    display: none;
+  }
+
+  #image-cta--{{ section.id }} img[data-show="mobile"] {
+    display: block;
+    object-fit: cover;
+  }
+
+  #image-cta--{{ section.id }} .imagen-nueva-cta .image-cta__container {
+    padding-bottom: 100%;
+  }
+
+  #image-cta--{{ section.id }} .imagen-nueva-cta {
+    margin-top: -2px;
+  }
+  #image-cta--{{ section.id }} .text_under_button {
+    position: absolute;
+    bottom: 25px !important;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: #fff;
+    font-weight: 400;
+    font-family: source-sans-3, sans-serif;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 1600px) {
+    #image-cta__button-{{ section.id }} {
+      left: {{ section.settings.button_horizontal }}% !important;
+      top: {{ section.settings.button_vertical }}% !important;
+    }
+  }
+  
+  @media screen and (min-width: 1440px) {
+    #image-cta__button-{{ section.id }} {
+      left: {{ section.settings.button_horizontal }}% !important;
+      top: {{ section.settings.button_vertical }}% !important;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    #image-cta__button-{{ section.id }} {
+      left: {{ section.settings.button_horizontal }}% !important;
+      top: {{ section.settings.button_vertical }}% !important;
+    }
+  }
+
+  @media screen and (min-width: 1920px) {
+    #image-cta__button-{{ section.id }} {
+      left: {{ section.settings.button_horizontal | plus: 1 }}% !important;
+      top: {{ section.settings.button_vertical }}% !important;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    #image-cta__button-{{ section.id }} {
+      left: {{ section.settings.button_mobile_horizontal }}% !important;
+      top: {{ section.settings.button_mobile_vertical }}% !important;
+      font-size: {{ section.settings.button__mobile_font_size }}px;
+    }
+
+    #image-cta--{{ section.id }} .image-cta__button {
+    }
+    #image-cta--{{ section.id }} .text_under_button {
+      font-size: 14px;
+    }
+
+    #image-cta--{{ section.id }} .image-cta__button {
+      top: 40%;
+      left: calc(35% - 25px);
+      padding: 10px 45px;
+      min-width: 50%;
+    }
+
+    #image-cta__button-{{ section.id }} {
+      font-size: {{ section.settings.button__mobile_font_size }}px;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    #image-cta--{{ section.id }} img[data-show="desktop"] {
+      display: block;
+      object-fit: cover;
+    }
+    #image-cta--{{ section.id }} img[data-show="mobile"] {
+      display: none;
+    }
+
+    #image-cta--{{ section.id }} .image-cta__container {
+      padding-bottom: 32%;
+    }
+
+    #image-cta--{{ section.id }} .imagen-nueva-cta .image-cta__container {
+      padding-bottom: 50%;
+    }
+    #image-cta--{{ section.id }} .text_under_button {
+      position: absolute;
+      transform: translateX(-50%);
+      font-size: 15px;
+      color: #fff;
+      font-weight: 400;
+      font-family: source-sans-3, sans-serif;
+    }
+
+    #image-cta--{{ section.id }} .image-cta__button--left {
+      left: calc(15% - 90px);
+    }
+
+    #image-cta--{{ section.id }} .image-cta__button--right {
+      right: calc(15% - 90px);
+    }
+
+    #image-cta__button-{{ section.id }} {
+      
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Imagen CTA",
+  "settings": [
+    {
+      "id": "image",
+      "type": "image_picker",
+      "label": "Image"
+    },
+    {
+      "id": "image_mobile",
+      "type": "image_picker",
+      "label": "Image mobile"
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link to CTA"
+    },
+    {
+      "type": "text",
+      "id": "text_under_button_id",
+      "label": "Text under button"
+    },
+    {
+      "id": "class",
+      "type": "text",
+      "label": "Optional class"
+    },
+    {
+      "id": "show_button",
+      "type": "checkbox",
+      "label": "Show button",
+      "default": false
+    },
+    {
+      "id": "color_cta_normal",
+      "type": "color",
+      "label": "Background normal CTA"
+    },
+    {
+      "id": "color_cta_hover",
+      "type": "color",
+      "label": "Background Hover CTA"
+    },
+    {
+      "id": "color_cta_text_normal",
+      "type": "color",
+      "label": "Color normal CTA"
+    },
+    {
+      "id": "color_cta_text_hover",
+      "type": "color",
+      "label": "Color Hover CTA"
+    },
+    {
+      "type": "number",
+      "id": "button_horizontal",
+      "label": "Position button horizontal",
+      "default": 25
+    },
+    {
+      "type": "number",
+      "id": "button_vertical",
+      "label": "Position button vertical",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size button",
+      "default": 10
+    },
+    {
+      "type": "number",
+      "id": "button_mobile_vertical",
+      "label": "Mobile Position button vertical",
+      "default": 10
+    },
+    {
+      "type": "number",
+      "id": "button_mobile_horizontal",
+      "label": "Mobile Position button horizontal",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "button__mobile_font_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Font mobile size button",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "class_id",
+      "label": "Class Identificator"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Imagen CTA"
+    }
+  ]
+}
+{% endschema %}
